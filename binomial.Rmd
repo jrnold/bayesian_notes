@@ -17,7 +17,7 @@ library("bayz")
 
 ## Introduction
 
-Binomial models are used to an outcome that is a bounded integer,
+Binomial models are used to model an outcome that is a bounded integer,
 $$
 y_i \in 0, 1, 2, \dots, n .
 $$
@@ -43,7 +43,7 @@ Depending on the [link function](#link-functions), these are  logit and probit m
 
 ## Link Functions {link-function}
 
-The parameter $\pi \in (0, 1)$ is often modeled with a link function is and a linear predictor.
+The parameter $\pi \in (0, 1)$ is often modeled with a link function and a linear predictor.
 $$
 \pi_i = g^{-1}(\vec{x}_i \vec{\beta})
 $$
@@ -64,7 +64,7 @@ There are several common link functions, but they all have to map $R \to (0, 1)$
 
 -   **cauchit**: The CDF of the Cauchy distribution. Stan function `r stanfunc("cauchy_cdf")`.
 
--   **cloglog**: The inverse of the conditional log-log function (cloglog) is
+-   **cloglog**: The inverse of the complementary log-log function (cloglog) is
     $$
     \pi_i = 1 - \exp(-\exp(x_i\T \beta)) .
     $$
@@ -105,11 +105,11 @@ In Stan, the Binomial distribution has two implementations:
 -   `r stanfunc("binomial_lpdf")`
 -   `r stanfunc("binomial_logit_lpdf")`.
 
-The later implementation is for numeric stability.
+The latter implementation is for numeric stability.
 Taking an exponential of a value can be numerically unstable, and `binomial_logit_lpdf` input is on the logit scale:
 Whereas,
 $$
-y_i \sim \mathsf{binomial}(1 / (1 + \exp(x_i \beta)))
+y_i \sim \mathsf{binomial}(1 / (1 + \exp(- x_i \beta)))
 $$
 the following is true,
 $$
@@ -118,7 +118,7 @@ $$
 
 ### Example: Vote Turnout
 
-Estimate a model of vote turnout in the 1992 from the American National Election Survey (ANES) as a function of race, age, and education.
+Estimate a model of vote turnout in 1992 from the American National Election Survey (ANES) as a function of race, age, and education.
 The data and example is from the Zelig library `r rdoc("Zelig", "turnout")`.[^ex-logit]
 You can load it with
 ```{r}

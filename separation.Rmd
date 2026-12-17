@@ -69,7 +69,7 @@ knitr::kable(QuasiSeparation)
 
 The variable `x1` *almost* separates `y`.
 When `x1 < 3`, `y = 0`, and when `x1 > 3`, `y = 1`.
-Only when `x1 = 3`, does `y` takes values of both 0 and 1.
+Only when `x1 = 3`, does `y` take values of both 0 and 1.
 ```{r}
 count(QuasiSeparation, y, x1) %>%
   group_by(x1) %>%
@@ -99,7 +99,7 @@ $$
 \beta_k \sim \dnorm(0, 2.5)
 $$
 where all the columns of $\code{x}$ are assumed to have unit variance (or be otherwise standardized).
-The half-Cauchy prior, $\dhalfcauchy(0, 2.5)$, suggested in @GelmanJakulinPittauEtAl2008a is insufficiently informative to  to deal with separation [@GhoshLiMitra2015a], but finite-variance weakly informative Student-t or Normal distributions will work.
+The half-Cauchy prior, $\dhalfcauchy(0, 2.5)$, suggested in @GelmanJakulinPittauEtAl2008a is insufficiently informative to deal with separation [@GhoshLiMitra2015a], but finite-variance weakly informative Student-t or Normal distributions will work.
 
 These are the priors suggested by [Stan](https://github.com/stan-dev/stan/wiki/Prior-Choice-Recommendations) and
 used by default in **rstanarm** `r rdoc("rstanarm", "stan_glm")`.
@@ -127,7 +127,7 @@ data("politics_and_need", package = "jrnold.bayes.notes")
 The observations are the governors of the US states.
 The outcome variable is their votes on the Affordable Care Act (ACA) Medicaid Expansion.
 The dataset includes multiple predictors, including whether the governor is a Republican (`gop_governor`).
-Add Democratic governors supported the expansion (`gop_governor == 0`),
+All Democratic governors supported the expansion (`gop_governor == 0`),
 and only Republican governors (`gop_governor == 1`) opposed it (though not all).
 ```{r}
 # count(politics_and_need, gop_governor, oppose_expansion)

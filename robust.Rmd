@@ -22,15 +22,15 @@ library("recipes")
 Like OLS, Bayesian linear regression with normally distributed errors is
 sensitive to outliers.
 This is because the normal distribution has narrow tail probabilities,
-with approximately 99.8% of the probability within three standard deviations.
+with approximately 99.7% of the probability within three standard deviations.
 
 [Robust regression](https://en.wikipedia.org/wiki/Robust_regression) refers to regression methods which are less sensitive to outliers.
 Bayesian robust regression uses distributions with wider tails than the normal instead of the normal.
 This plots the normal, Double Exponential (Laplace), and Student-t ($df = 4$)
 distributions all with mean 0 and scale 1, and the surprise ($- log(p)$) at each point.
-Both the Student-$t$ and Double Exponential distributions have surprise values well below the normal in the ranges (-6, 6). [^tailareas]
-This means that outliers will have less of an affect on the log-posterior of models using these distributions.
-The regression line would need to move less  incorporate those observations since the error distribution will not consider them as unusual.
+Both the Student-$t$ and Double Exponential distributions have surprise values well below the normal in the range (-6, 6). [^tailareas]
+This means that outliers will have less of an effect on the log-posterior of models using these distributions.
+The regression line would need to move less to incorporate those observations since the error distribution will not consider them as unusual.
 
 ```{r echo=FALSE}
 z <- seq(-6, 6, length.out = 100)
@@ -72,15 +72,15 @@ The most commonly used Bayesian model for robust regression is a linear regressi
 $$
 y_i \sim \dt\left(\nu, \mu_i, \sigma \right)
 $$
-where $\nu \in \R^{+}$ is a degrees of freedom parameter, $\mu_i \in \R$ are observation specific locations often modeled with a regression, and and $\sigma \in R^{+}$ is a
+where $\nu \in \R^{+}$ is a degrees of freedom parameter, $\mu_i \in \R$ are observation specific locations often modeled with a regression, and $\sigma \in R^{+}$ is
 the scale parameter.
 
 Note that as $\nu \to \infty$, this model approaches an independent normal model, since
 the Student-t distribution asymptotically approaches the normal distribution as the degrees of freedom increases.
 For the value of $\nu$, either a low degrees of freedom $\nu \in (4, 6)$ can be used, or
 it can be given a prior distribution.
-For the Student-t distribution, the existence of various moments depends on the value of $\nu$: the mean exists for $\nu > 1$, variance for $\nu > 2$, and kurtosis for $\nu > 3$.
-As such, it is often useful to restrict the support of $\nu$ to at least 1 or 2 (or even higher) ensure the existence of a mean or variance.
+For the Student-t distribution, the existence of various moments depends on the value of $\nu$: the mean exists for $\nu > 1$, variance for $\nu > 2$, and kurtosis for $\nu > 4$.
+As such, it is often useful to restrict the support of $\nu$ to at least 1 or 2 (or even higher) to ensure the existence of a mean or variance.
 
 A reasonable prior distribution for the degrees of freedom parameter is a Gamma
 distribution with shape parameter 2, and an inverse-scale (rate) parameter of 0.1 [@JuarezSteel2010a,@Stan-prior-choices],
@@ -126,7 +126,7 @@ $$
 $$
 So variance of data can be fit better by *either* increasing $\nu$ or increasing the scale $\sigma$.
 This will create posterior correlations between the parameters, and make it more difficult to sample the posterior distribution.
-We can reparameterize the model to make $\sigma$ and $\nu$ less correlated by multiplying the scale by the degrees of freedom. 
+We can reparameterize the model to make $\sigma$ and $\nu$ less correlated by multiplying the scale by a function of the degrees of freedom.
 $$
 \begin{aligned}
 y_i \sim \dt\left(\nu, \mu_i, \sigma \sqrt{\frac{\nu - 2}{\nu}} \right)
@@ -272,16 +272,16 @@ ggplot() +
 
 ## Robit
 
-The "robit" is a "robust" bivariate model.[@GelmanHill2007a, p. 125; @Liu2005a]
+The "robit" is a "robust" binary model.[@GelmanHill2007a, p. 125; @Liu2005a]
 For the link-function the robit uses the CDF of the Student-t distribution with $d$ degrees of freedom.
 $$
 \begin{aligned}[t]
 y_i &\sim \dBinom \left(n_i, \pi_i \right) \\
-\pi_i &= \int_{-\infty}^{\eta_i} \mathsf{StudentT}(x | \nu, 0, (\nu - 2)/ \nu) dx \\
+\pi_i &= \int_{-\infty}^{\eta_i} \mathsf{StudentT}(x | \nu, 0, \sqrt{(\nu - 2)/ \nu}) dx \\
 \eta_i &= \alpha + X \beta
 \end{aligned}
 $$
-Since the variance of a random variable distributed Student-$t$ is $d / d - 2$, the scale fixes the variance of the distribution at 1.
+Since the variance of a random variable distributed Student-$t$ is $d / (d - 2)$, the scale fixes the variance of the distribution at 1.
 Fixing the variance of the Student-$t$ distribution is not necessary if $d$ is fixed, but is necessary if $d$ were modeled as a parameter.
 Where $\nu$ is given a low degrees of freedom $\nu \in [3, 7]$, or a prior distribution.
 
@@ -295,9 +295,9 @@ $$
 $$
 The Bayesian analog is the [Laplace distribution](https://en.wikipedia.org/wiki/Laplace_distribution),
 $$
-\dlaplace(x | \mu, \sigma) = \frac{1}{2 \sigma} \left( - \frac{|x - \mu|}{\sigma} \right) .
+\dlaplace(x | \mu, \sigma) = \frac{1}{2 \sigma} \exp \left( - \frac{|x - \mu|}{\sigma} \right) .
 $$
-The Laplace distribution is analogous to least absolute deviations because the kernel of the distribution is $|x - \mu|$, so minimizing the likelihood will also minimize the least absolute distances.
+The Laplace distribution is analogous to least absolute deviations because the kernel of the distribution is $|x - \mu|$, so maximizing the likelihood will also minimize the least absolute distances.
 
 Thus, a linear regression with Laplace errors is analogous to a median regression.
 $$

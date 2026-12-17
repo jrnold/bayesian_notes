@@ -20,14 +20,14 @@ A GLM consists of three components:
 
 1.  A *probability distribution* (*family*) specifying the conditional
     distribution of the response variable.
-    In GLMs, the distribution is in the exponential family: Normal, Binomial, Poisson, Categorical, Multinomial, Poisson, Beta.
+    In GLMs, the distribution is in the exponential family: Normal, Binomial, Poisson, Categorical, Multinomial, Beta.
 
 1.  A *linear predictor*, which is a linear function of the predictors,
     $$
     \eta = \mat{X} \vec{\beta}.
     $$
 
-1.  A *link function* ($g(.)$) which maps the expected value to the  the linear predictor,
+1.  A *link function* ($g(.)$) which maps the expected value to the linear predictor,
     $$
     g(\mu) = \eta .
     $$
@@ -35,7 +35,7 @@ A GLM consists of three components:
     $$
     \mu = g^{-1}(\eta) .
     $$
-    The link function ($g$) and its inverse ($g^{-1}) translate $\eta$ from $(\-infty, +\infty)$ to the proper range for the probability distribution and back again.
+    The link function ($g$) and its inverse ($g^{-1}$) translate $\eta$ from $(-\infty, +\infty)$ to the proper range for the probability distribution and back again.
 
 These models are often estimated with MLE, as with the function `r rdoc("stats", "glm")`.
 These are also easily estimated in a Bayesian setting.
@@ -91,11 +91,11 @@ $$
 with positive mean parameter $\lambda_i \in (0, \infty)$.
 Since $\lambda_i$ has to be positive, the most common link function is the log,
 $$
-\log(\lambda_i) = \exp(\vec{x}_i' \vec{\beta})
+\log(\lambda_i) = \vec{x}_i' \vec{\beta}
 $$
 which has the inverse,
 $$
-\lambda_i = \log(\vec{x}_i \vec{\beta})
+\lambda_i = \exp(\vec{x}_i' \vec{\beta})
 $$
 
 In Stan, the Poisson distribution has two implementations:
@@ -126,14 +126,14 @@ The Negative Binomial distribution has an additional parameter that allows the v
 
 The outcome is modeled as a negative binomial distribution,
 $$
-y_i \sim \dBinom(\alpha_i, \beta)
+y_i \sim \dnbinom(\alpha_i, \beta)
 $$
 with shape $\alpha \in \R^{+}$ and inverse scale $\beta \in \R^{+}$, and $\E(y) = \alpha_i / \beta$ and $\Var(Y) = \frac{\alpha_i}{\beta^2}(\beta + 1)$.
 Then the mean can be modeled and transformed to the
 $$
 \begin{aligned}[t]
-\mu_i &= \log( \vec{x}_i \vec{\gamma} ) \\
-\alpha_i &= \mu_i / \beta
+\mu_i &= \exp( \vec{x}_i \vec{\gamma} ) \\
+\alpha_i &= \mu_i \beta
 \end{aligned}
 $$
 
@@ -146,13 +146,13 @@ with location parameter $\mu \in \R^{+}$ and over-dispersion parameter $\phi \in
 Then the mean can be modeled and transformed to the
 $$
 \begin{aligned}[t]
-\mu_i &= \log( \vec{x}_i \vec{\gamma} ) \\
+\mu_i &= \exp( \vec{x}_i \vec{\gamma} ) \\
 \end{aligned}
 $$
 
 In Stan, there are multiple parameterizations of the
 
--   `neg_binomial_lpdf(y | alpha, beta)`with shape parameter `alpha` and inverse scale parameter `beta`.
+-   `neg_binomial_lpdf(y | alpha, beta)` with shape parameter `alpha` and inverse scale parameter `beta`.
 -   `neg_binomial_2_lpdf(y | mu, phi)` with mean `mu` and over-dispersion parameter `phi`.
 -   `neg_binomial_2_log_lpdf(y | eta, phi)` with log-mean `eta` and over-dispersion parameter `phi`
 
@@ -172,7 +172,7 @@ $$
 and
 $$
 \begin{aligned}[t]
-\alpha_i &= \mu_i / \beta \\
+\alpha_i &= \mu_i \beta \\
 \mu_i &= \vec{x}_i \vec{\gamma}
 \end{aligned}
 $$
@@ -219,4 +219,4 @@ For general references on count models see
 
 @BDA3 [Ch 16], @GelmanHill2007a [Ch. 5-6], @McElreath2016a [Ch. 9]. @King1998a discusses MLE estimation of many common GLM models.
 
-Many econometrics/statistics textbooks, e.g. @Fox2016a, discuss GLMs. Though they are not derived from a Bayesian context, they can easily transferred.
+Many econometrics/statistics textbooks, e.g. @Fox2016a, discuss GLMs. Though they are not derived from a Bayesian context, they can easily be transferred.
