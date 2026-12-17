@@ -16,7 +16,7 @@ modeled data            Data, assigned distribution
 unmodeled data          Data not given a distribution
 modeled parameters      Parameters with an informative prior distribution
 unmodeled parameters    Parameters with non-informative prior distribution
-derived quantities      Variables defined deterministicically
+derived quantities      Variables defined deterministically
 
 See @GelmanHill2007a [p. 366]
 
@@ -36,7 +36,7 @@ Y = \mu + \sigma X,
 $$
 is equivalent to $Y \sim \dnorm(\mu, \sigma)$ (normal with mean $\mu$ and standard deviation $\sigma$).
 
-** Student-t distribution** (including Cauchy):
+**Student-t distribution** (including Cauchy):
 $$
 \begin{aligned}[t]
 X &\sim \dt{\nu}(0, 1) \\
@@ -50,7 +50,7 @@ $$
 i.e. $Y$ is distributed Student-$t$ with location $\mu$ and scale $\sigma$.
 
 
-In Stan, it can be useful parameterize distributions in terms of a mean 0, scale 1 parameters, and separate parameters for the locations and scales. E.g. with normal distributions,
+In Stan, it can be useful to parameterize distributions in terms of a mean 0, scale 1 parameters, and separate parameters for the locations and scales. E.g. with normal distributions,
 ```
 parameters {
   real mu;
@@ -91,7 +91,7 @@ And in HMC, it may induce a more tractable posterior density.
 
 ### Covariance-Correlation Matrix Decomposition
 
-The suggested method for modeling covariance matrices in Stan is the separation strategy which decomposes a covariance matrix $\Sigma$ can be decomposed into a standard deviation vector $\sigma$,  and a correlation matrix $R$ [@BarnardMcCullochMeng2000a],
+The suggested method for modeling covariance matrices in Stan is the separation strategy which decomposes a covariance matrix $\Sigma$ into a standard deviation vector $\sigma$,  and a correlation matrix $R$ [@BarnardMcCullochMeng2000a],
 $$
 \Sigma = \diag(\sigma) R \diag(\sigma) .
 $$
@@ -173,7 +173,7 @@ For a full-rank $N \times K$ matrix, the QR factorization is
 $$
 \mat{X} = \mat{Q} \mat{R} 
 $$
-where $\mat{Q}$ is an orthonormal matrix such that $\mat{Q}\T \mat{Q}$ and 
+where $\mat{Q}$ is an orthonormal matrix such that $\mat{Q}\T \mat{Q} = \mat{I}$ and
 $\mat{R}$ is an upper triangular matrix.
 
 Stan function
@@ -189,9 +189,9 @@ This is used for solving linear model.
 
 Suppose $\vec{\beta}$  is a $K \times 1$ vector, then
 $$
-\vec{eta} = \mat{x} \vec{\beta} = \mat{Q} \mat{R} \vec{\beta} = \mat{Q}^* \mat{R}^* \vec{\beta} .
+\vec{\eta} = \mat{X} \vec{\beta} =\mat{Q} \mat{R} \vec{\beta} = \mat{Q}^* \mat{R}^* \vec{\beta} .
 $$
-Suppose $\mat{theta} = \mat{R}^* \vec{\beta}$, then $\vec{eta} = \mat{Q}^* \mat{\theta}$ and $\vec{beta} = {\mat{R}^*}^{-1} \mat{\theta}$.
+Suppose $\mat{\theta} = \mat{R}^* \vec{\beta}$, then $\vec{\eta} = \mat{Q}^* \mat{\theta}$ and $\vec{\beta} ={\mat{R}^*}^{-1} \mat{\theta}$.
 
 [rstanarm](https://cran.r-project.org/web/packages/rstanarm/vignettes/lm.html) provides a prior for a normal linear model which uses the QR decomposition to parameterize a prior in terms of $R^2$.
 
@@ -213,14 +213,14 @@ $$
 where $\mat{L}$ is a lower-triangular matrix.
 
 - It is similar to a square root for a matrix.
-- It often more numerically stable or efficient to work with the Cholesky decomposition, than with
+- It is often more numerically stable or efficient to work with the Cholesky decomposition, than with
     a covariance matrix. When working with the covariance matrix, numerical precision can 
     result in a non positive definite matrix. However, working with $\mat{L}$ will ensure
     that $\mat{A} = \mat{L} \mat{L}\T$ will be positive definite.
     
 - In Stan
 
-    - Types types  `cholesky_factor_cov`, and `cholesky_factor_corr` represent the Cholesky factor
+    - Types  `cholesky_factor_cov`, and `cholesky_factor_corr` represent the Cholesky factor
         of covariance and correlation matrices, respectively.
     - Cholesky decomposition function is `cholesky_decompose(matrix A)`
     
@@ -231,7 +231,7 @@ where $\mat{L}$ is a lower-triangular matrix.
     - `multi_normal_cholesky_lpdf`
     
 The Cholesky factor is used for sampling from a multivariate normal distribution using i.i.d. standard normal distributions.
-Suppose $X_1, \dots, X_N$ are $N$ i.i.d. standard normal distributions, $\mat{\Omega}$ is an $N \times N$ lower-triangular matrix such that $\mat{\Omega} \mat{Omega}\T = \mat{\Sigma}$, and $\mu$ is an $N \times 1$ vector, then
+Suppose $X_1, \dots, X_N$ are $N$ i.i.d. standard normal distributions, $\mat{\Omega}$ is an $N \times N$ lower-triangular matrix such that $\mat{\Omega} \mat{\Omega}\T = \mat{\Sigma}$, and $\mu$ is an $N \times 1$ vector, then
 $$
 \vec{\mu} + \mat{\Omega} X \sim \dnorm(\vec{\mu}, \mat{\Sigma})
 $$
@@ -297,7 +297,7 @@ V(\tilde{\alpha}) &= \sigma_Y^{-2} \left[ V(\alpha) + \bar{X}^2 V(\beta) \right]
 $$
 For example, a weakly informative prior on $\tilde{\alpha}$ implies a prior on $\alpha$,
 $$
-\tilde{\alpha} \sim N(0, 10^2) \to \alpha \sim N \left( \frac{\beta \bar{X} - \bar{Y}}{\sigma_Y}, \sigma_Y^2 10^2 \right) .
+\tilde{\alpha} \sim N(0, 10^2) \to \alpha \sim N \left( \bar{Y} - \beta \bar{X}, \sigma_Y^2 10^2 \right) .
 $$
 
 $$

@@ -9,13 +9,13 @@ library("loo")
 ## Hierarchical Models
 
 -   *Hierarchical models:* often groups of parameters, $\{\theta_1, \dots, \theta_J\}$, are related.
--   E.g. countries, states, counties, years, etc. Even the regression coefficients, $\beta_1, \dots, \beta_k$ seen the in the [Shrinkage and Regularization] chapter.
+-   E.g. countries, states, counties, years, etc. Even the regression coefficients, $\beta_1, \dots, \beta_k$ seen in the [Shrinkage and Regularization] chapter.
 -   We can treat those $\theta_j$ as drawn from a *population distribution*, $\theta_j \sim p(\theta)$.
 -   The prior distribution $p(\theta)$ is called a *hyperprior* and its parameters are *hyperparameters*
 
 *Exchangeability:*
 
--   parameters $(\theta_1, \dots, \theta_J)$ are *exchangeable* if $p(\theta_1, \dots, \theta_J)$ don't depend on the indexes.
+-   parameters $(\theta_1, \dots, \theta_J)$ are *exchangeable* if $p(\theta_1, \dots, \theta_J)$ doesn't depend on the indexes.
 -   i.i.d. models are a special case of exchangeability.
 
 ## Baseball Hits
@@ -45,7 +45,7 @@ where $\mu_i \in (0, 1)$ is the player-specific batting average.
 Priors will be placed on the log-odds parameter, $\eta \in \R$,
 $$
 \begin{aligned}[t]
-\mu_i &\sim \frac{1}{1 + \exp(-\eta_i)} . \\
+\mu_i &= \frac{1}{1 + \exp(-\eta_i)} . \\
 \end{aligned}
 $$
 
@@ -61,7 +61,7 @@ This example considers three ways of modeling $\mu_i$:
     $$
     On the log odds scale, this places 95% of the probability mass between `r round(plogis(-5) * 100, 1)` and `r round(plogis(5) * 100, 1)` on the proportion scale.
 
-1.  **Non-pooled:** Each players (log-odds) batting average is independent, with each assigned a separate weak prior.
+1.  **Non-pooled:** Each player's (log-odds) batting average is independent, with each assigned a separate weak prior.
     $$
     \begin{aligned}[t]
     \eta_i &\sim \dnorm(0, 2.5)
@@ -158,13 +158,13 @@ select(bball1970,
   geom_point() +
   labs(x = expression(mu), y = "")
 ```
-The estimates of the no-pooling model is almost exactly the same as `BatAvg1`.
+The estimates of the no-pooling model are almost exactly the same as `BatAvg1`.
 The out-of-sample batting averages `BatAvg2` show regression to the mean.
 
 For these models, compare the overall out-of-sample performance by calculating the actual average out-of-sample log-pointwise predictive density (lppd), and the expected lppd using LOO-PSIS.
 The LOO-PSIS estimates of the out-of-sample lppd are optimistic.
 However, they still show the pooling and partial estimates as superior to the no-pooling estimates.
-The actual out-of-sample average lppd for the partial pooled model is the best fitting.
+The actual out-of-sample average lppd for the partially pooled model is the best fitting.
 ```{r warning=FALSE,message=FALSE}
 map2_df(names(fits), fits,
      function(nm, fit) {
@@ -178,7 +178,7 @@ map2_df(names(fits), fits,
 
 To see why this is the case, plot the average errors for each observation in- and out-of-sample.
 In-sample for the no-pooling model is zero, but it over-estimates (under-estimates) the players with the highest (lowest) batting averages in their first 45 at bats---this is regression to the mean.
-In sample, the partially pooling model shrinks the estimates towards the mean and reducing error.
+In sample, the partially pooled model shrinks the estimates towards the mean and reduces error.
 Out of sample, the errors of the partially pooled model are not much different than the no-pooling model, except that the extreme observations have lower errors.
 ```{r}
 select(bball1970,

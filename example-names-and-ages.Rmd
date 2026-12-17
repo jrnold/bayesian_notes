@@ -10,7 +10,7 @@ library("babynames")
 
 ## Statement of the problem
 
-Suppose I know your sex and name, can I guess you age?
+Suppose I know your sex and name, can I guess your age?
 
 The probability of an age given a name and sex,
 $$
@@ -157,7 +157,7 @@ baby_names <- bind_rows(baby_names, babynames_other)
 Consider someone with the name of "Emma" and sex is "female".
 What is the posterior distribution of their age,
 $$
-p(\text{age} | \text{name} = \text{"Emma"}, \text{sex} = \text{"F"}) =
+p(\text{age} | \text{name} = \text{"Emma"}, \text{sex} = \text{"F"}) \propto
 p(\text{name} = \text{"Emma"} | \text{age}, \text{sex} = \text{"F"}) p(\text{age} | \text{sex} = \text{"F"}) .
 $$
 
@@ -166,7 +166,7 @@ name <- "Emma"
 sex <- "F"
 ```
 
-Filter `babynames` to only include observations for the name "`r name`" and sex "`r name`":
+Filter `babynames` to only include observations for the name "`r name`" and sex "`r sex`":
 
 ```{r p_name_age}
 p_name_age <- baby_names %>%
@@ -192,13 +192,13 @@ posterior <-
   rename(likelihood = prop) %>%
   # fill in missing values with 0
   mutate(prior = if_else(is.na(prior), 0, prior),
-         # postrior
+         # posterior
          post = likelihood * prior,
          # normalize posterior to sum to 1
          post = post / sum(post))
 ```
 
-Let's plot the prior ($P(age)$), likelihood ($P(name | age)$),  and posterior ($P(name | age)$).
+Let's plot the prior ($P(age)$), likelihood ($P(name | age)$),  and posterior ($P(age | name)$).
 
 ```{r plot_posterior}
 posterior %>%
@@ -235,7 +235,7 @@ baby_names_joint <- baby_names %>%
 ```
 
 Calculate $p(name, sex)$ by summing the probabilities of all
-combinations of age and sex.
+values of age.
 
 ```{r}
 p_name_sex <- baby_names_joint %>%
@@ -274,7 +274,7 @@ inner_join(baby_names_joint,
 
 This example is derived from [How to Tell Someone’s Age When All You Know Is Her Name](https://fivethirtyeight.com/features/how-to-tell-someones-age-when-all-you-know-is-her-name/).
 
-Inferring characteristics of individuals given their name are common. See these related packages:
+Inferring characteristics of individuals given their name is common. See these related packages:
 
 -   [gender](https://github.com/ropensci/gender):     An R package for predicting gender from a name using historical name data.
 -   [genderizeR](https://github.com/kalimu/genderizeR) Another package for predicting gender from first names.
