@@ -32,7 +32,7 @@ for the intercept and coefficients:
 $$
 \begin{aligned}
 \alpha &\sim \dnorm(0, 10)\\
-\beta_k &\sim \dnorm(0, 2.5)
+\beta_j &\sim \dnorm(0, 2.5)
 \end{aligned}
 $$
 The Normal priors could be replaced by Student-$t$ priors with finite variance.
@@ -55,7 +55,7 @@ The reason this works well, is that if there are few 1's, additional 0's have li
 The *prior correction* model adjusts the intercept of the logit model to account for the difference between the sample and population proportions.
 Note that
 $$
-\pi_i = \frac{1}{1 + \exp(-\alpha - \mat{X} \beta)}
+\pi_i = \frac{1}{1 + \exp(-\alpha - \vec{x}_i\T \vec{\beta})}
 $$
 An unbalanced sample only affects the intercept.
 If $\alpha$ is the intercept estimated on the sample, the prior corrected intercept $\tilde{\alpha}$ is,
@@ -70,10 +70,10 @@ $$
 \begin{aligned}[t]
 y_i& \sim \dbernoulli(\pi_i) \\
 \pi_i &= \invlogit(\eta_i) \\
-\eta_i &= \tilde{\alpha} + X \beta  \\
+\eta_i &= \tilde{\alpha} + \vec{x}_i\T \vec{\beta}  \\
 \tilde{\alpha} &= \alpha - \ln \left(\frac{(1 - \tau) \bar{y}}{\tau (1 - \bar{y})}  \right) \\
 \alpha &\sim \dnorm(0, 10)  \\
-\beta &\sim \dnorm(0, 2.5)
+\beta_j &\sim \dnorm(0, 2.5)
 \end{aligned}
 $$
 This is implemented in `relogit1.stan`:
@@ -154,7 +154,7 @@ generated quantities {
 
 
 The *weighted likelihood* model weights the contributions of each observation to the likelihood with its probability of selection.
-As before, let $\mean{y}$ be the sample proportion of 1s in outcome, and 
+As before, let $\bar{y}$ be the sample proportion of 1s in outcome, and 
 $\tau$ be the known population proportion.
 The probability of selection, conditional on the outcome is,
 $$
@@ -168,7 +168,7 @@ $$
 The log-likelihood is written as a weighted log-likelihood:
 $$
 \begin{aligned}[t]
-\log L_w(\beta | y) &= \sum_i w_i \log \dbern (\pi_i)
+\log L_w(\vec{\beta} | y) &= \sum_i w_i \log \dbernoulli(\pi_i)
 \end{aligned}
 $$
 In Stan, this can be implemented by directly weighting the log-posterior contributions of each observation.

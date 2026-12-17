@@ -11,7 +11,7 @@ library("tidyverse")
 
 Consider the linear regression model with normal errors,
 $$
-y_i \sim \dnorm\left(\ X \beta, \sigma_i^2 \right) .
+y_i \sim \dnorm\left(\vec{x}_i\T \vec{\beta}, \sigma_i \right) .
 $$
 Note that since the term $\sigma_i$ is indexed by the observation, it can vary by observation.
 If $\sigma_i = \sigma$ for all $i$, then this corresponds to the classical homoskedastic linear regression.
@@ -41,9 +41,9 @@ The scale can also be modeled with covariates.
 
 It is common to model the log-transformation of the scale or variance to transform it to $\R$,
 $$
-\log \sigma_i \sim \dnorm(Z_i \gamma, \omega)
+\log \sigma_i \sim \dnorm(\vec{z}_i\T \vec{\gamma}, \omega)
 $$
-where $Z_i$ are covariates used to model the variance, which may or may not be the same as $X_i$.
+where $\vec{z}_i$ are covariates used to model the variance, which may or may not be the same as $\vec{x}_i$.
 
 Another common model is the variance as a function of the mean,
 $$
@@ -54,14 +54,14 @@ $$
 
 Consider the well-known normal approximation of the binomial distribution,
 $$
-\dBinom(n_i | N_i, \pi_i) \approx \dnorm(n_i | \pi N_i, \pi (1 - \pi) N_i) .
+\dBinom(n_i | N_i, \pi_i) \approx \dnorm(n_i | \pi N_i, \sqrt{\pi (1 - \pi) N_i}) .
 $$
 At the cost of treating the outcome as continuous rather than discrete,
-this approximation can provide a flexible model for over- or under-dispersion, by adding a dispersion term $\delta \in R^{+}$,
+this approximation can provide a flexible model for over- or under-dispersion, by adding a dispersion term $\delta \in \RealPos$,
 $$
-n_i \sim \dnorm(\pi N_i, \delta \pi (1 - \pi) N_i) .
+n_i \sim \dnorm(\pi N_i, \sqrt{\delta \pi (1 - \pi) N_i}) .
 $$
-A similar approximation can be applied to unbounded count models using the normal approximation to the Poisson, $\dpois(y_i | \lambda_i) \approx \dnorm(y_i | \lambda_i, \lambda_i)$.
+A similar approximation can be applied to unbounded count models using the normal approximation to the Poisson, $\dpois(y_i | \lambda_i) \approx \dnorm(y_i | \lambda_i, \sqrt{\lambda_i})$.
 
 ## Prior Distributions
 
@@ -70,21 +70,21 @@ distribution with unequal scale parameters as the product of a common global
 scale parameter ($\omega$), and observation specific local scale parameters,
 $\lambda_i$,[^globalmixture]
 $$
-y_i \sim \dnorm(X\beta, \lambda_i \omega) .
+y_i \sim \dnorm(\vec{x}_i\T \vec{\beta}, \lambda_i \omega) .
 $$
 If the local variance parameters are distributed inverse-gamma,
 $$
-\lambda^2 \sim \dinvgamma(\nu / 2, \nu / 2)
+\lambda_i^2 \sim \dinvgamma(\nu / 2, \nu / 2)
 $$
 then the above is equivalent to a regression with errors distributed Student-t with $\nu$ degrees of freedom,
 $$
-y_i \sim \dt\left(\nu, X \beta, \sigma \right) .
+y_i \sim \dt\left(\nu, \vec{x}_i\T \vec{\beta}, \omega \right) .
 $$
 
 Note that if a random variable $X$ is distributed inverse-gamma, it is equivalent
 to $1 / X$ being distributed gamma. In this example,
 $$
-\dinvgamma(\lambda^2 | \nu / 2, \nu / 2) = \dgamma\left(\frac{1}{\lambda^2} \middle| \nu / 2, \nu / 2\right) .
+\dinvgamma(\lambda_i^2 | \nu / 2, \nu / 2) = \dgamma\left(\frac{1}{\lambda_i^2} \middle| \nu / 2, \nu / 2\right) .
 $$
 
 **Example:** Simulate Student-$t$ distribution with $\nu$ degrees of freedom as a scale mixture of normal. For $s \in 1:S$,
@@ -102,23 +102,23 @@ $$
 $$
 Thus, the heteroskedastic likelihood is,
 $$
-y_i \sim \dnorm\left( \mu_i, \omega^2 \lambda_i^2\right)
+y_i \sim \dnorm\left( \mu_i, \omega \lambda_i \right)
 $$
 Note that since the number of $\lambda_i$ parameters is equal to the number of observations, this model will not have a proper posterior distribution without a proper prior distribution.
 However, if a proper prior is placed on $\lambda_i$, then the posterior distribution for this model exists.
 
 Suppose $1 / \lambda_i^2$ is distributed with a specific gamma distribution,
 $$
-1 / \lambda_i^2 \sim \dgamma(d / 2, d / 2) .
+1 / \lambda_i^2 \sim \dgamma(\nu / 2, \nu / 2) .
 $$
 
 $$
-\dt(y_i | \nu, \mu_i, \omega) = \int \dnorm(y | \mu_i, \omega^2 \lambda^2) \dinvgamma(\lambda^2 | \nu / 2, \nu / 2)  d  \lambda^2
+\dt(y_i | \nu, \mu_i, \omega) = \int \dnorm(y_i | \mu_i, \omega \lambda_i) \dinvgamma(\lambda_i^2 | \nu / 2, \nu / 2) \, \dd \lambda_i^2
 $$
 
 This is equivalent to a regression model with Student-t errors.
 $$
-y_i \sim \dt\left(d, \mu_i, \omega \right) .
+y_i \sim \dt\left(\nu, \mu_i, \omega \right) .
 $$
 Thus, "robust" regression models with Student-$t$ errors can be derived from a particular model of heteroskedastic normal errors.
 

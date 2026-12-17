@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="header">
 <h1 class="title">Updating: A Set of Bayesian Notes</h1>
@@ -636,7 +640,70 @@ However, I’m no longer working on these notes.</p>
 <p>Notes on Bayesian methods - written to supplement CS&amp;SS/STAT 564: Bayesian Statistics for the Social Sciences.</p>
 <p>These notes largely focus on the application and theory necessary for quantitative social scientists to successfully apply Bayesian statistical methods.</p>
 <p>I also don’t hesitate to link to those who have already explained things well, and focus my efforts on places where I haven’t found good explanations (or explanations I understand), or places where I need to write notes to deepen my own understanding.</p>
+<div id="notation" class="section level2 unnumbered hasAnchor">
+<h2>Notation<a href="index.html#notation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<table>
+<colgroup>
+<col width="47%" />
+<col width="52%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(n\)</span></td>
+<td>number of observations, indexed by <span class="math inline">\(i\)</span></td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(p\)</span></td>
+<td>number of predictors (columns of <span class="math inline">\(\mat{X}\)</span>, excluding the intercept)</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\vec{x}\)</span>, <span class="math inline">\(\mat{X}\)</span></td>
+<td>bold lowercase is a column vector; bold uppercase is a matrix</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\mat{X}\T\)</span></td>
+<td>transpose</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(y \sim \dnorm(\mu, \sigma)\)</span></td>
+<td>“is distributed as”; normal distributions are written with the standard deviation, as in Stan</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(p(\theta \mid y)\)</span></td>
+<td>densities: prior <span class="math inline">\(p(\theta)\)</span>, likelihood <span class="math inline">\(p(y \mid \theta)\)</span>, posterior <span class="math inline">\(p(\theta \mid y)\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\E[\cdot]\)</span>, <span class="math inline">\(\var[\cdot]\)</span>, <span class="math inline">\(\cov[\cdot, \cdot]\)</span>, <span class="math inline">\(\Pr[\cdot]\)</span></td>
+<td>expectation, variance, covariance, probability</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\hat{\theta}\)</span></td>
+<td>an estimate of <span class="math inline">\(\theta\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(y^{\rep}\)</span>, <span class="math inline">\(y^{\new}\)</span></td>
+<td>replicated data from the posterior predictive distribution; a new observation</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(S\)</span>, <span class="math inline">\(C\)</span></td>
+<td>number of posterior draws and number of chains; draw <span class="math inline">\(s\)</span> of chain <span class="math inline">\(c\)</span> is <span class="math inline">\(\theta_c^{(s)}\)</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\ind\{A\}\)</span></td>
+<td>indicator function: 1 if <span class="math inline">\(A\)</span> is true, else 0</td>
+</tr>
+</tbody>
+</table>
+<p>Parameters are written in lowercase and treated as random in a Bayesian model.
+The Stan programs keep Stan’s conventional data names, so <code>N</code> and <code>K</code> in Stan code are <span class="math inline">\(n\)</span> and <span class="math inline">\(p\)</span> in the text.</p>
 
+</div>
 </div>
 
             </section>

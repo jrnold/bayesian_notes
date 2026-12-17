@@ -198,9 +198,9 @@ summary(fit_qs1)
 
 While the likelihood is unidentified, weakly informative priors on the regression coefficients will deal with separation.
 $$
-\beta_k \sim \dnorm(0, 2.5)
+\beta_j \sim \dnorm(0, 2.5)
 $$
-where all the columns of $\code{x}$ are assumed to have unit variance (or be otherwise standardized).
+where all the columns of $\mathtt{x}$ are assumed to have unit variance (or be otherwise standardized).
 The half-Cauchy prior, $\dhalfcauchy(0, 2.5)$, suggested in @GelmanJakulinPittauEtAl2008a is insufficiently informative to deal with separation [@GhoshLiMitra2015a], but finite-variance weakly informative Student-t or Normal distributions will work.
 
 These are the priors suggested by [Stan](https://github.com/stan-dev/stan/wiki/Prior-Choice-Recommendations) and

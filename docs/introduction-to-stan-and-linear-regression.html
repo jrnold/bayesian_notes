@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="introduction-to-stan-and-linear-regression" class="section level1 hasAnchor" number="11">
 <h1><span class="header-section-number">11</span> Introduction to Stan and Linear Regression<a href="introduction-to-stan-and-linear-regression.html#introduction-to-stan-and-linear-regression" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -646,65 +650,65 @@ It is originally from <span class="citation">Duncan (1961)</span> and consists o
 <p>We will model <code>prestige</code> of each occupation as a function of its <code>education</code>, <code>income</code>, and <code>type</code>.</p>
 <p>A standard way to do this is with the OLS estimator:
 <span class="math display">\[\begin{multline}
-y_i = \beta_0 + \beta_1 I(\mathtt{type} = \mathtt{&quot;prof&quot;}) + \beta_2 I(\mathtt{type} = \mathtt{&quot;wc&quot;}) \\
+y_i = \beta_0 + \beta_1 \ind\{\mathtt{type} = \mathtt{&quot;prof&quot;}\} + \beta_2 \ind\{\mathtt{type} = \mathtt{&quot;wc&quot;}\} \\
 \quad + \beta_3 \mathtt{income} + \beta_4 \mathtt{education} + \epsilon_i
 \end{multline}\]</span></p>
 <div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="introduction-to-stan-and-linear-regression.html#cb70-1" tabindex="-1"></a>duncan_lm <span class="ot">&lt;-</span> <span class="fu">lm</span>(prestige <span class="sc">~</span> type <span class="sc">+</span> income <span class="sc">+</span> education, <span class="at">data =</span> Duncan)</span></code></pre></div>
-<p><span class="math display">\[y_i = x_i&#39; \beta + \epsilon_i\]</span>
-OLS finds <span class="math inline">\(\hat{\beta}_{OLS}\)</span> by minimizing the squared errors,
-<span class="math display">\[\hat{\beta}_{\text{OLS}} = \arg \min_{b} \sum_{i = 1}^n (y_i - x_i&#39; b)^2 .\]</span>
+<p><span class="math display">\[y_i = \vec{x}_i\T \vec{\beta} + \epsilon_i\]</span>
+OLS finds <span class="math inline">\(\hat{\vec{\beta}}_{\mathrm{OLS}}\)</span> by minimizing the squared errors,
+<span class="math display">\[\hat{\vec{\beta}}_{\mathrm{OLS}} = \argmin_{\vec{b}} \sum_{i = 1}^n (y_i - \vec{x}_i\T \vec{b})^2 .\]</span>
 OLS is an estimator of the (linear approximation of) the conditional expectation function,
-<span class="math display">\[\mathrm{CEF}(y_i | x_i) = E(y_i | x_i) = x_i&#39; \beta .\]</span></p>
-<p>For valid inference we need to make assumptions about <span class="math inline">\(\epsilon_i\)</span>, namely that they are uncorrelated with <span class="math inline">\(X\)</span>, <span class="math inline">\(\Cov(\epsilon, X) = 0\)</span>, and that they are i.i.d, <span class="math inline">\(\Cov(\epsilon_i, \epsilon_j) = 0\)</span>, <span class="math inline">\(\Var(\epsilon_i) = \sigma^2\)</span> for all <span class="math inline">\(i\)</span>.
-However, no specific distributional form is or needs to be assumed for <span class="math inline">\(\epsilon\)</span> since CLT results show that, asymptotically the sampling distribution of <span class="math inline">\(\beta\)</span> approaches the normal.
-Additionally, although <span class="math inline">\(\hat\sigma^2 = \sum_{i = 1}^n \hat\epsilon_i^2 / (n - k - 1)\)</span> is an estimator of <span class="math inline">\(\sigma^2\)</span>, standard errors of the standard error of the regression are not directly provided.</p>
-<p>However, the OLS estimator is also the same as the MLE estimator for <span class="math inline">\(\beta\)</span> (but not <span class="math inline">\(\sigma\)</span>):
+<span class="math display">\[\mathrm{CEF}(y_i \mid \vec{x}_i) = \E[y_i \mid \vec{x}_i] = \vec{x}_i\T \vec{\beta} .\]</span></p>
+<p>For valid inference we need to make assumptions about <span class="math inline">\(\epsilon_i\)</span>, namely that they are uncorrelated with <span class="math inline">\(\mat{X}\)</span>, <span class="math inline">\(\cov[\vec{\epsilon}, \mat{X}] = 0\)</span>, and that they are i.i.d, <span class="math inline">\(\cov[\epsilon_i, \epsilon_{i&#39;}] = 0\)</span>, <span class="math inline">\(\var[\epsilon_i] = \sigma^2\)</span> for all <span class="math inline">\(i\)</span>.
+However, no specific distributional form is or needs to be assumed for <span class="math inline">\(\epsilon\)</span> since CLT results show that, asymptotically the sampling distribution of <span class="math inline">\(\hat{\vec{\beta}}\)</span> approaches the normal.
+Additionally, although <span class="math inline">\(\hat\sigma^2 = \sum_{i = 1}^n \hat\epsilon_i^2 / (n - p - 1)\)</span> is an estimator of <span class="math inline">\(\sigma^2\)</span>, standard errors of the standard error of the regression are not directly provided.</p>
+<p>However, the OLS estimator is also the same as the MLE estimator for <span class="math inline">\(\vec{\beta}\)</span> (but not <span class="math inline">\(\sigma\)</span>):
 <span class="math display">\[\begin{aligned}[t]
-p(y_1, \dots, y_n | \beta, \sigma, x_1, \dots, x_n) &amp;= \prod_{i = 1}^n p(y_i | \beta, x_i) \\
-&amp;= \prod_{i = 1}^n N(y_i | x_i&#39; \beta, \sigma^2) \\
-&amp;= \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - x_i&#39; \beta)^2}{2 \sigma^2} \right)
+p(y_1, \dots, y_n | \vec{\beta}, \sigma, \vec{x}_1, \dots, \vec{x}_n) &amp;= \prod_{i = 1}^n p(y_i | \vec{\beta}, \sigma, \vec{x}_i) \\
+&amp;= \prod_{i = 1}^n \dnorm(y_i | \vec{x}_i\T \vec{\beta}, \sigma) \\
+&amp;= \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - \vec{x}_i\T \vec{\beta})^2}{2 \sigma^2} \right)
 \end{aligned}\]</span>
 so,
-<span class="math display">\[\hat{\beta}_{MLE}, \hat{\sigma}_{MLE} = \arg\max_{b,s} \prod_{i = 1}^n N(y_i | x_i&#39; b, s^2)  .\]</span>
-And <span class="math inline">\(\hat{\beta}_{MLE} = \hat{\beta}_{OLS}\)</span>.</p>
-<p>Note that the OLS estimator is equivalent to the MLE estimator of <span class="math inline">\(\beta\)</span>,
+<span class="math display">\[\hat{\vec{\beta}}_{\mathrm{MLE}}, \hat{\sigma}_{\mathrm{MLE}} = \argmax_{\vec{b},s} \prod_{i = 1}^n \dnorm(y_i | \vec{x}_i\T \vec{b}, s)  .\]</span>
+And <span class="math inline">\(\hat{\vec{\beta}}_{\mathrm{MLE}} = \hat{\vec{\beta}}_{\mathrm{OLS}}\)</span>.</p>
+<p>Note that the OLS estimator is equivalent to the MLE estimator of <span class="math inline">\(\vec{\beta}\)</span>,
 <span class="math display">\[\begin{aligned}[t]
-\hat{\beta}_{MLE} &amp;= \arg \max_{b} \prod_{i = 1}^n N(y_i | x_i&#39; b, \sigma^2) \\
-&amp;=  \arg \max_{b} \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - x_i&#39; \beta)^2}{2 \sigma^2} \right) \\
-&amp;= \arg \max_{b} \log \left( \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - x_i&#39; \beta)^2}{2 \sigma^2} \right) \right) \\
-&amp;= \arg \max_{b} \sum_{i = 1}^n - \log \sigma - \frac{1}{2} \log 2 \pi + \frac{-(y_i - x_i&#39; \beta)^2}{2 \sigma^2} \\
-&amp;= \arg \max_{b} \sum_{i = 1}^n  -(y_i - x_i&#39; \beta)^2 \\
-&amp;= \arg \min_{b} \sum_{i = 1}^n  (y_i - x_i&#39; \beta)^2  \\
-&amp;= \hat{\beta}_{OLS}
+\hat{\vec{\beta}}_{\mathrm{MLE}} &amp;= \argmax_{\vec{b}} \prod_{i = 1}^n \dnorm(y_i | \vec{x}_i\T \vec{b}, \sigma) \\
+&amp;=  \argmax_{\vec{b}} \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - \vec{x}_i\T \vec{b})^2}{2 \sigma^2} \right) \\
+&amp;= \argmax_{\vec{b}} \log \left( \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - \vec{x}_i\T \vec{b})^2}{2 \sigma^2} \right) \right) \\
+&amp;= \argmax_{\vec{b}} \sum_{i = 1}^n - \log \sigma - \frac{1}{2} \log 2 \pi + \frac{-(y_i - \vec{x}_i\T \vec{b})^2}{2 \sigma^2} \\
+&amp;= \argmax_{\vec{b}} \sum_{i = 1}^n  -(y_i - \vec{x}_i\T \vec{b})^2 \\
+&amp;= \argmin_{\vec{b}} \sum_{i = 1}^n  (y_i - \vec{x}_i\T \vec{b})^2  \\
+&amp;= \hat{\vec{\beta}}_{\mathrm{OLS}}
 \end{aligned}\]</span>
-However, the estimator of <span class="math inline">\(\sigma^2_{MLE} \neq \sigma^2_{OLS}\)</span>.</p>
+However, the estimator of <span class="math inline">\(\sigma^2_{\mathrm{MLE}} \neq \sigma^2_{\mathrm{OLS}}\)</span>.</p>
 <div id="bayesian-model-with-improper-priors" class="section level3 hasAnchor" number="11.1.1">
 <h3><span class="header-section-number">11.1.1</span> Bayesian Model with Improper priors<a href="introduction-to-stan-and-linear-regression.html#bayesian-model-with-improper-priors" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>In Bayesian inference, our target is the posterior distribution of the parameters, <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\sigma\)</span>: <span class="math inline">\(p(\beta, \sigma | y, X)\)</span>.</p>
-<p><span class="math display">\[p(\beta, \sigma | y, X) \propto p(y | \beta, \sigma) p(\beta, \sigma)\]</span></p>
-<p>For a Bayesian linear regression model, we’ll need to specify distributions for <span class="math inline">\(p(y | \beta, \sigma)\)</span> and <span class="math inline">\(p(\beta, \sigma)\)</span>.</p>
-<p><strong>Likelihood:</strong> <span class="math inline">\(p(y_i | x_i, \beta, \sigma)\)</span> suppose that the observations are distributed independent normal:
-<span class="math display">\[y_i \sim \dnorm(\beta&#39;x_i, \sigma^2)\]</span></p>
-<p><strong>Priors:</strong> The model needs to specify a prior distribution for the parameters <span class="math inline">\((\beta, \sigma)\)</span>.
-Rather than specify a single distribution for <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\sigma\)</span>, it will be easier to specify independent (separate) distributions for <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\sigma\)</span>.</p>
+<p>In Bayesian inference, our target is the posterior distribution of the parameters, <span class="math inline">\(\vec{\beta}\)</span> and <span class="math inline">\(\sigma\)</span>: <span class="math inline">\(p(\vec{\beta}, \sigma | \vec{y}, \mat{X})\)</span>.</p>
+<p><span class="math display">\[p(\vec{\beta}, \sigma | \vec{y}, \mat{X}) \propto p(\vec{y} | \vec{\beta}, \sigma, \mat{X}) p(\vec{\beta}, \sigma)\]</span></p>
+<p>For a Bayesian linear regression model, we’ll need to specify distributions for <span class="math inline">\(p(\vec{y} | \vec{\beta}, \sigma, \mat{X})\)</span> and <span class="math inline">\(p(\vec{\beta}, \sigma)\)</span>.</p>
+<p><strong>Likelihood:</strong> <span class="math inline">\(p(y_i | \vec{x}_i, \vec{\beta}, \sigma)\)</span> suppose that the observations are distributed independent normal:
+<span class="math display">\[y_i \sim \dnorm(\vec{x}_i\T \vec{\beta}, \sigma)\]</span></p>
+<p><strong>Priors:</strong> The model needs to specify a prior distribution for the parameters <span class="math inline">\((\vec{\beta}, \sigma)\)</span>.
+Rather than specify a single distribution for <span class="math inline">\(\vec{\beta}\)</span> and <span class="math inline">\(\sigma\)</span>, it will be easier to specify independent (separate) distributions for <span class="math inline">\(\vec{\beta}\)</span> and <span class="math inline">\(\sigma\)</span>.</p>
 <p>We will use what are called <em>improper uniform priors</em>.
 An improper prior is,
 <span class="math display">\[p(\theta) \propto C\]</span>
 where <span class="math inline">\(C\)</span> is some constant.
 This function puts an equal density on all values of the support of <span class="math inline">\(\theta\)</span>.
-This function is not a proper probability density function since <span class="math inline">\(\int_{\theta \in \Theta} C d \theta = \infty\)</span>.
+This function is not a proper probability density function since <span class="math inline">\(\int_{\theta \in \Theta} C \dd \theta = \infty\)</span>.
 However, for some Bayesian models, the prior does not need to be a proper probability function for the posterior to be a probability function.
-In this example we will put improper prior distributions on <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\sigma\)</span>.
-<span class="math display">\[p(\beta, \sigma) = C\]</span></p>
+In this example we will put improper prior distributions on <span class="math inline">\(\vec{\beta}\)</span> and <span class="math inline">\(\sigma\)</span>.
+<span class="math display">\[p(\vec{\beta}, \sigma) = C\]</span></p>
 <p><span class="math display">\[\begin{aligned}
-p(\beta, \sigma | x, y) &amp;\propto p(y| \beta, \sigma, x) p(\beta, \sigma, x) \\
-&amp;= \prod_{i = 1}^n N(y_i | x_i&#39; \beta, \sigma^2) \cdot C \\
-&amp;\propto \prod_{i = 1}^n N(y_i | x_i&#39; \beta, \sigma^2)
+p(\vec{\beta}, \sigma | \mat{X}, \vec{y}) &amp;\propto p(\vec{y}| \vec{\beta}, \sigma, \mat{X}) p(\vec{\beta}, \sigma) \\
+&amp;= \prod_{i = 1}^n \dnorm(y_i | \vec{x}_i\T \vec{\beta}, \sigma) \cdot C \\
+&amp;\propto \prod_{i = 1}^n \dnorm(y_i | \vec{x}_i\T \vec{\beta}, \sigma)
 \end{aligned}\]</span></p>
 <p>Note that under the improper priors, the posterior is proportional to the likelihood,
-<span class="math display">\[p(\beta, \sigma | x, y) \propto p(y | x, \beta, \sigma)\]</span>
+<span class="math display">\[p(\vec{\beta}, \sigma | \mat{X}, \vec{y}) \propto p(\vec{y} | \mat{X}, \vec{\beta}, \sigma)\]</span>
 Thus the MAP (maximum a posteriori) estimator is the same as the MLE,
-<span class="math display">\[\hat{\beta}_{MAP}, \hat{\sigma}_{MAP} = \arg\max_{\beta, \sigma} p(\beta, \sigma | x, y) = \arg \max_{\beta, \sigma} p(y | x, \beta, \sigma) = \hat{\beta}_{MLE}, \hat{\sigma}_{MLE}\]</span></p>
+<span class="math display">\[\hat{\vec{\beta}}_{\mathrm{MAP}}, \hat{\sigma}_{\mathrm{MAP}} = \argmax_{\vec{\beta}, \sigma} p(\vec{\beta}, \sigma | \mat{X}, \vec{y}) = \argmax_{\vec{\beta}, \sigma} p(\vec{y} | \mat{X}, \vec{\beta}, \sigma) = \hat{\vec{\beta}}_{\mathrm{MLE}}, \hat{\sigma}_{\mathrm{MLE}}\]</span></p>
 </div>
 </div>
 <div id="stan-model" class="section level2 hasAnchor" number="11.2">
@@ -809,7 +813,7 @@ If the Stan model does not give you a syntax error when parsing the model, it sh
 <p>The data types in Stan are all numeric (either integers or reals), but they
 include matrices and vectors. However, there is nothing like a data frame in
 Stan. Whereas in the R function <code>lm</code> we can provide a formula and a data set
-for where to look for objects, and the function will create the appropriate <span class="math inline">\(X\)</span>
+for where to look for objects, and the function will create the appropriate <span class="math inline">\(\mat{X}\)</span>
 matrix for the regression, we will need to create that matrix
 ourselves—expanding categorical variables to indicator variables, and
 expanding interactions and other functions of the predictors.</p>
@@ -827,7 +831,7 @@ expanding interactions and other functions of the predictors.</p>
 <span id="cb75-7"><a href="introduction-to-stan-and-linear-regression.html#cb75-7" tabindex="-1"></a>  <span class="at">use_log_lik =</span> <span class="cn">FALSE</span></span>
 <span id="cb75-8"><a href="introduction-to-stan-and-linear-regression.html#cb75-8" tabindex="-1"></a>)</span></code></pre></div>
 <p>We still need to provide the values for the prior distributions.
-For specific values of the prior distributions, assume uninformative priors for <code>beta</code> by setting the mean to zero and the variances to large numbers.</p>
+For specific values of the prior distributions, assume uninformative priors for <code>beta</code> by setting the mean to zero and the scales to large numbers.</p>
 <div class="sourceCode" id="cb76"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb76-1"><a href="introduction-to-stan-and-linear-regression.html#cb76-1" tabindex="-1"></a>mod1_data<span class="sc">$</span>scale_alpha <span class="ot">&lt;-</span> <span class="fu">sd</span>(y) <span class="sc">*</span> <span class="dv">10</span></span>
 <span id="cb76-2"><a href="introduction-to-stan-and-linear-regression.html#cb76-2" tabindex="-1"></a>mod1_data<span class="sc">$</span>scale_beta <span class="ot">&lt;-</span> <span class="fu">apply</span>(X, <span class="dv">2</span>, sd) <span class="sc">*</span> <span class="fu">sd</span>(y) <span class="sc">*</span> <span class="fl">2.5</span></span>
 <span id="cb76-3"><a href="introduction-to-stan-and-linear-regression.html#cb76-3" tabindex="-1"></a>mod1_data<span class="sc">$</span>rate_sigma <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">sd</span>(y)</span></code></pre></div>

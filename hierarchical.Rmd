@@ -10,7 +10,7 @@ library("broom.mixed")
 ## Hierarchical Models
 
 -   *Hierarchical models:* often groups of parameters, $\{\theta_1, \dots, \theta_J\}$, are related.
--   E.g. countries, states, counties, years, etc. Even the regression coefficients, $\beta_1, \dots, \beta_k$ seen in the [Shrinkage and Regularization] chapter.
+-   E.g. countries, states, counties, years, etc. Even the regression coefficients, $\beta_1, \dots, \beta_p$ seen in the [Shrinkage and Regularization] chapter.
 -   We can treat those $\theta_j$ as drawn from a *population distribution*, $\theta_j \sim p(\theta)$.
 -   The prior distribution $p(\theta)$ is called a *hyperprior* and its parameters are *hyperparameters*
 

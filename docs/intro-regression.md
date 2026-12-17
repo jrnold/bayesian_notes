@@ -38,7 +38,7 @@ We will model `prestige` of each occupation as a function of its `education`, `i
 A standard way to do this is with the OLS estimator:
 $$
 \begin{multline}
-y_i = \beta_0 + \beta_1 I(\mathtt{type} = \mathtt{"prof"}) + \beta_2 I(\mathtt{type} = \mathtt{"wc"}) \\
+y_i = \beta_0 + \beta_1 \ind\{\mathtt{type} = \mathtt{"prof"}\} + \beta_2 \ind\{\mathtt{type} = \mathtt{"wc"}\} \\
 \quad + \beta_3 \mathtt{income} + \beta_4 \mathtt{education} + \epsilon_i
 \end{multline}
 $$
@@ -49,66 +49,66 @@ duncan_lm <- lm(prestige ~ type + income + education, data = Duncan)
 ```
 
 $$
-y_i = x_i' \beta + \epsilon_i
+y_i = \vec{x}_i\T \vec{\beta} + \epsilon_i
 $$
-OLS finds $\hat{\beta}_{OLS}$ by minimizing the squared errors,
+OLS finds $\hat{\vec{\beta}}_{\mathrm{OLS}}$ by minimizing the squared errors,
 $$
-\hat{\beta}_{\text{OLS}} = \arg \min_{b} \sum_{i = 1}^n (y_i - x_i' b)^2 .
+\hat{\vec{\beta}}_{\mathrm{OLS}} = \argmin_{\vec{b}} \sum_{i = 1}^n (y_i - \vec{x}_i\T \vec{b})^2 .
 $$
 OLS is an estimator of the (linear approximation of) the conditional expectation function,
 $$
-\mathrm{CEF}(y_i | x_i) = E(y_i | x_i) = x_i' \beta .
+\mathrm{CEF}(y_i \mid \vec{x}_i) = \E[y_i \mid \vec{x}_i] = \vec{x}_i\T \vec{\beta} .
 $$
 
-For valid inference we need to make assumptions about $\epsilon_i$, namely that they are uncorrelated with $X$, $\Cov(\epsilon, X) = 0$, and that they are i.i.d, $\Cov(\epsilon_i, \epsilon_j) = 0$, $\Var(\epsilon_i) = \sigma^2$ for all $i$.
-However, no specific distributional form is or needs to be assumed for $\epsilon$ since CLT results show that, asymptotically the sampling distribution of $\beta$ approaches the normal.
-Additionally, although $\hat\sigma^2 = \sum_{i = 1}^n \hat\epsilon_i^2 / (n - k - 1)$ is an estimator of $\sigma^2$, standard errors of the standard error of the regression are not directly provided.
+For valid inference we need to make assumptions about $\epsilon_i$, namely that they are uncorrelated with $\mat{X}$, $\cov[\vec{\epsilon}, \mat{X}] = 0$, and that they are i.i.d, $\cov[\epsilon_i, \epsilon_{i'}] = 0$, $\var[\epsilon_i] = \sigma^2$ for all $i$.
+However, no specific distributional form is or needs to be assumed for $\epsilon$ since CLT results show that, asymptotically the sampling distribution of $\hat{\vec{\beta}}$ approaches the normal.
+Additionally, although $\hat\sigma^2 = \sum_{i = 1}^n \hat\epsilon_i^2 / (n - p - 1)$ is an estimator of $\sigma^2$, standard errors of the standard error of the regression are not directly provided.
 
-However, the OLS estimator is also the same as the MLE estimator for $\beta$ (but not $\sigma$):
+However, the OLS estimator is also the same as the MLE estimator for $\vec{\beta}$ (but not $\sigma$):
 $$
 \begin{aligned}[t]
-p(y_1, \dots, y_n | \beta, \sigma, x_1, \dots, x_n) &= \prod_{i = 1}^n p(y_i | \beta, x_i) \\
-&= \prod_{i = 1}^n N(y_i | x_i' \beta, \sigma^2) \\
-&= \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - x_i' \beta)^2}{2 \sigma^2} \right)
+p(y_1, \dots, y_n | \vec{\beta}, \sigma, \vec{x}_1, \dots, \vec{x}_n) &= \prod_{i = 1}^n p(y_i | \vec{\beta}, \sigma, \vec{x}_i) \\
+&= \prod_{i = 1}^n \dnorm(y_i | \vec{x}_i\T \vec{\beta}, \sigma) \\
+&= \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - \vec{x}_i\T \vec{\beta})^2}{2 \sigma^2} \right)
 \end{aligned}
 $$
 so,
 $$
-\hat{\beta}_{MLE}, \hat{\sigma}_{MLE} = \arg\max_{b,s} \prod_{i = 1}^n N(y_i | x_i' b, s^2)  .
+\hat{\vec{\beta}}_{\mathrm{MLE}}, \hat{\sigma}_{\mathrm{MLE}} = \argmax_{\vec{b},s} \prod_{i = 1}^n \dnorm(y_i | \vec{x}_i\T \vec{b}, s)  .
 $$
-And $\hat{\beta}_{MLE} = \hat{\beta}_{OLS}$.
+And $\hat{\vec{\beta}}_{\mathrm{MLE}} = \hat{\vec{\beta}}_{\mathrm{OLS}}$.
 
-Note that the OLS estimator is equivalent to the MLE estimator of $\beta$,
+Note that the OLS estimator is equivalent to the MLE estimator of $\vec{\beta}$,
 $$
 \begin{aligned}[t]
-\hat{\beta}_{MLE} &= \arg \max_{b} \prod_{i = 1}^n N(y_i | x_i' b, \sigma^2) \\
-&=  \arg \max_{b} \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - x_i' \beta)^2}{2 \sigma^2} \right) \\
-&= \arg \max_{b} \log \left( \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - x_i' \beta)^2}{2 \sigma^2} \right) \right) \\
-&= \arg \max_{b} \sum_{i = 1}^n - \log \sigma - \frac{1}{2} \log 2 \pi + \frac{-(y_i - x_i' \beta)^2}{2 \sigma^2} \\
-&= \arg \max_{b} \sum_{i = 1}^n  -(y_i - x_i' \beta)^2 \\
-&= \arg \min_{b} \sum_{i = 1}^n  (y_i - x_i' \beta)^2  \\
-&= \hat{\beta}_{OLS}
+\hat{\vec{\beta}}_{\mathrm{MLE}} &= \argmax_{\vec{b}} \prod_{i = 1}^n \dnorm(y_i | \vec{x}_i\T \vec{b}, \sigma) \\
+&=  \argmax_{\vec{b}} \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - \vec{x}_i\T \vec{b})^2}{2 \sigma^2} \right) \\
+&= \argmax_{\vec{b}} \log \left( \prod_{i = 1}^n \frac{1}{\sigma \sqrt{2 \pi}} \exp \left( \frac{-(y_i - \vec{x}_i\T \vec{b})^2}{2 \sigma^2} \right) \right) \\
+&= \argmax_{\vec{b}} \sum_{i = 1}^n - \log \sigma - \frac{1}{2} \log 2 \pi + \frac{-(y_i - \vec{x}_i\T \vec{b})^2}{2 \sigma^2} \\
+&= \argmax_{\vec{b}} \sum_{i = 1}^n  -(y_i - \vec{x}_i\T \vec{b})^2 \\
+&= \argmin_{\vec{b}} \sum_{i = 1}^n  (y_i - \vec{x}_i\T \vec{b})^2  \\
+&= \hat{\vec{\beta}}_{\mathrm{OLS}}
 \end{aligned}
 $$
-However, the estimator of $\sigma^2_{MLE} \neq \sigma^2_{OLS}$.
+However, the estimator of $\sigma^2_{\mathrm{MLE}} \neq \sigma^2_{\mathrm{OLS}}$.
 
 ### Bayesian Model with Improper priors
 
-In Bayesian inference, our target is the posterior distribution of the parameters, $\beta$ and $\sigma$:  $p(\beta, \sigma | y, X)$.
+In Bayesian inference, our target is the posterior distribution of the parameters, $\vec{\beta}$ and $\sigma$:  $p(\vec{\beta}, \sigma | \vec{y}, \mat{X})$.
 
 $$
-p(\beta, \sigma | y, X) \propto p(y | \beta, \sigma) p(\beta, \sigma)
+p(\vec{\beta}, \sigma | \vec{y}, \mat{X}) \propto p(\vec{y} | \vec{\beta}, \sigma, \mat{X}) p(\vec{\beta}, \sigma)
 $$
 
-For a Bayesian linear regression model, we'll need to specify distributions for $p(y | \beta, \sigma)$ and $p(\beta, \sigma)$.
+For a Bayesian linear regression model, we'll need to specify distributions for $p(\vec{y} | \vec{\beta}, \sigma, \mat{X})$ and $p(\vec{\beta}, \sigma)$.
 
-**Likelihood:** $p(y_i | x_i, \beta, \sigma)$ suppose that the observations are distributed independent normal:
+**Likelihood:** $p(y_i | \vec{x}_i, \vec{\beta}, \sigma)$ suppose that the observations are distributed independent normal:
 $$
-y_i \sim \dnorm(\beta'x_i, \sigma^2)
+y_i \sim \dnorm(\vec{x}_i\T \vec{\beta}, \sigma)
 $$
 
-**Priors:** The model needs to specify a prior distribution for the parameters $(\beta, \sigma)$.
-Rather than specify a single distribution for $\beta$ and $\sigma$, it will be easier to specify independent (separate) distributions for $\beta$ and $\sigma$.
+**Priors:** The model needs to specify a prior distribution for the parameters $(\vec{\beta}, \sigma)$.
+Rather than specify a single distribution for $\vec{\beta}$ and $\sigma$, it will be easier to specify independent (separate) distributions for $\vec{\beta}$ and $\sigma$.
 
 We will use what are called *improper uniform priors*.
 An improper prior is,
@@ -117,28 +117,28 @@ p(\theta) \propto C
 $$
 where $C$ is some constant.
 This function puts an equal density on all values of the support of $\theta$.
-This function is not a proper probability density function since $\int_{\theta \in \Theta} C d \theta = \infty$.
+This function is not a proper probability density function since $\int_{\theta \in \Theta} C \dd \theta = \infty$.
 However, for some Bayesian models, the prior does not need to be a proper probability function for the posterior to be a probability function.
-In this example we will put improper prior distributions on $\beta$ and $\sigma$.
+In this example we will put improper prior distributions on $\vec{\beta}$ and $\sigma$.
 $$
-p(\beta, \sigma) = C
+p(\vec{\beta}, \sigma) = C
 $$
 
 $$
 \begin{aligned}
-p(\beta, \sigma | x, y) &\propto p(y| \beta, \sigma, x) p(\beta, \sigma, x) \\
-&= \prod_{i = 1}^n N(y_i | x_i' \beta, \sigma^2) \cdot C \\
-&\propto \prod_{i = 1}^n N(y_i | x_i' \beta, \sigma^2)
+p(\vec{\beta}, \sigma | \mat{X}, \vec{y}) &\propto p(\vec{y}| \vec{\beta}, \sigma, \mat{X}) p(\vec{\beta}, \sigma) \\
+&= \prod_{i = 1}^n \dnorm(y_i | \vec{x}_i\T \vec{\beta}, \sigma) \cdot C \\
+&\propto \prod_{i = 1}^n \dnorm(y_i | \vec{x}_i\T \vec{\beta}, \sigma)
 \end{aligned}
 $$
 
 Note that under the improper priors, the posterior is proportional to the likelihood,
 $$
-p(\beta, \sigma | x, y) \propto p(y | x, \beta, \sigma)
+p(\vec{\beta}, \sigma | \mat{X}, \vec{y}) \propto p(\vec{y} | \mat{X}, \vec{\beta}, \sigma)
 $$
 Thus the MAP (maximum a posteriori) estimator is the same as the MLE,
 $$
-\hat{\beta}_{MAP}, \hat{\sigma}_{MAP} = \arg\max_{\beta, \sigma} p(\beta, \sigma | x, y) = \arg \max_{\beta, \sigma} p(y | x, \beta, \sigma) = \hat{\beta}_{MLE}, \hat{\sigma}_{MLE}
+\hat{\vec{\beta}}_{\mathrm{MAP}}, \hat{\sigma}_{\mathrm{MAP}} = \argmax_{\vec{\beta}, \sigma} p(\vec{\beta}, \sigma | \mat{X}, \vec{y}) = \argmax_{\vec{\beta}, \sigma} p(\vec{y} | \mat{X}, \vec{\beta}, \sigma) = \hat{\vec{\beta}}_{\mathrm{MLE}}, \hat{\sigma}_{\mathrm{MLE}}
 $$
 
 ## Stan Model
@@ -267,7 +267,7 @@ In order to sample from the model, we need to at least give it the values for th
 The data types in Stan are all numeric (either integers or reals), but they
 include matrices and vectors. However, there is nothing like a data frame in
 Stan. Whereas in the R function `lm` we can provide a formula and a data set
-for where to look for objects, and the function will create the appropriate $X$
+for where to look for objects, and the function will create the appropriate $\mat{X}$
 matrix for the regression, we will need to create that matrix
 ourselves---expanding categorical variables to indicator variables, and
 expanding interactions and other functions of the predictors.
@@ -294,7 +294,7 @@ mod1_data <- list(
 ```
 
 We still need to provide the values for the prior distributions.
-For specific values of the prior distributions, assume uninformative priors for `beta` by setting the mean to zero and the variances to large numbers.
+For specific values of the prior distributions, assume uninformative priors for `beta` by setting the mean to zero and the scales to large numbers.
 
 
 ``` r

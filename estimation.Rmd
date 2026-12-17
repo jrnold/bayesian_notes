@@ -16,7 +16,7 @@ Let $L(\theta, \hat{\theta})$ be a loss function. Examples of loss-functions inc
 Let $\hat{\theta}(x)$ be an estimator.
 The **Bayes risk** of $\hat{\theta}$ is the expected value of the loss function over the probability distribution of $\theta$.
 $$
-\E_{\pi}(L(\theta, \hat{\theta})) = \int L(\theta, \hat{\theta}) \pi(\theta) d\,\theta
+\E_{\pi}[L(\theta, \hat{\theta})] = \int L(\theta, \hat{\theta}) \pi(\theta) \dd \theta
 $$
 
 An estimator is a **Bayes estimator** if it minimizes the Bayes risk over all estimators.
@@ -34,7 +34,7 @@ An estimator is a **Bayes estimator** if it minimizes the Bayes risk over all es
 
 The posterior mode can often be directly estimated by maximizing the posterior distribution,
 $$
-\hat{\theta}_{\text{mode}} = \arg \max_{\theta} p(\theta | y) .
+\hat{\theta}_{\mathrm{mode}} = \argmax_{\theta} p(\theta | y) .
 $$
 This is called **maximum a posteriori** (MAP) estimation.
 
@@ -44,7 +44,7 @@ This is called **maximum a posteriori** (MAP) estimation.
 
 A $p \times 100$ credible interval of a parameter $\theta$ with distribution $f(\theta)$ is an interval $(a, b)$ such that,
 $$
-CI(\theta | p) = (a, b) s.t. \int_{a}^{b} f(\theta) \,d\theta = p.
+CI(\theta | p) = (a, b) s.t. \int_{a}^{b} f(\theta) \dd \theta = p.
 $$
 
 The credible interval is not uniquely defined.
@@ -66,7 +66,7 @@ The HPD
 -   may not be a convex interval if it is a multimodal distribution. (Though that may be a desirable feature.)
 
 -   unlike the central interval, not invariant under transformation. For some function $g$,
-    if $CI_{HPD}(\theta) = (a, b)$, then generally $CI(g(\theta)) \neq (g(a), g(b))$.
+    if $CI_{\mathrm{HPD}}(\theta) = (a, b)$, then generally $CI(g(\theta)) \neq (g(a), g(b))$.
     However, for the equal-tailed interval, $CI(g(\theta)) = (g(a), g(b))$.
 
 How to calculate?
@@ -103,9 +103,9 @@ Choosing an estimate is an action that aims to minimize the loss function of gue
 Given $\theta$ and its distribution $p(\theta)$ and a loss function $L(a, \theta)$,
 the optimal action $a^*$ from a set of actions $\mathcal{A}$ is
 $$
-a^* = \arg \min_{a \in \mathcal{A}} \int p(\theta) L(a, \theta) \,d \theta .
+a^* = \argmin_{a \in \mathcal{A}} \int p(\theta) L(a, \theta) \dd \theta .
 $$
 If we only have a sample of size $S$ from $p(\theta)$ (as in a posterior distribution estimated by MCMC), the optimal decision would be calculated as:
 $$
-a^* = \arg \min_{a \in \mathcal{A}} \sum_{s = 1}^S L(a, \theta_s) .
+a^* = \argmin_{a \in \mathcal{A}} \sum_{s = 1}^S L(a, \theta_s) .
 $$

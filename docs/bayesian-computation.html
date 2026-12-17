@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="bayesian-computation" class="section level1 hasAnchor" number="7">
 <h1><span class="header-section-number">7</span> Bayesian Computation<a href="bayesian-computation.html#bayesian-computation" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -630,10 +634,10 @@ div.csl-indent {
 <div id="how-to-calculate-a-posterior" class="section level2 hasAnchor" number="7.1">
 <h2><span class="header-section-number">7.1</span> How to calculate a posterior?<a href="bayesian-computation.html#how-to-calculate-a-posterior" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Bayesian inference requires calculating the posterior distribution,
-<span class="math display">\[p(\theta | y) = \frac{p(y | \theta) p(\theta)}{\int_{\theta&#39; \in \Theta} p(y | \theta&#39;) p(\theta&#39;)\, d\theta&#39; } .\]</span>
+<span class="math display">\[p(\theta \mid y) = \frac{p(y \mid \theta) p(\theta)}{\int_{\theta&#39; \in \Theta} p(y \mid \theta&#39;) p(\theta&#39;)\, \dd \theta&#39; } .\]</span>
 However, calculating this quantity is difficult.
 The denominator (marginal likelihood) is an integral.
-Additionally, any function of the distribution, e.g. the mean is <span class="math inline">\(\int \theta p(\theta | y) \,d\theta\)</span> also requires calculating an integral.</p>
+Additionally, any function of the distribution, e.g. the mean is <span class="math inline">\(\int \theta p(\theta \mid y) \,\dd \theta\)</span> also requires calculating an integral.</p>
 <p>In general there are several strategies for this.</p>
 <ol style="list-style-type: decimal">
 <li>Symbolic/Analytic: in a few cases, the posterior distribution can be derived symbolically and has a closed-form solution that corresponds to a distribution that can be sampled from. <em>Conjugate priors</em> are the most common case of this.</li>
@@ -660,10 +664,10 @@ After 10 spins you have the following sequence of water and land.</p>
 <p>To summarize, this model is
 <span class="math display">\[\begin{aligned}[t]
 y &amp;\sim \dBinom(n, \theta) \\
-\theta &amp;\sim beta(1, 1) \\
+\theta &amp;\sim \dbeta(1, 1) \\
 \end{aligned}\]</span>
 Suppose we use
-<span class="math display">\[\theta \sim beta(1, 1)\]</span></p>
+<span class="math display">\[\theta \sim \dbeta(1, 1)\]</span></p>
 <p>We will calculate this posterior distribution in multiple ways.
 For now, save the parameters of this model in some object for later reuse.
 The prior on <span class="math inline">\(\theta\)</span> is,</p>
@@ -672,13 +676,13 @@ The prior on <span class="math inline">\(\theta\)</span> is,</p>
 can analytically calculate the posterior distribution.</p>
 <div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="bayesian-computation.html#cb47-1" tabindex="-1"></a>posterior <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">a =</span> prior<span class="sc">$</span>a <span class="sc">+</span> y,  <span class="at">b =</span> prior<span class="sc">$</span>b <span class="sc">+</span> n <span class="sc">-</span> y)</span></code></pre></div>
 <p>The posterior distribution is
-<span class="math display">\[p(\theta | y) = \dbeta(3, 9)\]</span></p>
+<span class="math display">\[p(\theta \mid y) = \dbeta(3, 9)\]</span></p>
 </div>
 <div id="quadrature" class="section level2 hasAnchor" number="7.3">
 <h2><span class="header-section-number">7.3</span> Quadrature<a href="bayesian-computation.html#quadrature" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="grid-approximation" class="section level3 hasAnchor" number="7.3.1">
 <h3><span class="header-section-number">7.3.1</span> Grid approximation<a href="bayesian-computation.html#grid-approximation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>tl;dr: Approximate the posterior distribution by taking a grid of points in <span class="math inline">\(\theta\)</span> and calculating <span class="math inline">\(p(\theta|y)\)</span>.
+<p>tl;dr: Approximate the posterior distribution by taking a grid of points in <span class="math inline">\(\theta\)</span> and calculating <span class="math inline">\(p(\theta \mid y)\)</span>.
 Doesn’t work well in large dimensions, or if the grid does not include many points in the area with high posterior density.</p>
 <div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="bayesian-computation.html#cb48-1" tabindex="-1"></a><span class="fu">library</span>(<span class="st">&quot;tidyverse&quot;</span>)</span>
 <span id="cb48-2"><a href="bayesian-computation.html#cb48-2" tabindex="-1"></a><span class="co">#&gt; ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──</span></span>
@@ -706,7 +710,7 @@ Doesn’t work well in large dimensions, or if the grid does not include many po
 <div id="maximum-a-posteriori" class="section level3 hasAnchor" number="7.4.1">
 <h3><span class="header-section-number">7.4.1</span> Maximum A Posteriori<a href="bayesian-computation.html#maximum-a-posteriori" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Maximum a posteriori estimation finds value of <span class="math inline">\(\theta\)</span> that maximizes the posterior distribution,
-<span class="math display">\[\hat{\theta} = \arg\max_{\theta} p(\theta |y) .\]</span></p>
+<span class="math display">\[\hat{\theta} = \argmax_{\theta} p(\theta \mid y) .\]</span></p>
 <p>The MAP is best thought of as a Bayesian point estimate of the mode of the posterior distribution.
 However, unlike (most?) other point estimates it does not require first computing the posterior distribution.</p>
 <p>However, we can consider it a functional approximation of the posterior distribution, in which the approximating distribution is a point mass at <span class="math inline">\(\hat{\theta}\)</span>.</p>
@@ -714,7 +718,7 @@ However, unlike (most?) other point estimates it does not require first computin
 <ul>
 <li><p>often the maximum of the posterior is much easier to calculate than the
 entire posterior distribution</p></li>
-<li><p>when the prior is flat, <span class="math inline">\(p(\theta | y) \propto p(y | \theta)\)</span> and the
+<li><p>when the prior is flat, <span class="math inline">\(p(\theta \mid y) \propto p(y \mid \theta)\)</span> and the
 MAP and maximum likelihood (MLE) estimators produce the same point estimate.</p></li>
 </ul>
 </div>
@@ -723,18 +727,18 @@ MAP and maximum likelihood (MLE) estimators produce the same point estimate.</p>
 <p>tl;dr: approximate the posterior distribution with a normal distribution centered at the maximum.</p>
 <p>The Laplace or quadratic approximation to the posterior distribution uses a normal approximation to the posterior distribution.</p>
 <ol style="list-style-type: decimal">
-<li>Find maximum of <span class="math inline">\(p(\theta | y)\)</span>.</li>
+<li>Find maximum of <span class="math inline">\(p(\theta \mid y)\)</span>.</li>
 <li>Take the Taylor expansion around the maximum <span class="math inline">\(\hat{\theta}\)</span>,</li>
 </ol>
 <p><span class="math display">\[\begin{aligned}[t]
-\log p(\theta | y) &amp;
-\approx \log p(\widehat{\theta} | y) + (\theta - \widehat{\theta}) \left[ \frac{d}{d \theta} \log p(\theta | y) \right]_{\theta = \hat{\theta}} + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} \log p(\theta| y) \right]_{\theta = \hat{\theta}} \\
-&amp;= \log p(\widehat{\theta} | y) + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} \log p(\theta| y) \right]_{\theta = \hat{\theta}} \\
+\log p(\theta \mid y) &amp;
+\approx \log p(\hat{\theta} \mid y) + (\theta - \hat{\theta}) \left[ \frac{d}{d \theta} \log p(\theta \mid y) \right]_{\theta = \hat{\theta}} + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} \log p(\theta \mid y) \right]_{\theta = \hat{\theta}} \\
+&amp;= \log p(\hat{\theta} \mid y) + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} \log p(\theta \mid y) \right]_{\theta = \hat{\theta}} \\
 \end{aligned}\]</span>
-where the second term is zero since <span class="math inline">\(\hat{\theta}\)</span> is the maximum of <span class="math inline">\(p(\theta | y)\)</span>, <span class="math inline">\(d / d\theta \log p(\theta | y) = 0\)</span>.</p>
-<p>The first term <span class="math inline">\(\log p(\hat{\theta} | y)\)</span> is a constant.
+where the second term is zero since <span class="math inline">\(\hat{\theta}\)</span> is the maximum of <span class="math inline">\(p(\theta \mid y)\)</span>, <span class="math inline">\(d / d\theta \log p(\theta \mid y) = 0\)</span>.</p>
+<p>The first term <span class="math inline">\(\log p(\hat{\theta} \mid y)\)</span> is a constant.
 The second term is proportional to the logarithm of a normal density,
-<span class="math display">\[p(\theta | y) \approx dnorm\left(\hat{\theta},\left[ - \frac{d^2}{d \theta^2} \log p(\theta | y) \middle|_{\theta = \hat{\theta}} \right]^{-1} \right)\]</span></p>
+<span class="math display">\[p(\theta \mid y) \approx \dnorm\left(\hat{\theta},\left[ - \frac{d^2}{d \theta^2} \log p(\theta \mid y) \middle|_{\theta = \hat{\theta}} \right]^{-1/2} \right)\]</span></p>
 <p>Extensions of this approach include:</p>
 <ul>
 <li>Fitting a mixture of normal densities. This is especially useful for multi-modal densities. <span class="citation">(Gelman, Carlin, et al. 2013, 319)</span></li>
@@ -746,7 +750,7 @@ The second term is proportional to the logarithm of a normal density,
 <p>Rather than deriving the second derivative for the posterior distribution, I will use numerical derivatives in this example.
 The idea is the same, although the numerical derivatives are slower than symbolic derivatives.</p>
 <p>Use the R function <code>optim</code> to calculate the maximum of the posterior.
-We will need to use the option <code>hessian = TRUE</code> in order to calculate the second derivatives needed for the variance parameter of the normal distribution.</p>
+We will need to use the option <code>hessian = TRUE</code> in order to calculate the second derivatives needed for the scale (standard deviation) of the normal approximation.</p>
 <p>Write a function that takes a single parameter <code>par</code> and returns the log posterior value.</p>
 <div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="bayesian-computation.html#cb49-1" tabindex="-1"></a>calc_posterior <span class="ot">&lt;-</span> <span class="cf">function</span>(par) {</span>
 <span id="cb49-2"><a href="bayesian-computation.html#cb49-2" tabindex="-1"></a>  lprior <span class="ot">&lt;-</span> <span class="fu">dbeta</span>(par, prior<span class="sc">$</span>a, prior<span class="sc">$</span>b, <span class="at">log =</span> <span class="cn">TRUE</span>)</span>
@@ -781,11 +785,11 @@ We will need to use the option <code>hessian = TRUE</code> in order to calculate
 <h2><span class="header-section-number">7.5</span> Sampling Methods<a href="bayesian-computation.html#sampling-methods" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="numerical-integration" class="section level3 hasAnchor" number="7.5.1">
 <h3><span class="header-section-number">7.5.1</span> Numerical Integration<a href="bayesian-computation.html#numerical-integration" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Numerical integration calculates an expectation of a function using samples <span class="math inline">\(\theta^1, \dots, \theta^S\)</span> from a distribution <span class="math inline">\(p(\theta)\)</span>,
-<span class="math display">\[\E(h(\theta) | y) = \int h(\theta) p(\theta | y) d\theta \approx \frac{1}{S} \sum_{s = 1}^S h(\theta^s) .\]</span>
+<p>Numerical integration calculates an expectation of a function using samples <span class="math inline">\(\theta^{(1)}, \dots, \theta^{(S)}\)</span> from a distribution <span class="math inline">\(p(\theta)\)</span>,
+<span class="math display">\[\E[h(\theta) \mid y] = \int h(\theta) p(\theta \mid y) \dd \theta \approx \frac{1}{S} \sum_{s = 1}^S h(\theta^{(s)}) .\]</span>
 The estimation error improves with the number of (independent) samples.</p>
-<p>Deterministic numerical integration is based on evaluating <span class="math inline">\(h(\theta) p(\theta | y)\)</span> at a set of points <span class="math inline">\(\theta^1, \dots, \theta^S\)</span>.
-<span class="math display">\[\E(h(\theta) | y) = \int h(\theta) p(\theta | y) \, d\theta \approx \sum_{s = 1}^S w_s h(\theta^s) p(\theta^s | y) ,\]</span>
+<p>Deterministic numerical integration is based on evaluating <span class="math inline">\(h(\theta) p(\theta \mid y)\)</span> at a set of points <span class="math inline">\(\theta^{(1)}, \dots, \theta^{(S)}\)</span>.
+<span class="math display">\[\E[h(\theta) \mid y] = \int h(\theta) p(\theta \mid y) \, \dd \theta \approx \sum_{s = 1}^S w_s h(\theta^{(s)}) p(\theta^{(s)} \mid y) ,\]</span>
 with weights <span class="math inline">\(w_s\)</span> for the volume of each point.
 The accuracy of this method can improve with smarter choices of the grid and also better interpolation between points.
 The simplest method is a grid with equal weights, but more sophisticated quadrature methods also exist.</p>
@@ -793,11 +797,11 @@ The simplest method is a grid with equal weights, but more sophisticated quadrat
 <div id="inverse-transform-sampling" class="section level3 hasAnchor" number="7.5.2">
 <h3><span class="header-section-number">7.5.2</span> Inverse transform sampling<a href="bayesian-computation.html#inverse-transform-sampling" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>A common method of random sampling is <a href="https://en.wikipedia.org/wiki/Inverse_transform_sampling">inverse-transformation sampling</a>.</p>
-<p>Suppose we want to sample from random variable <span class="math inline">\(X\)</span> which has a distribution with a CDF of <span class="math inline">\(P(X)\)</span>.
+<p>Suppose we want to sample from random variable <span class="math inline">\(X\)</span> which has a distribution with a CDF of <span class="math inline">\(F(X)\)</span>.
 We can draw a sample as follows,</p>
 <ol style="list-style-type: decimal">
-<li><p>Draw <span class="math inline">\(u\)</span> from <span class="math inline">\(unif(0, 1)\)</span></p></li>
-<li><p>Let <span class="math inline">\(x = P^{-1}(u)\)</span>, where <span class="math inline">\(P^{-1}(X)\)</span> is the inverse of the CDF (quantile)
+<li><p>Draw <span class="math inline">\(u\)</span> from <span class="math inline">\(\dunif(0, 1)\)</span></p></li>
+<li><p>Let <span class="math inline">\(x = F^{-1}(u)\)</span>, where <span class="math inline">\(F^{-1}(X)\)</span> is the inverse of the CDF (quantile)
 function for <span class="math inline">\(X\)</span>.</p></li>
 </ol>
 <div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="bayesian-computation.html#cb53-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">100</span>)</span>
@@ -815,11 +819,11 @@ hard problems that is something we don’t know.</p></li>
 <div id="direct-approximation" class="section level3 hasAnchor" number="7.5.3">
 <h3><span class="header-section-number">7.5.3</span> Direct approximation<a href="bayesian-computation.html#direct-approximation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Compute the target density at the set of evenly spaced values <span class="math inline">\(\theta_1, \dots, \theta_S\)</span> that cover (most of) the parameter space for <span class="math inline">\(\theta\)</span>.</p>
-<p>Approximate <span class="math inline">\(p(\theta | y)\)</span> by the density at these values with
-<span class="math display">\[p(\theta | y) \approx \left\{ \frac{p(\theta_s| y)}{ \sum_{j = 1}^S p(\theta_{j} | y)} \right\}_{s = 1}^S\]</span>
+<p>Approximate <span class="math inline">\(p(\theta \mid y)\)</span> by the density at these values with
+<span class="math display">\[p(\theta \mid y) \approx \left\{ \frac{p(\theta_s \mid y)}{ \sum_{j = 1}^S p(\theta_{j} \mid y)} \right\}_{s = 1}^S\]</span>
 This will also work with an un-normalized density function.</p>
 <p>To draw a random sample from this, sample from the discrete
-approximation with weights proportional to the <span class="math inline">\(p(\theta_s | y)\)</span>.</p>
+approximation with weights proportional to the <span class="math inline">\(p(\theta_s \mid y)\)</span>.</p>
 <div id="example-1" class="section level4 hasAnchor" number="7.5.3.1">
 <h4><span class="header-section-number">7.5.3.1</span> Example<a href="bayesian-computation.html#example-1" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>In the water example, there is no reason to do this.</p>
@@ -837,21 +841,21 @@ approximation with weights proportional to the <span class="math inline">\(p(\th
 <p>Rejection sampling consists of the following:</p>
 <ol style="list-style-type: decimal">
 <li>Sample from a proposal density, e.g. the prior <span class="math inline">\(p(\theta)\)</span></li>
-<li>Accept with probability <span class="math inline">\(p(\theta | y) / p(\theta)\)</span></li>
+<li>Accept with probability <span class="math inline">\(p(\theta \mid y) / p(\theta)\)</span></li>
 </ol>
-<p>Suppose there is a positive function <span class="math inline">\(g(\theta)\)</span> for all <span class="math inline">\(\theta\)</span> for which <span class="math inline">\(p(\theta | y) &gt; 0\)</span>,</p>
+<p>Suppose there is a positive function <span class="math inline">\(g(\theta)\)</span> for all <span class="math inline">\(\theta\)</span> for which <span class="math inline">\(p(\theta \mid y) &gt; 0\)</span>,</p>
 <ul>
 <li>Draw from a probability density proportional to <span class="math inline">\(g\)</span></li>
-<li>Importance ratio <span class="math inline">\(p(\theta | y) / g(\theta)\)</span> must have a known bound, which means that there exists a constant <span class="math inline">\(M\)</span> such that <span class="math inline">\(p(\theta | y) / g(\theta) \leq M\)</span> for all <span class="math inline">\(\theta\)</span>.</li>
+<li>Importance ratio <span class="math inline">\(p(\theta \mid y) / g(\theta)\)</span> must have a known bound, which means that there exists a constant <span class="math inline">\(M\)</span> such that <span class="math inline">\(p(\theta \mid y) / g(\theta) \leq M\)</span> for all <span class="math inline">\(\theta\)</span>.</li>
 </ul>
 <p>The algorithm proceeds as follows</p>
 <ol style="list-style-type: decimal">
 <li>Sample <span class="math inline">\(\theta\)</span> at random from the probability proportional to <span class="math inline">\(g(\theta)\)</span></li>
-<li>With probability <span class="math inline">\(p(\theta | y) / (M g(\theta))\)</span> accept <span class="math inline">\(\theta\)</span> as a draw from <span class="math inline">\(p\)</span>. If rejected, return to 1.</li>
+<li>With probability <span class="math inline">\(p(\theta \mid y) / (M g(\theta))\)</span> accept <span class="math inline">\(\theta\)</span> as a draw from <span class="math inline">\(p\)</span>. If rejected, return to 1.</li>
 </ol>
 <p>Need to choose <span class="math inline">\(M\)</span> so that the probability in step 2 is not greater than 1.
 In general, the efficiency of the algorithm depends on <span class="math inline">\(M\)</span>, but it may be hard to find a good value.</p>
-<p>The ideal case is that the approximate density <span class="math inline">\(g(\theta)\)</span> is roughly proportional to <span class="math inline">\(p(\theta | y)\)</span>.</p>
+<p>The ideal case is that the approximate density <span class="math inline">\(g(\theta)\)</span> is roughly proportional to <span class="math inline">\(p(\theta \mid y)\)</span>.</p>
 <ul>
 <li>univariate distributions</li>
 <li>truncated distributions, e.g. normal truncated distribution</li>
@@ -863,14 +867,14 @@ In general, the efficiency of the algorithm depends on <span class="math inline"
 weight those samples by the ratio of target distribution to the approximate distribution.
 Works best if the proposal density is close to the target density, or at least wider
 than the target density.</p>
-<p>Suppose that we want to know <span class="math inline">\(\E(h(\theta) | y)\)</span> but cannot directly sample from <span class="math inline">\(p(\theta | y)\)</span>.</p>
+<p>Suppose that we want to know <span class="math inline">\(\E[h(\theta) \mid y]\)</span> but cannot directly sample from <span class="math inline">\(p(\theta \mid y)\)</span>.</p>
 <p>However, we can sample from a distribution <span class="math inline">\(g(\theta)\)</span>.
 Then,
-<span class="math display">\[\E(h(\theta) | y) = \frac{\int h(\theta) q(\theta | y) d\theta}{\int q(\theta | y) d\theta} = \frac{\int \left[h(\theta) q(\theta | y) / g(\theta) \right] g(\theta) d\theta}{\int \left[ q(\theta | y) / g(\theta) \right] g(\theta) d\theta}\]</span>
-This can be estimated using <span class="math inline">\(S\)</span> draws <span class="math inline">\(\theta^1, \dots, \theta^S\)</span> from <span class="math inline">\(g(\theta)\)</span>,
-<span class="math display">\[\frac{\frac{1}{S} \sum_{s = 1}^S h(\theta^s) w(\theta^s)}{\frac{1}{S} \sum_{s = 1}^S w(\theta^s)} ,\]</span>
+<span class="math display">\[\E[h(\theta) \mid y] = \frac{\int h(\theta) q(\theta \mid y) \dd \theta}{\int q(\theta \mid y) \dd \theta} = \frac{\int \left[h(\theta) q(\theta \mid y) / g(\theta) \right] g(\theta) \dd \theta}{\int \left[ q(\theta \mid y) / g(\theta) \right] g(\theta) \dd \theta}\]</span>
+This can be estimated using <span class="math inline">\(S\)</span> draws <span class="math inline">\(\theta^{(1)}, \dots, \theta^{(S)}\)</span> from <span class="math inline">\(g(\theta)\)</span>,
+<span class="math display">\[\frac{\frac{1}{S} \sum_{s = 1}^S h(\theta^{(s)}) w(\theta^{(s)})}{\frac{1}{S} \sum_{s = 1}^S w(\theta^{(s)})} ,\]</span>
 where
-<span class="math display">\[w(\theta^s) = \frac{q(\theta^s | y)}{g(\theta^s)}\]</span>
+<span class="math display">\[w(\theta^{(s)}) = \frac{q(\theta^{(s)} \mid y)}{g(\theta^{(s)})}\]</span>
 are called the <em>importance ratios</em> or <em>importance weights</em>.</p>
 <ul>
 <li><p>use the same set of random draws for the numerator and denominator to reduce sampling error.</p></li>
@@ -883,18 +887,18 @@ distribution of a <span class="math inline">\(t_4\)</span> distribution.</p></li
 <p>The values of the importance weights can be used to discover problems with the method.
 If any ratios are too large, estimates will be poor.</p>
 <p>If the variance of the weights is finite, the effective sample size is
-<span class="math display">\[S_{eff} = \frac{1}{\sum_{s = 1}^S (\tilde{w}(\theta^s))^2} .\]</span>
+<span class="math display">\[S_{\mathrm{eff}} = \frac{1}{\sum_{s = 1}^S (\tilde{w}(\theta^{(s)}))^2} .\]</span>
 where <span class="math inline">\(\tilde{w}\)</span> are the normalized weights,
-<span class="math display">\[\tilde{w}(\theta^s) = \frac{w(\theta^s)}{\sum_{s&#39; = 1}^S w(\theta^{s&#39;})}.\]</span></p>
+<span class="math display">\[\tilde{w}(\theta^{(s)}) = \frac{w(\theta^{(s)})}{\sum_{s&#39; = 1}^S w(\theta^{(s&#39;)})}.\]</span></p>
 <p>The <strong>loo</strong> package uses a method to smooth these importance weights as well as diagnostics for overly large sample weights <span class="citation">(Vehtari et al. 2015, 2017)</span>.</p>
 <p><em>Importance resampling</em> (or <em>sampling-importance resampling</em>) obtains independent samples with equal weights.</p>
-<p>Draw <span class="math inline">\(S\)</span> draws <span class="math inline">\(\theta^1, \dots, \theta^S\)</span> from the approximate distribution <span class="math inline">\(g\)</span>.</p>
+<p>Draw <span class="math inline">\(S\)</span> draws <span class="math inline">\(\theta^{(1)}, \dots, \theta^{(S)}\)</span> from the approximate distribution <span class="math inline">\(g\)</span>.</p>
 <p>Then to draw a sample of size <span class="math inline">\(k &lt; S\)</span>, sample <em>without replacement</em>
-where sampling <span class="math inline">\(\theta^s\)</span> is proportional to its weight,
-<span class="math display">\[\Pr(\theta^s) \propto w(\theta^s) = \frac{q(\theta^s | y)}{g(\theta^s)} .\]</span></p>
-<p>Sampling <em>without replacement</em> helps to prevent a degenerate case where all or most of the <span class="math inline">\(k\)</span> samples are the same <span class="math inline">\(\theta^s\)</span> due to large importance ratios.</p>
+where sampling <span class="math inline">\(\theta^{(s)}\)</span> is proportional to its weight,
+<span class="math display">\[\Pr[\theta^{(s)}] \propto w(\theta^{(s)}) = \frac{q(\theta^{(s)} \mid y)}{g(\theta^{(s)})} .\]</span></p>
+<p>Sampling <em>without replacement</em> helps to prevent a degenerate case where all or most of the <span class="math inline">\(k\)</span> samples are the same <span class="math inline">\(\theta^{(s)}\)</span> due to large importance ratios.</p>
 <p>If the proposal distribution is the prior, then the weights are proportional to the likelihood,
-<span class="math display">\[w(\theta^s) = \frac{p(\theta | y)}{p(\theta)} = \frac{p(y | \theta) p(\theta)}{p(\theta)} = p(y | \theta)\]</span></p>
+<span class="math display">\[w(\theta^{(s)}) = \frac{p(\theta \mid y)}{p(\theta)} = \frac{p(y \mid \theta) p(\theta)}{p(\theta)} = p(y \mid \theta)\]</span></p>
 <p>Other notes</p>
 <ul>
 <li><p>Similar to both rejection sampling and the Metropolis algorithm</p></li>
@@ -903,9 +907,9 @@ updating posterior distributions when the data arrives sequentially—either
 real time or because it involves time series data <span class="citation">(Carvalho et al. 2010)</span>.</p></li>
 <li><p>To update a model when a similar posterior is available. E.g. the posterior
 distribution for leave-one-out cross validation <span class="citation">(Vehtari et al. 2015)</span>.
-The distribution <span class="math inline">\(p(\theta | y_{-i})\)</span> is likely to be similar to <span class="math inline">\(p(\theta | y)\)</span>,
-so if we have already calculated <span class="math inline">\(p(\theta | y)\)</span> we can use the latter as the
-proposal distribution for <span class="math inline">\(p(\theta | y_{-i})\)</span>.</p></li>
+The distribution <span class="math inline">\(p(\theta \mid y_{-i})\)</span> is likely to be similar to <span class="math inline">\(p(\theta \mid y)\)</span>,
+so if we have already calculated <span class="math inline">\(p(\theta \mid y)\)</span> we can use the latter as the
+proposal distribution for <span class="math inline">\(p(\theta \mid y_{-i})\)</span>.</p></li>
 </ul>
 <p>See <span class="citation">Gelman, Carlin, et al. (2013, Sec 10.4)</span>, <span class="citation">Gelfand and Smith (1990)</span>, <span class="citation">Lopes et al. (2012)</span>, and
 <span class="citation">Smith and Gelfand (1992)</span> for more on importance sampling.</p>
@@ -936,40 +940,40 @@ proposal distribution for <span class="math inline">\(p(\theta | y_{-i})\)</span
 <h4><span class="header-section-number">7.5.6.1</span> Metropolis-Hastings<a href="bayesian-computation.html#metropolis-hastings" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>The <em>Metropolis-Hastings</em> algorithm is a family of MCMC methods useful for sampling from posterior distributions.</p>
 <ol style="list-style-type: decimal">
-<li><p>Draw a starting value <span class="math inline">\(\theta^0\)</span> for which <span class="math inline">\(p(\theta^0 | y) &gt; 0\)</span>.
+<li><p>Draw a starting value <span class="math inline">\(\theta^{(0)}\)</span> for which <span class="math inline">\(p(\theta^{(0)} \mid y) &gt; 0\)</span>.
 This can be specified manually or sampled from a crude approximation.</p></li>
 <li><p>For iterations <span class="math inline">\(t = 1, 2, \dots\)</span>:</p>
 <!-- lint disable no-inline-padding -->
 <ol style="list-style-type: decimal">
 <li>Sample a <em>proposal</em> value <span class="math inline">\(\theta^{*}\)</span> from a <em>jumping distribution</em>
-(<em>proposal distribution</em>) at time <span class="math inline">\(t\)</span>, <span class="math inline">\(J_t(\theta^{*} | \theta^{t - 1})\)</span>.</li>
+(<em>proposal distribution</em>) at time <span class="math inline">\(t\)</span>, <span class="math inline">\(J_t(\theta^{*} \mid \theta^{(t - 1)})\)</span>.</li>
 </ol>
 <!-- lint enable no-inline-padding -->
 <ol style="list-style-type: decimal">
 <li><p>Calculate the ratio of the density of the proposal and target distributions,
-<span class="math display">\[r = \frac{p(\theta^{*} | y) / J_t(\theta^* | \theta^{t - 1})}{p(\theta^{t - 1} | y) / J_t(\theta^{t - 1} | \theta^{*})} .\]</span></p></li>
+<span class="math display">\[r = \frac{p(\theta^{*} \mid y) / J_t(\theta^* \mid \theta^{(t - 1)})}{p(\theta^{(t - 1)} \mid y) / J_t(\theta^{(t - 1)} \mid \theta^{*})} .\]</span></p></li>
 <li><p>Set
-<span class="math display">\[\theta^t =
+<span class="math display">\[\theta^{(t)} =
 \begin{cases}
 \theta^* &amp; \text{with probability } \min(r, 1) \\
-\theta^{t - 1} &amp; \text{otherwise.}
+\theta^{(t - 1)} &amp; \text{otherwise.}
 \end{cases}\]</span></p></li>
 </ol></li>
 </ol>
-<p>Thus the transition distribution <span class="math inline">\(T_t(\theta^t | \theta^{t - 1})\)</span> is a mixture distribution of</p>
+<p>Thus the transition distribution <span class="math inline">\(T_t(\theta^{(t)} \mid \theta^{(t - 1)})\)</span> is a mixture distribution of</p>
 <ol style="list-style-type: decimal">
-<li>point mass at <span class="math inline">\(\theta^t = \theta^{t - 1}\)</span></li>
-<li>jumping distribution <span class="math inline">\(J_t(\theta^t | \theta^{t - 1})\)</span>,</li>
+<li>point mass at <span class="math inline">\(\theta^{(t)} = \theta^{(t - 1)}\)</span></li>
+<li>jumping distribution <span class="math inline">\(J_t(\theta^{(t)} \mid \theta^{(t - 1)})\)</span>,</li>
 </ol>
 <p>with the weights adjusting for the acceptance rates.</p>
 <p>The main requirements for this algorithm are</p>
 <ol style="list-style-type: decimal">
-<li>Be able to draw samples from the jumping distribution <span class="math inline">\(J_t(\theta^* | \theta)\)</span></li>
-<li>Be able to calculate the density ratio <span class="math inline">\(r\)</span>, usually meaning that both <span class="math inline">\(p(\theta^* | y)\)</span> and <span class="math inline">\(p(\theta^{t - 1} | y)\)</span> must be able to be calculated for all <span class="math inline">\(\theta\)</span>.</li>
+<li>Be able to draw samples from the jumping distribution <span class="math inline">\(J_t(\theta^* \mid \theta)\)</span></li>
+<li>Be able to calculate the density ratio <span class="math inline">\(r\)</span>, usually meaning that both <span class="math inline">\(p(\theta^* \mid y)\)</span> and <span class="math inline">\(p(\theta^{(t - 1)} \mid y)\)</span> must be able to be calculated for all <span class="math inline">\(\theta\)</span>.</li>
 </ol>
 <p>The jumping distribution can be asymmetric.
 However, if it is symmetric (Metropolis algorithm), then the acceptance ratio simplifies to,
-<span class="math display">\[r = \frac{p(\theta^* | y)}{p(\theta^{t - 1} | y)} .\]</span></p>
+<span class="math display">\[r = \frac{p(\theta^* \mid y)}{p(\theta^{(t - 1)} \mid y)} .\]</span></p>
 <p>Notes:</p>
 <ul>
 <li><p>MH is like a stochastic optimization algorithm. Instead of
@@ -999,9 +1003,9 @@ Suppose that the parameter vector <span class="math inline">\(\theta\)</span> ca
 <li><p>For <span class="math inline">\(j \in 1, \dots, d\)</span></p>
 <ul>
 <li>Draw a value from the conditional distribution of <span class="math inline">\(\theta_j\)</span> given all the other parameters,
-<span class="math display">\[\theta_{j}^t \sim p(\theta_j | \theta^{t - 1}_{-j}, y),\]</span>
-where <span class="math inline">\(\theta^{t - 1}_{-j}\)</span> consists of updated parameters for all parameters preceding <span class="math inline">\(j\)</span> and the previous iteration’s values for all succeeding parameters,
-<span class="math display">\[\theta_{-j}^{t - 1} = \left(\theta_1^t, \dots, \theta_{j - 1}^t, \theta_{j + 1}^{t - 1}, \dots, \theta_d^{t - 1}\right) .\]</span></li>
+<span class="math display">\[\theta_{j}^{(t)} \sim p(\theta_j \mid \theta^{(t - 1)}_{-j}, y),\]</span>
+where <span class="math inline">\(\theta^{(t - 1)}_{-j}\)</span> consists of updated parameters for all parameters preceding <span class="math inline">\(j\)</span> and the previous iteration’s values for all succeeding parameters,
+<span class="math display">\[\theta_{-j}^{(t - 1)} = \left(\theta_1^{(t)}, \dots, \theta_{j - 1}^{(t)}, \theta_{j + 1}^{(t - 1)}, \dots, \theta_d^{(t - 1)}\right) .\]</span></li>
 </ul></li>
 </ul></li>
 <li><p>Gibbs sampler is a special case of MH algorithm. It is appealing because the use of full-conditional distributions means that draws are <strong>never</strong> rejected.</p></li>
@@ -1051,18 +1055,18 @@ Generally, the larger issue is that the draws are correlated and it may take a l
 <h3><span class="header-section-number">7.5.8</span> Monte Carlo Sampling<a href="bayesian-computation.html#monte-carlo-sampling" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Monte Carlo methods are used to numerically approximate integrals, when the integral function is not tractable but the function being integrated is.</p>
 <p>In Bayesian stats, the mean of a probability density <span class="math inline">\(p(\theta)\)</span> is
-<span class="math display">\[\mu = \int_{\Theta} \theta p(\theta) \, d \theta .\]</span></p>
+<span class="math display">\[\mu = \int_{\Theta} \theta p(\theta) \, \dd \theta .\]</span></p>
 <p>The Monte Carlo estimate of <span class="math inline">\(\mu\)</span> is.</p>
 <ul>
-<li><p>Draw <span class="math inline">\(N\)</span> independent samples, <span class="math inline">\(\theta^{(1)}, \dots, \theta^{(N)}\)</span>, from <span class="math inline">\(p(\theta)\)</span>.</p></li>
+<li><p>Draw <span class="math inline">\(S\)</span> independent samples, <span class="math inline">\(\theta^{(1)}, \dots, \theta^{(S)}\)</span>, from <span class="math inline">\(p(\theta)\)</span>.</p></li>
 <li><p>Estimate <span class="math inline">\(\hat{\mu}\)</span> with
-<span class="math display">\[\hat{\mu} = \frac{1}{N} \sum_{n = 1}^N \theta^{(n)} .\]</span></p></li>
+<span class="math display">\[\hat{\mu} = \frac{1}{S} \sum_{s = 1}^S \theta^{(s)} .\]</span></p></li>
 </ul>
 <p>If <span class="math inline">\(p(\theta)\)</span> has finite mean and variance, the law of large numbers ensures
 that the Monte Carlo estimate converges to the true value
-<span class="math display">\[\lim_{N \to \infty} \hat\mu = \mu\]</span>
+<span class="math display">\[\lim_{S \to \infty} \hat\mu = \mu\]</span>
 and the estimation error is governed by the CLT,
-<span class="math display">\[| \mu - \hat{\mu} | \propto \frac{\sigma}{\sqrt{N}}\]</span></p>
+<span class="math display">\[| \mu - \hat{\mu} | \propto \frac{\sigma}{\sqrt{S}}\]</span></p>
 <p><strong>Example:</strong> The mean of <span class="math inline">\(Y = X^2\)</span> where <span class="math inline">\(X \sim \dnorm(0, 1)\)</span>.
 Draw a sample from <span class="math inline">\(Y\)</span>,</p>
 <div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="bayesian-computation.html#cb61-1" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">1024</span>, <span class="dv">0</span>, <span class="dv">1</span>) <span class="sc">^</span> <span class="dv">2</span></span></code></pre></div>

@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="shrinkage-and-regularized-regression" class="section level1 hasAnchor" number="19">
 <h1><span class="header-section-number">19</span> Shrinkage and Regularized Regression<a href="shrinkage-and-regularized-regression.html#shrinkage-and-regularized-regression" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -662,100 +666,100 @@ thought of as the how.</p>
 Sparse shrinkage estimators produce solutions that can be sparse, containing zeros.
 The most well known of these is the lasso.</p>
 <p>For all of these examples we will be considering a linear regression with normal errors,
-<span class="math display">\[y_i \sim \dnorm(\alpha + x&#39;_i \beta, \sigma)\]</span>
-where there are <span class="math inline">\(i = 1, \dots, n\)</span> observations, <span class="math inline">\(x_i\)</span> is a <span class="math inline">\(k \times 1\)</span> vector
-of predictors, <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\sigma\)</span> are scalars, and <span class="math inline">\(\beta\)</span> is a <span class="math inline">\(k \times 1\)</span>
+<span class="math display">\[y_i \sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma)\]</span>
+where there are <span class="math inline">\(i = 1, \dots, n\)</span> observations, <span class="math inline">\(\vec{x}_i\)</span> is a <span class="math inline">\(p \times 1\)</span> vector
+of predictors, <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\sigma\)</span> are scalars, and <span class="math inline">\(\vec{\beta}\)</span> is a <span class="math inline">\(p \times 1\)</span>
 vector of coefficients.</p>
 </div>
 <div id="shrinkage-estimators" class="section level2 hasAnchor" number="19.2">
 <h2><span class="header-section-number">19.2</span> Shrinkage Estimators<a href="shrinkage-and-regularized-regression.html#shrinkage-estimators" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="penalized-maximum-likelihood-regression" class="section level3 hasAnchor" number="19.2.1">
 <h3><span class="header-section-number">19.2.1</span> Penalized Maximum Likelihood Regression<a href="shrinkage-and-regularized-regression.html#penalized-maximum-likelihood-regression" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>OLS finds the <span class="math inline">\(\beta\)</span> that minimize the in-sample sum of squared errors,
-<span class="math display">\[\hat{\beta}_{\text{OLS}} = \arg\min_{\beta} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2\]</span></p>
-<p>Penalized regressions add a penalty term increasing in the magnitude of <span class="math inline">\(\beta\)</span> to the minimization function.
-<span class="math display">\[\hat{\beta}_{\text{penalized}} = \argmin_{\beta} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2 + \underbrace{f(\beta)}_{\text{shrinkage penalty}},\]</span>
-where <span class="math inline">\(f\)</span> is some sort of penalty function on <span class="math inline">\(\beta\)</span> that penalizes larger (in magnitude) values of <span class="math inline">\(\beta\)</span>.</p>
+<p>OLS finds the <span class="math inline">\(\vec{\beta}\)</span> that minimize the in-sample sum of squared errors,
+<span class="math display">\[\hat{\vec{\beta}}_{\mathrm{OLS}} = \argmin_{\vec{\beta}} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2\]</span></p>
+<p>Penalized regressions add a penalty term increasing in the magnitude of <span class="math inline">\(\vec{\beta}\)</span> to the minimization function.
+<span class="math display">\[\hat{\vec{\beta}}_{\mathrm{penalized}} = \argmin_{\vec{\beta}} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2 + \underbrace{f(\vec{\beta})}_{\text{shrinkage penalty}},\]</span>
+where <span class="math inline">\(f\)</span> is some sort of penalty function on <span class="math inline">\(\vec{\beta}\)</span> that penalizes larger (in magnitude) values of <span class="math inline">\(\vec{\beta}\)</span>.</p>
 <p>Penalized regression purposefully introduces bias into the regression in order
 to reduce variance and improve out-of-sample prediction.
 The penalty term, when chosen by cross-validation or an approximation thereof, allows for trading off bias and variance.</p>
-<p>Different penalized regression methods use different choices of <span class="math inline">\(f(\beta)\)</span>.
+<p>Different penalized regression methods use different choices of <span class="math inline">\(f(\vec{\beta})\)</span>.
 The two most common penalty functions are Ridge and Lasso.</p>
 <p>Ridge regression uses the following penalty <span class="citation">(Hoerl and Kennard 1970)</span>:
-<span class="math display">\[\hat{\beta}_{\text{ridge}} = \arg\min_{\beta} \underbrace{\sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2}_{\text{RSS}} + \underbrace{\lambda}_{\text{tuning parameter}} \underbrace{\sum_{k} \beta_k^2}_{\ell_2 \text{ norm}^2}\]</span>
-The <span class="math inline">\(\ell_2\)</span> norm of <span class="math inline">\(\beta\)</span> is,
-<span class="math display">\[||\beta||_{2} = \sqrt{\sum_{k = 1}^K \beta_k^2} .\]</span></p>
-<p>The ridge regression coefficients are smaller in magnitude than the OLS coefficients, <span class="math inline">\(|\hat{\beta}_{ridge}| &lt; |\hat{\beta}_{OLS}|\)</span>.
+<span class="math display">\[\hat{\vec{\beta}}_{\mathrm{ridge}} = \argmin_{\vec{\beta}} \underbrace{\sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2}_{\text{RSS}} + \underbrace{\lambda}_{\text{tuning parameter}} \underbrace{\sum_{j} \beta_j^2}_{\ell_2 \text{ norm}^2}\]</span>
+The <span class="math inline">\(\ell_2\)</span> norm of <span class="math inline">\(\vec{\beta}\)</span> is,
+<span class="math display">\[||\vec{\beta}||_{2} = \sqrt{\sum_{j = 1}^{p} \beta_j^2} .\]</span></p>
+<p>The ridge regression coefficients are smaller in magnitude than the OLS coefficients, <span class="math inline">\(|\hat{\vec{\beta}}_{\mathrm{ridge}}| &lt; |\hat{\vec{\beta}}_{\mathrm{OLS}}|\)</span>.
 However, this bias in the coefficients can be offset by a lower variance, better MSE, and better out-of-sample performance than the OLS estimates.</p>
 <p>Unlike many other penalized regression estimators, ridge regression has a
 closed-form solution.
 The expected value and variance-covariance matrix of the ridge regression
 coefficients is,
 <span class="math display">\[\begin{aligned}[t]
-\E[\hat{\beta}_{\text{ridge}}] &amp;= W X&#39; X \beta \\
-\Var[\hat{\beta}_{\text{ridge}}] &amp;=  \sigma^2 W&#39; X&#39; X W , \\
-W &amp;= (X&#39; X + \lambda I)^{-1} .
+\E[\hat{\vec{\beta}}_{\mathrm{ridge}}] &amp;= \mat{W} \mat{X}\T \mat{X} \vec{\beta} \\
+\var[\hat{\vec{\beta}}_{\mathrm{ridge}}] &amp;=  \sigma^2 \mat{W}\T \mat{X}\T \mat{X} \mat{W} , \\
+\mat{W} &amp;= (\mat{X}\T \mat{X} + \lambda \mat{I})^{-1} .
 \end{aligned}\]</span>
-The solution is similar to the least squares solution, with the addition of the <span class="math inline">\(\lambda I\)</span> term to <span class="math inline">\(X&#39; X\)</span>.</p>
-<p>As <span class="math inline">\(\lambda \to 0\)</span>, <span class="math inline">\(\hat{\beta}_{\text{ridge}} \to \hat{\beta}_{\text{OLS}}\)</span>.</p>
-<p>As <span class="math inline">\(\lambda \to \infty\)</span>, <span class="math inline">\(\hat{\beta}_{\text{ridge}} \to 0\)</span>.</p>
+The solution is similar to the least squares solution, with the addition of the <span class="math inline">\(\lambda \mat{I}\)</span> term to <span class="math inline">\(\mat{X}\T \mat{X}\)</span>.</p>
+<p>As <span class="math inline">\(\lambda \to 0\)</span>, <span class="math inline">\(\hat{\vec{\beta}}_{\mathrm{ridge}} \to \hat{\vec{\beta}}_{\mathrm{OLS}}\)</span>.</p>
+<p>As <span class="math inline">\(\lambda \to \infty\)</span>, <span class="math inline">\(\hat{\vec{\beta}}_{\mathrm{ridge}} \to 0\)</span>.</p>
 <p>The bias of ridge regression is,
-<span class="math display">\[\mathrm{Bias}(\hat{\beta}_{\text{ridge}}) = -\lambda W \beta\]</span>
-Thus, <span class="math inline">\(\mathrm{Bias}(\hat{\beta}_{\text{ridge}})\)</span> is increasing in magnitude with the shrinkage factor <span class="math inline">\(\lambda\)</span>.
-The bias of ridge regression is non-zero, <span class="math inline">\(\mathrm{Bias}(\hat{\beta}_{\text{ridge}}) \neq 0\)</span> when <span class="math inline">\(\lambda &gt; 0\)</span>.
-When <span class="math inline">\(\lambda \to 0\)</span>, then <span class="math inline">\(\mathrm{Bias}(\hat{\beta}_{\text{ridge}}) \to 0\)</span>.</p>
+<span class="math display">\[\Bias[\hat{\vec{\beta}}_{\mathrm{ridge}}] = -\lambda \mat{W} \vec{\beta}\]</span>
+Thus, <span class="math inline">\(\Bias[\hat{\vec{\beta}}_{\mathrm{ridge}}]\)</span> is increasing in magnitude with the shrinkage factor <span class="math inline">\(\lambda\)</span>.
+The bias of ridge regression is non-zero, <span class="math inline">\(\Bias[\hat{\vec{\beta}}_{\mathrm{ridge}}] \neq 0\)</span> when <span class="math inline">\(\lambda &gt; 0\)</span>.
+When <span class="math inline">\(\lambda \to 0\)</span>, then <span class="math inline">\(\Bias[\hat{\vec{\beta}}_{\mathrm{ridge}}] \to 0\)</span>.</p>
 <p>Additionally,
-<span class="math display">\[\Var(\hat{\beta}_{\text{ridge}}) &lt; \Var(\hat{\beta}_{\text{OLS}})\]</span>
-and <span class="math inline">\(\Var(\hat{\beta}_{\text{ridge}})\)</span> is decreasing as <span class="math inline">\(\lambda \to \infty\)</span>.</p>
+<span class="math display">\[\var[\hat{\vec{\beta}}_{\mathrm{ridge}}] &lt; \var[\hat{\vec{\beta}}_{\mathrm{OLS}}]\]</span>
+and <span class="math inline">\(\var[\hat{\vec{\beta}}_{\mathrm{ridge}}]\)</span> is decreasing as <span class="math inline">\(\lambda \to \infty\)</span>.</p>
 <p>The most important result with respect to ridge regression is that there always exists a <span class="math inline">\(\lambda\)</span> such that,
-<span class="math display">\[MSE(\hat{\beta}_{\text{ridge}}(\lambda)) &lt; MSE(\hat{\beta}_{\text{OLS}}) .\]</span></p>
+<span class="math display">\[\MSE[\hat{\vec{\beta}}_{\mathrm{ridge}}(\lambda)] &lt; \MSE[\hat{\vec{\beta}}_{\mathrm{OLS}}] .\]</span></p>
 <p>The complexity of the model is the degrees of freedom.
 In OLS, the degrees of freedom is the trace of the hat matrix,
-<span class="math display">\[\tr(H_{\text{OLS}}) = k\]</span>
+<span class="math display">\[\tr(\mat{H}_{\mathrm{OLS}}) = p\]</span>
 where
-<span class="math display">\[H_{\text{OLS}} = X (X&#39; X)^{-1} X&#39; .\]</span></p>
+<span class="math display">\[\mat{H}_{\mathrm{OLS}} = \mat{X} (\mat{X}\T \mat{X})^{-1} \mat{X}\T .\]</span></p>
 <p>In ridge regression, the degrees of freedom is the trace of the analogous hat matrix,
-<span class="math display">\[df_{\text{ridge}} = \tr(H_{\text{ridge}}) = \sum \frac{\lambda_i}{\lambda_i + \lambda}\]</span>
+<span class="math display">\[\mathrm{df}_{\mathrm{ridge}} = \tr(\mat{H}_{\mathrm{ridge}}) = \sum_{j} \frac{\lambda_j}{\lambda_j + \lambda}\]</span>
 where
-<span class="math display">\[H_{\text{ridge}} = X W X&#39; ,\]</span>
-and <span class="math inline">\(\lambda_i\)</span> are the eigenvalues of <span class="math inline">\(X&#39; X\)</span>.
-When <span class="math inline">\(\lambda \to 0\)</span>, then <span class="math inline">\(df = k\)</span>, and
-when <span class="math inline">\(\lambda \to \infty\)</span>, then <span class="math inline">\(df = 0\)</span>.
+<span class="math display">\[\mat{H}_{\mathrm{ridge}} = \mat{X} \mat{W} \mat{X}\T ,\]</span>
+and <span class="math inline">\(\lambda_j\)</span> are the eigenvalues of <span class="math inline">\(\mat{X}\T \mat{X}\)</span>.
+When <span class="math inline">\(\lambda \to 0\)</span>, then <span class="math inline">\(\mathrm{df} = p\)</span>, and
+when <span class="math inline">\(\lambda \to \infty\)</span>, then <span class="math inline">\(\mathrm{df} = 0\)</span>.
 As expected, as the penalty factor increases the model complexity decreases.</p>
 <p>Some other implications:</p>
 <ul>
-<li><p><span class="math inline">\(\hat{\vec{\beta}}\)</span> exists even if <span class="math inline">\(\hat{\vec{\beta}}_{\text{OLS}}\)</span>
+<li><p><span class="math inline">\(\hat{\vec{\beta}}\)</span> exists even if <span class="math inline">\(\hat{\vec{\beta}}_{\mathrm{OLS}}\)</span>
 (<span class="math inline">\((\mat{X}\T\mat{X})^{-1}\)</span>), i.e. cases of <span class="math inline">\(n &lt; p\)</span> and collinearity, does
 not exist.</p></li>
 <li><p>If <span class="math inline">\(\mat{X}\)</span> is orthogonal (mean 0, unit variance, zero correlation),
 <span class="math inline">\(\mat{X}\T \mat{X} = n \mat{I}_p\)</span> then
-<span class="math display">\[\hat{\vec{\beta}}_{\text{ridge}} = \frac{n}{n + \lambda}
-\hat{\vec{\beta}}_{\text{ols}}\]</span>
+<span class="math display">\[\hat{\vec{\beta}}_{\mathrm{ridge}} = \frac{n}{n + \lambda}
+\hat{\vec{\beta}}_{\mathrm{OLS}}\]</span>
 meaning,
-<span class="math display">\[|\hat{\vec{\beta}}_{\text{ols}}| &gt;
-|\hat{\vec{\beta}}_{\text{ridge}}| \geq 0\]</span></p></li>
+<span class="math display">\[|\hat{\vec{\beta}}_{\mathrm{OLS}}| &gt;
+|\hat{\vec{\beta}}_{\mathrm{ridge}}| \geq 0\]</span></p></li>
 <li><p>Ridge does not produce sparse estimates, since
-<span class="math inline">\((n / (n + \lambda)) \hat{\vec{\beta}}_{ols} = 0\)</span> iff <span class="math inline">\(\hat{\vec{\beta}}_{ols} = 0\)</span></p></li>
+<span class="math inline">\((n / (n + \lambda)) \hat{\vec{\beta}}_{\mathrm{OLS}} = 0\)</span> iff <span class="math inline">\(\hat{\vec{\beta}}_{\mathrm{OLS}} = 0\)</span></p></li>
 <li><p>If <span class="math inline">\(\lambda = 0\)</span>, then the ridge coefficients are the same as the OLS
 coefficients,
-<span class="math inline">\(\lambda \to 0 \Rightarrow \hat{\beta}_{\text{ridge}} \to \hat{\beta}_{OLS}\)</span></p></li>
+<span class="math inline">\(\lambda \to 0 \Rightarrow \hat{\vec{\beta}}_{\mathrm{ridge}} \to \hat{\vec{\beta}}_{\mathrm{OLS}}\)</span></p></li>
 <li><p>As <span class="math inline">\(\lambda\)</span> increases the coefficients are shrunk to 0,
-<span class="math inline">\(\lambda \to \infty \Rightarrow \hat{\beta}_{\text{ridge}} = 0\)</span>.</p></li>
+<span class="math inline">\(\lambda \to \infty \Rightarrow \hat{\vec{\beta}}_{\mathrm{ridge}} = 0\)</span>.</p></li>
 </ul>
 </div>
 <div id="bayesian-shrinkage" class="section level3 hasAnchor" number="19.2.2">
 <h3><span class="header-section-number">19.2.2</span> Bayesian Shrinkage<a href="shrinkage-and-regularized-regression.html#bayesian-shrinkage" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>As shown in the hierarchical chapter, modeling parameters hierarchically can shrink them.
 Consider the regression model,
-<span class="math display">\[y_i \sim \dnorm(\alpha + x&#39;_i \beta, \sigma) .\]</span>
-In the case of shrinkage in regularization, a hierarchical prior is applied to the regression coefficients <span class="math inline">\(\beta\)</span>.</p>
+<span class="math display">\[y_i \sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma) .\]</span>
+In the case of shrinkage in regularization, a hierarchical prior is applied to the regression coefficients <span class="math inline">\(\vec{\beta}\)</span>.</p>
 <p>The intercept, <span class="math inline">\(\alpha\)</span>, is generally not shrunk.
 In all these cases, it can be given a weakly-informative prior such as,
 <span class="math display">\[\alpha \sim \dnorm(0, 10) .\]</span></p>
 <div id="normal-priors" class="section level4 hasAnchor" number="19.2.2.1">
 <h4><span class="header-section-number">19.2.2.1</span> Normal Priors<a href="shrinkage-and-regularized-regression.html#normal-priors" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>Unlike the weakly informative priors, the prior distributions all share a scale parameter <span class="math inline">\(\tau\)</span>.
-<span class="math display">\[\beta_k | \tau \sim \dnorm(0, \tau)\]</span></p>
+<span class="math display">\[\beta_j | \tau \sim \dnorm(0, \tau)\]</span></p>
 <p>We need to assign a prior to <span class="math inline">\(\tau\)</span>.
 Often this is assigned an “uninformative” gamma or inverse-gamma prior because it has conjugacy properties.
 Analogous to later priors and current advice about scale parameter choices in Stan, a Student-t distribution with location 0, and a user-specified degrees of freedom <span class="math inline">\(d_\tau\)</span> and scale <span class="math inline">\(s_\tau\)</span> is reasonable,
@@ -764,26 +768,26 @@ Analogous to later priors and current advice about scale parameter choices in St
 <h5><span class="header-section-number">19.2.2.1.1</span> Relationship to Ridge Regression<a href="shrinkage-and-regularized-regression.html#relationship-to-ridge-regression" class="anchor-section" aria-label="Anchor link to header"></a></h5>
 <p>For a given <span class="math inline">\(\lambda\)</span>, the ridge regression estimator is a MAP estimator of the model,
 <span class="math display">\[\begin{aligned}[t]
-y_i &amp;\sim \dnorm(\alpha + x&#39; \beta, \sigma) \\
-\beta_k &amp;\sim \dnorm(0, (2 \lambda)^{-1/2} ) .
+y_i &amp;\sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma) \\
+\beta_j &amp;\sim \dnorm(0, (2 \lambda)^{-1/2} ) .
 \end{aligned}\]</span></p>
 <p>Recall that although OLS does not require normal errors, the OLS coefficients are equivalent to the MLE of a probability model with normal errors,
 <span class="math display">\[\begin{aligned}
-\hat{\beta}_{MLE} &amp;= \arg \max_{\beta} \dnorm(y | x \beta, \sigma) \\
-&amp; = \arg \max_{\beta} {(2 \pi \sigma^2)}^{-n / 2} \prod_{i = 1}^{n} \exp\left(-\frac{(y_i - x_i&#39; \beta)^2}{2 \sigma^2}\right) \\
-&amp;= \arg \max_{\beta} -\frac{n}{2} (\log 2 + \log \pi) - n \log \sigma + \sum_{i = 1}^{n} \left( -\frac{(y_i - x_i&#39; \beta)^2}{2 \sigma^2} \right) \\
-&amp; = \arg \max_{\beta} \sum_{i = 1}^{n} - (y_i - x&#39;_i \beta)^2 \\
-&amp;= \arg \min_{\beta} \sum_{i = 1}^{n} (y_i - x&#39;_i \beta)^2 \\
-&amp;= \hat{\beta}_{OLS}
+\hat{\vec{\beta}}_{\mathrm{MLE}} &amp;= \argmax_{\vec{\beta}} \dnorm(\vec{y} | \mat{X} \vec{\beta}, \sigma) \\
+&amp; = \argmax_{\vec{\beta}} {(2 \pi \sigma^2)}^{-n / 2} \prod_{i = 1}^{n} \exp\left(-\frac{(y_i - \vec{x}_i\T \vec{\beta})^2}{2 \sigma^2}\right) \\
+&amp;= \argmax_{\vec{\beta}} -\frac{n}{2} (\log 2 + \log \pi) - n \log \sigma + \sum_{i = 1}^{n} \left( -\frac{(y_i - \vec{x}_i\T \vec{\beta})^2}{2 \sigma^2} \right) \\
+&amp; = \argmax_{\vec{\beta}} \sum_{i = 1}^{n} - (y_i - \vec{x}_i\T \vec{\beta})^2 \\
+&amp;= \argmin_{\vec{\beta}} \sum_{i = 1}^{n} (y_i - \vec{x}_i\T \vec{\beta})^2 \\
+&amp;= \hat{\vec{\beta}}_{\mathrm{OLS}}
 \end{aligned}\]</span>
-Likewise the shrinkage prior can be represented as a normal distribution with mean 0 and scale <span class="math inline">\(1 / \lambda\)</span>,
-since the <span class="math inline">\(\beta\)</span> that maximize the probability of that,
-minimize the <span class="math inline">\(\ell_2\)</span> norm of <span class="math inline">\(\beta\)</span>,
+Likewise the shrinkage prior can be represented as a normal distribution with mean 0 and scale <span class="math inline">\(\tau = (2 \lambda)^{-1/2}\)</span>,
+since the <span class="math inline">\(\vec{\beta}\)</span> that maximize the probability of that,
+minimize the <span class="math inline">\(\ell_2\)</span> norm of <span class="math inline">\(\vec{\beta}\)</span>,
 <span class="math display">\[\begin{aligned}
-\arg \max_{\beta} \dnorm(\beta | 0,  \tau) &amp;= \arg \max_{\beta} {(2 \pi \tau^2)}^{-K / 2} \prod_{k = 1}^{K} \exp\left(- \frac{(0 - \beta_k)^2}{2 \tau^2} \right)
+\argmax_{\vec{\beta}} \dnorm(\vec{\beta} | 0,  \tau) &amp;= \argmax_{\vec{\beta}} {(2 \pi \tau^2)}^{-p / 2} \prod_{j = 1}^{p} \exp\left(- \frac{(0 - \beta_j)^2}{2 \tau^2} \right)
 \\
-&amp;= \arg \max_{\beta} \sum_{k = 1}^{K} \left(-\frac{\beta_k^2}{2 \tau^2}\right) \\
-&amp;= \arg \min_{\beta} \frac{1}{2 \tau^2} \sum_{k = 1}^K \beta_k^2 ,
+&amp;= \argmax_{\vec{\beta}} \sum_{j = 1}^{p} \left(-\frac{\beta_j^2}{2 \tau^2}\right) \\
+&amp;= \argmin_{\vec{\beta}} \frac{1}{2 \tau^2} \sum_{j = 1}^{p} \beta_j^2 ,
 \end{aligned}\]</span>
 where <span class="math inline">\(\tau^2 = 1 / (2 \lambda)\)</span>.</p>
 </div>
@@ -792,15 +796,15 @@ where <span class="math inline">\(\tau^2 = 1 / (2 \lambda)\)</span>.</p>
 <h4><span class="header-section-number">19.2.2.2</span> Student-t Distribution<a href="shrinkage-and-regularized-regression.html#student-t-distribution-1" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>We can generalize the previous case and use Student-t distributions as a prior for the coefficients.
 The Cauchy distribution is a special case of the Student t distribution where the degrees of freedom is one.</p>
-<p>The prior distribution for each coefficient <span class="math inline">\(\beta_k\)</span> is a Student-t distribution with degrees of freedom <span class="math inline">\(\nu\)</span>, location 0, and scale <span class="math inline">\(\tau\)</span>,
-<span class="math display">\[\beta_k | \tau \sim \dt(\nu, 0, \tau) .\]</span>
+<p>The prior distribution for each coefficient <span class="math inline">\(\beta_j\)</span> is a Student-t distribution with degrees of freedom <span class="math inline">\(\nu\)</span>, location 0, and scale <span class="math inline">\(\tau\)</span>,
+<span class="math display">\[\beta_j | \tau \sim \dt(\nu, 0, \tau) .\]</span>
 Like many priors that have been proposed and used for coefficient shrinkage, this can be represented as a local-global scale-mixture of normal distributions.
 <span class="math display">\[\begin{aligned}
-\beta_k | \tau, \lambda &amp;\sim \dnorm(0, \tau \lambda_k) \\
-\lambda_k^{-2} &amp;\sim \dgamma(\nu/2, \nu/2)
+\beta_j | \tau, \lambda &amp;\sim \dnorm(0, \tau \lambda_j) \\
+\lambda_j^{-2} &amp;\sim \dgamma(\nu/2, \nu/2)
 \end{aligned}\]</span></p>
 <p>The degrees of freedom parameter <span class="math inline">\(\nu\)</span> can be fixed to a particular value or estimated.
-If fixed, then common values are 1 for a Cauchy distribution, 2 to ensure that there is a finite mean, 3 to ensure that there is a finite variance, and 4 to ensure that there is a finite kurtosis.</p>
+If fixed, then common values are 1 for a Cauchy distribution, 2 to ensure that there is a finite mean, 3 to ensure that there is a finite variance, and 5 to ensure that there is a finite kurtosis.</p>
 <p>If the degrees of freedom is not specified, then use the prior,
 <span class="math display">\[\nu \sim \dgamma(2, 0.1)\]</span>
 Additionally, it may be useful to truncate the values of <span class="math inline">\(\nu\)</span> to be greater
@@ -819,12 +823,12 @@ Relative to a normal distribution, Student-t distributions will place more prior
 <p><img src="regression-shrinkage_files/figure-html/unnamed-chunk-2-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
 <p>Note that, the use of a Student <span class="math inline">\(t\)</span> distribution in the regression here is different than the use of the Student-t distribution for robustness.
 In the robustness case, <span class="math inline">\(y_i\)</span> is distributed Student-t,
-<span class="math display">\[y_i \sim \dt(\nu_y, \alpha + x_i&#39; \beta, \sigma),\]</span>
+<span class="math display">\[y_i \sim \dt(\nu_y, \alpha + \vec{x}_i\T \vec{\beta}, \sigma),\]</span>
 or equivalently, the errors, <span class="math inline">\(\epsilon_i\)</span>, are distributed Student-t,
-<span class="math display">\[y_i = \alpha + x&#39;_i \beta + \epsilon_i \\
-\epsilon_i \sim \dt(\nu, 0, \sigma)\]</span></p>
-<p>In regularized regression with Student-t priors, the <span class="math inline">\(\beta\)</span> are distributed Student-t.
-These models could be combined, with a <span class="math inline">\(\epsilon_i\)</span> distributed Student-t and <span class="math inline">\(\beta\)</span> given Student-t priors, for a regularized robust regression.</p>
+<span class="math display">\[y_i = \alpha + \vec{x}_i\T \vec{\beta} + \epsilon_i \\
+\epsilon_i \sim \dt(\nu_y, 0, \sigma)\]</span></p>
+<p>In regularized regression with Student-t priors, the <span class="math inline">\(\vec{\beta}\)</span> are distributed Student-t.
+These models could be combined, with a <span class="math inline">\(\epsilon_i\)</span> distributed Student-t and <span class="math inline">\(\vec{\beta}\)</span> given Student-t priors, for a regularized robust regression.</p>
 </div>
 </div>
 </div>
@@ -837,7 +841,7 @@ These models could be combined, with a <span class="math inline">\(\epsilon_i\)<
 where <span class="math inline">\(k\)</span> is the true number of <em>non-zero</em> parameters, and <span class="math inline">\(n\)</span> is the number of observations.</p>
 <p>There are two main approaches to sparsity in Bayesian statistics <span class="citation">(Carvalho et al. 2009)</span>:</p>
 <ul>
-<li>discrete mixtures that place a point mass at <span class="math inline">\(\beta_k = 0\)</span> (Beauchamp 1988, George and McCulloch 1993). This is called a spike-and-slab prior.</li>
+<li>discrete mixtures that place a point mass at <span class="math inline">\(\beta_j = 0\)</span> (Beauchamp 1988, George and McCulloch 1993). This is called a spike-and-slab prior.</li>
 <li>shrinkage solution which uses an absolutely continuous prior that places a large mass of its density near zero.
 The horseshoe prior is an example of this.
 Using Laplace (double exponential) priors,
@@ -845,11 +849,11 @@ although analogous to the lasso, is not an example.</li>
 </ul>
 <div id="penalized-likelihood" class="section level3 hasAnchor" number="19.3.1">
 <h3><span class="header-section-number">19.3.1</span> Penalized Likelihood<a href="shrinkage-and-regularized-regression.html#penalized-likelihood" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>The lasso (Least Absolute Shrinkage and Selection Operator) uses an <span class="math inline">\(\ell_1\)</span> norm of <span class="math inline">\(\beta\)</span> as a penalty <span class="citation">(Tibshirani 1996)</span>,
-<span class="math display">\[\hat{\beta}_{\text{lasso}} = \arg\min_{\beta} \frac{1}{2 \sigma} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2 + \lambda \sum_{k} |\beta_k|\]</span>
+<p>The lasso (Least Absolute Shrinkage and Selection Operator) uses an <span class="math inline">\(\ell_1\)</span> norm of <span class="math inline">\(\vec{\beta}\)</span> as a penalty <span class="citation">(Tibshirani 1996)</span>,
+<span class="math display">\[\hat{\vec{\beta}}_{\mathrm{lasso}} = \argmin_{\vec{\beta}} \frac{1}{2 \sigma^2} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2 + \lambda \sum_{j} |\beta_j|\]</span>
 where <span class="math inline">\(\lambda \geq 0\)</span> is a tuning or shrinkage parameter chosen by cross-validation or a plug-in statistic.</p>
-<p>The <span class="math inline">\(\ell_1\)</span> norm of <span class="math inline">\(\beta\)</span> is the sum of the absolute values of its elements,
-<span class="math display">\[||\beta||_{1} = \sum_{k = 1}^K |\beta_k| .\]</span></p>
+<p>The <span class="math inline">\(\ell_1\)</span> norm of <span class="math inline">\(\vec{\beta}\)</span> is the sum of the absolute values of its elements,
+<span class="math display">\[||\vec{\beta}||_{1} = \sum_{j = 1}^{p} |\beta_j| .\]</span></p>
 <p>Properties:</p>
 <ul>
 <li><p>Unlike ridge regression, it sets some coefficients exactly to 0, producing
@@ -859,7 +863,7 @@ sparse solutions.</p></li>
 <li><p>Used as the best convex approximation of the “best subset selection”
 regression problem, which finds the number of nonzero entries in a vector.</p></li>
 <li><p>Unlike ridge regression, there is no closed-form solution.
-Since <span class="math inline">\(|\beta_k|\)</span> does not have a derivative, it was a more difficult
+Since <span class="math inline">\(|\beta_j|\)</span> does not have a derivative, it was a more difficult
 iterative problem than many other regression functions. However, now there
 are several algorithms to estimate it.</p></li>
 </ul>
@@ -869,25 +873,25 @@ are several algorithms to estimate it.</p></li>
 <div id="mixture-models" class="section level4 hasAnchor" number="19.3.2.1">
 <h4><span class="header-section-number">19.3.2.1</span> Mixture Models<a href="shrinkage-and-regularized-regression.html#mixture-models" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>This is a “gold standard” for sparse Bayesian estimation.
-It directly represents sparsity with a point mass on <span class="math inline">\(\beta_k\)</span>.
+It directly represents sparsity with a point mass on <span class="math inline">\(\beta_j\)</span>.
 The prior is a two-component mixture of normal distributions
 <span class="math display">\[\begin{aligned}[t]
-\beta_k | \lambda_k, c, \epsilon  &amp;\sim \lambda_k N(0, c^2) + (1 - \lambda_k) N(0, \epsilon^2) \\
-\lambda_k &amp;\sim \dbern(\pi),
+\beta_j | \lambda_j, c, \epsilon  &amp;\sim \lambda_j \dnorm(0, c) + (1 - \lambda_j) \dnorm(0, \epsilon) \\
+\lambda_j &amp;\sim \dbernoulli(\pi),
 \end{aligned}\]</span>
-for <span class="math inline">\(k = 1, \dots, K\)</span>, and <span class="math inline">\(\epsilon &lt;&lt; c\)</span>.
-The indicator variable <span class="math inline">\(\lambda_{k} \in \{0, 1\}\)</span> denotes whether <span class="math inline">\(\beta_k\)</span> is close to zero; <span class="math inline">\(\lambda_k = 0\)</span> means that the coefficient came from the spike, and <span class="math inline">\(\lambda_k = 1\)</span> means that the coefficient came from the slab.
+for <span class="math inline">\(j = 1, \dots, p\)</span>, and <span class="math inline">\(\epsilon &lt;&lt; c\)</span>.
+The indicator variable <span class="math inline">\(\lambda_{j} \in \{0, 1\}\)</span> denotes whether <span class="math inline">\(\beta_j\)</span> is close to zero; <span class="math inline">\(\lambda_j = 0\)</span> means that the coefficient came from the spike, and <span class="math inline">\(\lambda_j = 1\)</span> means that the coefficient came from the slab.
 The value of <span class="math inline">\(\epsilon\)</span> can be either 0, implying a delta spike at 0, or <span class="math inline">\(\epsilon &gt; 0\)</span>, but small.
 The values of <span class="math inline">\(c\)</span> and <span class="math inline">\(\pi\)</span> need to be chosen or assigned priors.</p>
 <p>If <span class="math inline">\(\epsilon = 0\)</span>, then
 <span class="math display">\[\begin{aligned}
-\beta_k | \lambda_k, c &amp;\sim \dnorm(0, c^2 \lambda^2_k), \\
-\lambda_k &amp;\sim \dbern(\pi)
+\beta_j | \lambda_j, c &amp;\sim \dnorm(0, c \lambda_j), \\
+\lambda_j &amp;\sim \dbernoulli(\pi)
 \end{aligned}\]</span>
 The shrinkage parameter only takes two values,
 <span class="math display">\[\kappa = \begin{cases}
-1 &amp; \lambda_k = 0 \\
-\frac{1}{1 + n \sigma^{-2} s^2_k c^2} &amp; \lambda_k = 1
+1 &amp; \lambda_j = 0 \\
+\frac{1}{1 + n \sigma^{-2} s^2_j c^2} &amp; \lambda_j = 1
 \end{cases}\]</span>
 As <span class="math inline">\(c \to \infty\)</span>, then <span class="math inline">\(\kappa = \{0, 1\}\)</span>,
 with shrinkage occurring either completely or not at all.</p>
@@ -895,44 +899,44 @@ with shrinkage occurring either completely or not at all.</p>
 spike-and-slab prior <span class="citation">Ishwaran and Rao (2005)</span>,
 which is a prior that is a discrete mixture of a point mass at 0 and a
 non-informative distribution.</p>
-<p>The posterior distribution of <span class="math inline">\(w\)</span> is the probability that <span class="math inline">\(\beta_k \neq 0\)</span>, and the conditional posterior distribution <span class="math inline">\(p(\beta_k | y, w = 1)\)</span> is the distribution of <span class="math inline">\(\beta_k\)</span> given that <span class="math inline">\(\beta_k \neq 0\)</span>.</p>
+<p>The posterior probability that <span class="math inline">\(\lambda_j = 1\)</span> is the probability that <span class="math inline">\(\beta_j \neq 0\)</span>, and the conditional posterior distribution <span class="math inline">\(p(\beta_j | \vec{y}, \lambda_j = 1)\)</span> is the distribution of <span class="math inline">\(\beta_j\)</span> given that <span class="math inline">\(\beta_j \neq 0\)</span>.</p>
 <p>See the R package <strong><a href="https://cran.r-project.org/package=spikeslab">spikeslab</a></strong> and the accompanying article <span class="citation">(Ishwaran et al. 2010)</span> for an implementation and review of spike-and-slab regressions.</p>
 </div>
 <div id="bayesian-lasso" class="section level4 hasAnchor" number="19.3.2.2">
 <h4><span class="header-section-number">19.3.2.2</span> Bayesian Lasso<a href="shrinkage-and-regularized-regression.html#bayesian-lasso" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<p>Similarly, the <span class="math inline">\(\beta\)</span> that minimize the <span class="math inline">\(\ell_1\)</span> norm also maximize the probability of random variables iid from the Laplace distribution, <span class="math inline">\(\dlaplace(\beta_k | 0, 1 / \lambda)\)</span>.
+<p>Similarly, the <span class="math inline">\(\vec{\beta}\)</span> that minimize the <span class="math inline">\(\ell_1\)</span> norm also maximize the probability of random variables iid from the Laplace distribution, <span class="math inline">\(\dlaplace(\beta_j | 0, 1 / \lambda)\)</span>.
 <span class="math display">\[\begin{aligned}
-\arg \max_{\beta} \dlaplace(\beta | 0, 1 / \lambda) &amp;= \arg \max_{\beta} \left(\frac{\lambda}{2}\right)^{K} \prod_{k = 1}^{K} \exp\left(- \lambda |0 -
-\beta_k| \right) \\
-&amp;= \arg \max_{\beta} \sum_{k = 1}^{K} - \lambda |\beta_k| \\
-&amp;= \arg \min_{\beta} \lambda \sum_{k = 1}^K |\beta_k| .
+\argmax_{\vec{\beta}} \dlaplace(\vec{\beta} | 0, 1 / \lambda) &amp;= \argmax_{\vec{\beta}} \left(\frac{\lambda}{2}\right)^{p} \prod_{j = 1}^{p} \exp\left(- \lambda |0 -
+\beta_j| \right) \\
+&amp;= \argmax_{\vec{\beta}} \sum_{j = 1}^{p} - \lambda |\beta_j| \\
+&amp;= \argmin_{\vec{\beta}} \lambda \sum_{j = 1}^{p} |\beta_j| .
 \end{aligned}\]</span>
 Thus lasso regression can be thought of as a MAP estimator of the model,
 <span class="math display">\[\begin{aligned}[t]
-y_i &amp;\sim \dnorm(\alpha + x&#39; \beta, \sigma) , \\
-\beta_k &amp;\sim \dlaplace(0, 1 / \lambda) .
+y_i &amp;\sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma) , \\
+\beta_j &amp;\sim \dlaplace(0, 1 / \lambda) .
 \end{aligned}\]</span>
-The only difference in the lasso is the penalty term, which uses an absolute value penalty for <span class="math inline">\(\beta_k\)</span>.
+The only difference in the lasso is the penalty term, which uses an absolute value penalty for <span class="math inline">\(\beta_j\)</span>.
 That term corresponds to a sum of log densities of i.i.d. double exponential (Laplace) distributions.
 The double exponential distribution density is similar to a normal distribution,
 <span class="math display">\[\log p(y | \mu, \sigma) \propto - \frac{|y - \mu|}{\sigma}\]</span>
 So the LASSO penalty is equivalent to the log density of a double exponential distribution with location <span class="math inline">\(0\)</span>, and scale <span class="math inline">\(1 / \lambda\)</span>.
-<span class="math display">\[\beta_k \sim \dlaplace(0, \tau)\]</span></p>
+<span class="math display">\[\beta_j \sim \dlaplace(0, 1 / \lambda)\]</span></p>
 </div>
 <div id="horseshoe-prior" class="section level4 hasAnchor" number="19.3.2.3">
 <h4><span class="header-section-number">19.3.2.3</span> Horseshoe Prior<a href="shrinkage-and-regularized-regression.html#horseshoe-prior" class="anchor-section" aria-label="Anchor link to header"></a></h4>
 <p>The Horseshoe prior is defined solely in terms of a global-local mixture.
 <span class="math display">\[\begin{aligned}
-\beta_k | \tau, \lambda &amp;\sim \dnorm(0, \tau \lambda_k) \\
-\lambda_k &amp;\sim \dhalfcauchy(0, 1) \\
+\beta_j | \tau, \lambda &amp;\sim \dnorm(0, \tau \lambda_j) \\
+\lambda_j &amp;\sim \dhalfcauchy(0, 1) \\
 \tau &amp;\sim \dhalfcauchy(0, \tau_0)
 \end{aligned}\]</span>
-The heavy-tailed Cauchy prior on <span class="math inline">\(\lambda_k\)</span> allows individual coefficients to offset the global shrinkage, <span class="math inline">\(\tau\)</span>, and take large values with little shrinkage.
+The heavy-tailed Cauchy prior on <span class="math inline">\(\lambda_j\)</span> allows individual coefficients to offset the global shrinkage, <span class="math inline">\(\tau\)</span>, and take large values with little shrinkage.
 However, the horseshoe prior has computational issues.
 The heavy-tails can produce a posterior which does not sufficiently identify large slope coefficients, making it hard to sample.
 In HMC-NUTS, these issues will reveal themselves as divergences and often require increasing the value of <code>adapt</code> or increasing the value of the <code>treedepth</code>.</p>
-<p>The hierarchical shrinkage prior replaces the half-Cauchy prior on <span class="math inline">\(\lambda_k\)</span> with a half-Student-t distribution with degrees of freedom <span class="math inline">\(\nu\)</span>.
-<span class="math display">\[\lambda_k \sim \dhalft(\nu, 0, 1)\]</span>
+<p>The hierarchical shrinkage prior replaces the half-Cauchy prior on <span class="math inline">\(\lambda_j\)</span> with a half-Student-t distribution with degrees of freedom <span class="math inline">\(\nu\)</span>.
+<span class="math display">\[\lambda_j \sim \dhalft(\nu, 0, 1)\]</span>
 The <span class="math inline">\(\nu\)</span> parameter is generally not estimated and fixed to a low value, with <span class="math inline">\(\nu = 4\)</span> being suggested.
 The problem with estimating the horseshoe prior is that the wide tails of the Cauchy prior produced a posterior distribution with problematic geometry that was hard to sample.
 Increasing the degrees of freedom helped to regularize the posterior.
@@ -940,29 +944,29 @@ The downside of this method is that by increasing the degrees of freedom of the 
 horseshoe prior was designed to avoid.</p>
 <p>The regularized horseshoe prior (or Finnish horseshoe prior) is defined as
 <span class="math display">\[\begin{aligned}
-\beta_k | \tau, \lambda &amp;\sim \dnorm(0, \tau \tilde{\lambda}_k) \\
-\tilde{\lambda}_k &amp;= \frac{c \lambda}{\sqrt{c^2 + \tau^2 \lambda^2}} \\
-\lambda_k &amp;\sim \dhalfcauchy(1) \\
-c^2 &amp;\sim \invgamma(d_{\text{slab}} / 2, d_{\text{slab}} s_{\text{slab}}^2 / 2) \\
-\tau &amp;\sim \dhalfcauchy(0, \tau_0^2)
+\beta_j | \tau, \lambda &amp;\sim \dnorm(0, \tau \tilde{\lambda}_j) \\
+\tilde{\lambda}_j &amp;= \frac{c \lambda_j}{\sqrt{c^2 + \tau^2 \lambda_j^2}} \\
+\lambda_j &amp;\sim \dhalfcauchy(0, 1) \\
+c^2 &amp;\sim \dinvgamma(d_{\mathrm{slab}} / 2, d_{\mathrm{slab}} s_{\mathrm{slab}}^2 / 2) \\
+\tau &amp;\sim \dhalfcauchy(0, \tau_0)
 \end{aligned}\]</span>
-Where <span class="math inline">\(d_{\text{slab}}\)</span> is the degrees of freedom for the slab, and <span class="math inline">\(s_{\text{slab}}\)</span> is the scale of the slab.
-For defaults <code>rstanarm</code> uses <span class="math inline">\(d_{\text{slab}} = 4\)</span> and <span class="math inline">\(s_{\text{slab}} = 2.5\)</span>.
+Where <span class="math inline">\(d_{\mathrm{slab}}\)</span> is the degrees of freedom for the slab, and <span class="math inline">\(s_{\mathrm{slab}}\)</span> is the scale of the slab.
+For defaults <code>rstanarm</code> uses <span class="math inline">\(d_{\mathrm{slab}} = 4\)</span> and <span class="math inline">\(s_{\mathrm{slab}} = 2.5\)</span>.
 Like using a Student-t distribution, this regularizes the posterior distribution of a Horseshoe prior.
 However, it is less problematic than using the Student-t distribution because it shrinks large coefficients less.</p>
 <p>The value of <span class="math inline">\(\tau\)</span> and the choice of its hyper-parameter has a big influence on the sparsity of the coefficients.</p>
 <p><span class="citation">Piironen and Vehtari (2017)</span> treat the prior on <span class="math inline">\(\tau\)</span> as the implied prior on the number of effective parameters.
-The shrinkage can be understood as its influence on the number of effective parameters, <span class="math inline">\(m_{eff}\)</span>,
-<span class="math display">\[m_{\text{eff}} = \sum_{j = 1}^K (1 - \kappa_j) .\]</span>
+The shrinkage can be understood as its influence on the number of effective parameters, <span class="math inline">\(m_{\mathrm{eff}}\)</span>,
+<span class="math display">\[m_{\mathrm{eff}} = \sum_{j = 1}^p (1 - \kappa_j) .\]</span>
 This is a measure of effective model size.</p>
-<p><span class="citation">Piironen and Vehtari (2017)</span> show that for a given <span class="math inline">\(n\)</span> (data standard deviation), <span class="math inline">\(\tau\)</span>, <span class="math inline">\(\lambda_k\)</span>, and <span class="math inline">\(\sigma\)</span>, the mean and variance of <span class="math inline">\(m_{eff}\)</span>
+<p><span class="citation">Piironen and Vehtari (2017)</span> show that for a given <span class="math inline">\(n\)</span> (data standard deviation), <span class="math inline">\(\tau\)</span>, <span class="math inline">\(\lambda_j\)</span>, and <span class="math inline">\(\sigma\)</span>, the mean and variance of <span class="math inline">\(m_{\mathrm{eff}}\)</span>
 <span class="math display">\[\begin{aligned}[t]
-\E[m_{eff} | \tau, \sigma] &amp;= \frac{\sigma^{-1} \tau \sqrt{n}}{1 + \sigma^{-1} \tau \sqrt{n}} K , \\
-\Var[m_{eff} | \tau, \sigma] &amp;= \frac{\sigma^{-1} \tau \sqrt{n}}{2 (1 + \sigma^{-1} \tau \sqrt{n})^2} K .
+\E[m_{\mathrm{eff}} | \tau, \sigma] &amp;= \frac{\sigma^{-1} \tau \sqrt{n}}{1 + \sigma^{-1} \tau \sqrt{n}} p , \\
+\var[m_{\mathrm{eff}} | \tau, \sigma] &amp;= \frac{\sigma^{-1} \tau \sqrt{n}}{2 (1 + \sigma^{-1} \tau \sqrt{n})^2} p .
 \end{aligned}\]</span></p>
-<p>Given a prior guess about the sparsity <span class="math inline">\(\beta\)</span>, a prior should be chosen such that it places mass near that guess.
-Let <span class="math inline">\(k_0 \in [0, K]\)</span> be the expected number of non-zero elements of <span class="math inline">\(\beta\)</span>, then choose <span class="math inline">\(\tau_0\)</span> such that
-<span class="math display">\[\tau_0 = \frac{k_0}{K - k_0}\frac{\sigma}{\sqrt{n}}\]</span></p>
+<p>Given a prior guess about the sparsity <span class="math inline">\(\vec{\beta}\)</span>, a prior should be chosen such that it places mass near that guess.
+Let <span class="math inline">\(k_0 \in [0, p]\)</span> be the expected number of non-zero elements of <span class="math inline">\(\vec{\beta}\)</span>, then choose <span class="math inline">\(\tau_0\)</span> such that
+<span class="math display">\[\tau_0 = \frac{k_0}{p - k_0}\frac{\sigma}{\sqrt{n}}\]</span></p>
 <p>This prior depends on the expected sparsity of the solution, which depends on the problem.
 <span class="citation">Piironen and Vehtari (2017)</span> provide no guidance on how to select <span class="math inline">\(k_0\)</span>.
 Perhaps a simpler model, e.g. lasso could be used to estimate <span class="math inline">\(k_0\)</span>.</p>
@@ -988,25 +992,25 @@ Perhaps a simpler model, e.g. lasso could be used to estimate <span class="math
 #&gt; Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
 #&gt; generated.</code></pre>
 <p><img src="regression-shrinkage_files/figure-html/unnamed-chunk-3-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
-<p>Suppose that <span class="math inline">\(X\)</span> is a <span class="math inline">\(n \times K\)</span> matrix of predictors,
-and <span class="math inline">\(y\)</span> is a <span class="math inline">\(n \times 1\)</span> vector of outcomes.
-The conditional posterior for <span class="math inline">\(\beta\)</span> given <span class="math inline">\((X, y)\)</span> is
+<p>Suppose that <span class="math inline">\(\mat{X}\)</span> is a <span class="math inline">\(n \times p\)</span> matrix of predictors,
+and <span class="math inline">\(\vec{y}\)</span> is a <span class="math inline">\(n \times 1\)</span> vector of outcomes.
+The conditional posterior for <span class="math inline">\(\vec{\beta}\)</span> given <span class="math inline">\((\mat{X}, \vec{y})\)</span> is
 <span class="math display">\[\begin{aligned}[t]
-p(\beta | \Lambda, \tau, \sigma^2, D) &amp;= \dnorm(\beta | \bar{\beta}, \Sigma), \\
-\bar{\beta} &amp;= \tau^2 \Lambda (\tau^2 \Lambda + \sigma^2 (X&#39;X)^{-1})^{-1} \hat{\beta}, \\
-\Sigma &amp;= (\tau^{-2} \Lambda^{-1} + \frac{1}{\sigma^{2}} X&#39;X)^{-1}, \\
-\Lambda &amp;= \diag(\lambda_1^{2}, \dots, \lambda^{2}_D), \\
-\hat{\beta} &amp;= (X&#39;X)^{-1} X&#39;y .
+p(\vec{\beta} | \mat{\Lambda}, \tau, \sigma^2, \mat{X}, \vec{y}) &amp;= \dmvnorm(\vec{\beta} | \bar{\vec{\beta}}, \mat{\Sigma}), \\
+\bar{\vec{\beta}} &amp;= \tau^2 \mat{\Lambda} (\tau^2 \mat{\Lambda} + \sigma^2 (\mat{X}\T \mat{X})^{-1})^{-1} \hat{\vec{\beta}}, \\
+\mat{\Sigma} &amp;= (\tau^{-2} \mat{\Lambda}^{-1} + \frac{1}{\sigma^{2}} \mat{X}\T \mat{X})^{-1}, \\
+\mat{\Lambda} &amp;= \diag(\lambda_1^{2}, \dots, \lambda^{2}_p), \\
+\hat{\vec{\beta}} &amp;= (\mat{X}\T \mat{X})^{-1} \mat{X}\T \vec{y} .
 \end{aligned}\]</span>
-If the predictors are uncorrelated with zero mean and variances <span class="math inline">\(\Var(x_k) = s_k^2\)</span>, then
-<span class="math display">\[X&#39;X \approx n \diag(s_1^2, \dots, s^2_K) ,\]</span>
+If the predictors are uncorrelated with zero mean and variances <span class="math inline">\(\var[x_j] = s_j^2\)</span>, then
+<span class="math display">\[\mat{X}\T \mat{X} \approx n \diag(s_1^2, \dots, s^2_p) ,\]</span>
 and we can use the approximations,
-<span class="math display">\[\bar{\beta}_k = (1 - \kappa_k) \hat{\beta}_k,  \\
-\kappa_k = \frac{1}{1 + n \sigma^{-2} \tau^2 s_k^2 \lambda_k^2} .\]</span>
-The value <span class="math inline">\(\kappa_k\)</span> is called the <em>shrinkage factor</em> for coefficient <span class="math inline">\(\beta_k\)</span>.
-When <span class="math inline">\(\kappa_k = 0\)</span>, then there is no shrinkage and the posterior coefficient is the same as the MLE solution, <span class="math inline">\(\bar{\beta} = \hat{\beta}\)</span>.
-When <span class="math inline">\(\kappa_k = 1\)</span>, then there is complete shrinkage and the posterior coefficient is zero, <span class="math inline">\(\bar{\beta} = 0\)</span>.
-It also follows that <span class="math inline">\(\bar{\beta} \to 0\)</span> as <span class="math inline">\(\tau \to 0\)</span>, and <span class="math inline">\(\bar{\beta} \to \hat{\beta}\)</span> as <span class="math inline">\(\tau \to \infty\)</span>.</p>
+<span class="math display">\[\bar{\beta}_j = (1 - \kappa_j) \hat{\beta}_j,  \\
+\kappa_j = \frac{1}{1 + n \sigma^{-2} \tau^2 s_j^2 \lambda_j^2} .\]</span>
+The value <span class="math inline">\(\kappa_j\)</span> is called the <em>shrinkage factor</em> for coefficient <span class="math inline">\(\beta_j\)</span>.
+When <span class="math inline">\(\kappa_j = 0\)</span>, then there is no shrinkage and the posterior coefficient is the same as the MLE solution, <span class="math inline">\(\bar{\vec{\beta}} = \hat{\vec{\beta}}\)</span>.
+When <span class="math inline">\(\kappa_j = 1\)</span>, then there is complete shrinkage and the posterior coefficient is zero, <span class="math inline">\(\bar{\vec{\beta}} = 0\)</span>.
+It also follows that <span class="math inline">\(\bar{\vec{\beta}} \to 0\)</span> as <span class="math inline">\(\tau \to 0\)</span>, and <span class="math inline">\(\bar{\vec{\beta}} \to \hat{\vec{\beta}}\)</span> as <span class="math inline">\(\tau \to \infty\)</span>.</p>
 <div class="sourceCode" id="cb146"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb146-1"><a href="shrinkage-and-regularized-regression.html#cb146-1" tabindex="-1"></a>shrinkage_factor <span class="ot">&lt;-</span> <span class="cf">function</span>(n, <span class="at">sigma =</span> <span class="dv">1</span>, <span class="at">tau =</span> <span class="dv">1</span>, <span class="at">sd_x =</span> <span class="dv">1</span>, <span class="at">lambda =</span> <span class="dv">1</span>) {</span>
 <span id="cb146-2"><a href="shrinkage-and-regularized-regression.html#cb146-2" tabindex="-1"></a>  <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> n <span class="sc">*</span> tau <span class="sc">^</span> <span class="dv">2</span> <span class="sc">*</span> sd_x <span class="sc">^</span> <span class="dv">2</span> <span class="sc">*</span> lambda <span class="sc">^</span> <span class="dv">2</span> <span class="sc">/</span> sigma <span class="sc">^</span> <span class="dv">2</span>)</span>
 <span id="cb146-3"><a href="shrinkage-and-regularized-regression.html#cb146-3" tabindex="-1"></a>}</span></code></pre></div>
@@ -1015,26 +1019,26 @@ It also follows that <span class="math inline">\(\bar{\beta} \to 0\)</span> as <
 <h3><span class="header-section-number">19.3.4</span> Prior on the Global Scale<a href="shrinkage-and-regularized-regression.html#prior-on-the-global-scale" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The value of <span class="math inline">\(\tau\)</span> and the choice of its hyper-parameter has a big influence on the sparsity of the coefficients.
 However, there are varying suggestions for how to set this. <span class="citation">Pas et al. (2014)</span>.</p>
-<p>Shrinkage can be understood as its influence on the number of effective parameters, <span class="math inline">\(m_{eff}\)</span> <span class="citation">(Piironen and Vehtari 2016)</span>,
-<span class="math display">\[m_{\text{eff}} = \sum_{j = 1}^K (1 - \kappa_j) .\]</span></p>
+<p>Shrinkage can be understood as its influence on the number of effective parameters, <span class="math inline">\(m_{\mathrm{eff}}\)</span> <span class="citation">(Piironen and Vehtari 2016)</span>,
+<span class="math display">\[m_{\mathrm{eff}} = \sum_{j = 1}^p (1 - \kappa_j) .\]</span></p>
 <ul>
 <li><p>This is a measure of model complexity or model size</p></li>
-<li><p>The values of <span class="math inline">\(\kappa_i\)</span> can be used for thresholding. Carvalho et al suggest
-a decision rule of selecting variables where <span class="math inline">\(\kappa_k &lt; 1 / 2\)</span>.</p></li>
+<li><p>The values of <span class="math inline">\(\kappa_j\)</span> can be used for thresholding. Carvalho et al suggest
+a decision rule of selecting variables where <span class="math inline">\(\kappa_j &lt; 1 / 2\)</span>.</p></li>
 </ul>
 <p>If the prior can be represented as a scale mixture of normal distributions,
-then the mean and variance of <span class="math inline">\(m_{eff}\)</span> are
+then the mean and variance of <span class="math inline">\(m_{\mathrm{eff}}\)</span> are
 <span class="math display">\[\begin{aligned}[t]
-\E[m_{\text{eff}} | \tau, \sigma] &amp;= \sum_{k = 1}^{K} \frac{a_k}{1 + a_k} , \\
-\Var[m_{\text{eff}} | \tau, \sigma] &amp;= \sum_{k = 1}^{K} \frac{a_k}{2 \left(1 + a_k \right)^2} .
+\E[m_{\mathrm{eff}} | \tau, \sigma] &amp;= \sum_{j = 1}^{p} \frac{a_j}{1 + a_j} , \\
+\var[m_{\mathrm{eff}} | \tau, \sigma] &amp;= \sum_{j = 1}^{p} \frac{a_j}{2 \left(1 + a_j \right)^2} .
 \end{aligned}\]</span>
-where <span class="math inline">\(a_k = \sigma^{-1} \tau \sqrt{n} s_k\)</span> <span class="citation">(Piironen and Vehtari 2017)</span>.</p>
+where <span class="math inline">\(a_j = \sigma^{-1} \tau \sqrt{n} s_j\)</span> <span class="citation">(Piironen and Vehtari 2017)</span>.</p>
 <p>The prior should be chosen so that the prior mass is located near
-<span class="math display">\[\tau_0 = \frac{k_0}{K - k_0}\frac{\sigma}{\sqrt{n}} .\]</span>
+<span class="math display">\[\tau_0 = \frac{k_0}{p - k_0}\frac{\sigma}{\sqrt{n}} .\]</span>
 where <span class="math inline">\(k_0\)</span> is a guess as to the number of non-zero coefficients.
 Note that the choice of <span class="math inline">\(\tau\)</span> must scale with the observation noise <span class="math inline">\(\sigma\)</span> and the number of observations <span class="math inline">\(n\)</span>.</p>
-<p>Calculate the shrinkage factor <span class="math inline">\(\kappa_k\)</span> given <span class="math inline">\(n\)</span>, <span class="math inline">\(\sigma\)</span>, <span class="math inline">\(\tau\)</span>,
-<span class="math inline">\(sd_x\)</span>, and <span class="math inline">\(\lambda_k\)</span>.</p>
+<p>Calculate the shrinkage factor <span class="math inline">\(\kappa_j\)</span> given <span class="math inline">\(n\)</span>, <span class="math inline">\(\sigma\)</span>, <span class="math inline">\(\tau\)</span>,
+<span class="math inline">\(sd_x\)</span>, and <span class="math inline">\(\lambda_j\)</span>.</p>
 <div class="sourceCode" id="cb147"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb147-1"><a href="shrinkage-and-regularized-regression.html#cb147-1" tabindex="-1"></a>shrinkage_factor <span class="ot">&lt;-</span> <span class="cf">function</span>(n, <span class="at">lambda =</span> <span class="dv">1</span>, <span class="at">tau =</span> <span class="dv">1</span>, <span class="at">sigma =</span> <span class="dv">1</span>, <span class="at">sd_x =</span> <span class="dv">1</span>) {</span>
 <span id="cb147-2"><a href="shrinkage-and-regularized-regression.html#cb147-2" tabindex="-1"></a>  <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> n <span class="sc">*</span> tau <span class="sc">^</span> <span class="dv">2</span> <span class="sc">*</span> sd_x <span class="sc">^</span> <span class="dv">2</span> <span class="sc">*</span> lambda <span class="sc">^</span> <span class="dv">2</span> <span class="sc">/</span> sigma <span class="sc">^</span> <span class="dv">2</span>)</span>
 <span id="cb147-3"><a href="shrinkage-and-regularized-regression.html#cb147-3" tabindex="-1"></a>}</span></code></pre></div>
@@ -1135,7 +1139,7 @@ indicate the <span class="math inline">\(\lambda\)</span> with the lowest MSE an
 <span id="cb159-4"><a href="shrinkage-and-regularized-regression.html#cb159-4" tabindex="-1"></a>  <span class="fu">filter</span>(coefpaths, lambda <span class="sc">==</span> x[[lambdahat]])</span>
 <span id="cb159-5"><a href="shrinkage-and-regularized-regression.html#cb159-5" tabindex="-1"></a>}</span></code></pre></div>
 <p>OLS, lasso, and ridge point estimates.
-Coefficients are ordered in descending value of <span class="math inline">\(|\hat{\beta}_{OLS}|\)</span>.</p>
+Coefficients are ordered in descending value of <span class="math inline">\(|\hat{\vec{\beta}}_{\mathrm{OLS}}|\)</span>.</p>
 <div class="sourceCode" id="cb160"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb160-1"><a href="shrinkage-and-regularized-regression.html#cb160-1" tabindex="-1"></a><span class="fu">bind_rows</span>(</span>
 <span id="cb160-2"><a href="shrinkage-and-regularized-regression.html#cb160-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">tidy</span>(diabetes_map_lm), <span class="at">model =</span> <span class="st">&quot;OLS&quot;</span>),</span>
 <span id="cb160-3"><a href="shrinkage-and-regularized-regression.html#cb160-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">get_glmnet_coef</span>(diabetes_ridge_cv), <span class="at">model =</span> <span class="st">&quot;ridge&quot;</span>),</span>
@@ -1320,7 +1324,7 @@ They will assign some probability to both zero and non-zero values of each coeff
 <ul>
 <li>HPD: select the combination of coefficients with the highest posterior density (BMA, spike-and-slab).</li>
 <li>MPD: select any variables where the median of the probability of inclusion is greater than 0.5 (BMA, spike-and-slab).</li>
-<li>Ad hoc-rule for horseshoe prior: select if <span class="math inline">\(\kappa_k &lt; 0.5\)</span> (Datta and Ghosh). This is the equivalent of the MPD rule.</li>
+<li>Ad hoc-rule for horseshoe prior: select if <span class="math inline">\(\kappa_j &lt; 0.5\)</span> (Datta and Ghosh). This is the equivalent of the MPD rule.</li>
 <li>Decision problem: e.g. projpred, and Hahn and Carvalho.</li>
 </ul>
 

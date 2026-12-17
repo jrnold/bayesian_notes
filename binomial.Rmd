@@ -19,12 +19,12 @@ library("bayz")
 
 Binomial models are used to model an outcome that is a bounded integer,
 $$
-y_i \in 0, 1, 2, \dots, n .
+y_i \in 0, 1, 2, \dots, n_i .
 $$
 The outcome is distributed Binomial,
 $$
 \begin{aligned}[t]
-y_i \sim \dBinom \left(n_i, \pi \right)
+y_i \sim \dBinom \left(n_i, \pi_i \right)
 \end{aligned}
 $$
 
@@ -45,20 +45,20 @@ Depending on the [link function](#link-functions), these are  logit and probit m
 
 The parameter $\pi \in (0, 1)$ is often modeled with a link function and a linear predictor.
 $$
-\pi_i = g^{-1}(\vec{x}_i \vec{\beta})
+\pi_i = g^{-1}(\vec{x}_i\T \vec{\beta})
 $$
 
-There are several common link functions, but they all have to map $R \to (0, 1)$.[^binomialcdf]
+There are several common link functions, but they all have to map $\Reals \to (0, 1)$.[^binomialcdf]
 
 -   **Logit:** The logistic function,
     $$
-    \pi_i = \logistic(x_i\T \beta) = \frac{1}{1 + \exp(- x_i\T\beta)} .
+    \pi_i = \logistic(\vec{x}_i\T \vec{\beta}) = \frac{1}{1 + \exp(- \vec{x}_i\T \vec{\beta})} .
     $$
     Stan function `r stanfunc("inv_logit")`.
 
 -   **Probit:** The CDF of the normal distribution.
     $$
-    \pi_i = \Phi(x_i\T \beta)
+    \pi_i = \Phi(\vec{x}_i\T \vec{\beta})
     $$
     Stan function `r stanfunc("normal_cdf")`.
 
@@ -66,7 +66,7 @@ There are several common link functions, but they all have to map $R \to (0, 1)$
 
 -   **cloglog**: The inverse of the complementary log-log function (cloglog) is
     $$
-    \pi_i = 1 - \exp(-\exp(x_i\T \beta)) .
+    \pi_i = 1 - \exp(-\exp(\vec{x}_i\T \vec{\beta})) .
     $$
     Stan function `r stanfunc("inv_cloglog")`.
 
@@ -109,11 +109,11 @@ The latter implementation is for numeric stability.
 Taking an exponential of a value can be numerically unstable, and `binomial_logit_lpdf` input is on the logit scale:
 Whereas,
 $$
-y_i \sim \mathsf{binomial}(1 / (1 + \exp(- x_i \beta)))
+y_i \sim \mathsf{binomial}(1 / (1 + \exp(- \vec{x}_i\T \vec{\beta})))
 $$
 the following is true,
 $$
-y_i \sim \mathsf{binomial\_logit}(x_i \beta)
+y_i \sim \mathsf{binomial\_logit}(\vec{x}_i\T \vec{\beta})
 $$
 
 ### Example: Vote Turnout

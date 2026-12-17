@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="heteroskedasticity" class="section level1 hasAnchor" number="16">
 <h1><span class="header-section-number">16</span> Heteroskedasticity<a href="heteroskedasticity.html#heteroskedasticity" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -634,7 +638,7 @@ div.csl-indent {
 <div id="introduction-4" class="section level2 hasAnchor" number="16.1">
 <h2><span class="header-section-number">16.1</span> Introduction<a href="heteroskedasticity.html#introduction-4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Consider the linear regression model with normal errors,
-<span class="math display">\[y_i \sim \dnorm\left(\ X \beta, \sigma_i^2 \right) .\]</span>
+<span class="math display">\[y_i \sim \dnorm\left(\vec{x}_i\T \vec{\beta}, \sigma_i \right) .\]</span>
 Note that since the term <span class="math inline">\(\sigma_i\)</span> is indexed by the observation, it can vary by observation.
 If <span class="math inline">\(\sigma_i = \sigma\)</span> for all <span class="math inline">\(i\)</span>, then this corresponds to the classical homoskedastic linear regression.
 If <span class="math inline">\(\sigma_i\)</span> differs for each <span class="math inline">\(i\)</span>, then it is a heteroskedastic regression.</p>
@@ -655,18 +659,18 @@ Then the scale of each observation is,
 <h2><span class="header-section-number">16.3</span> Modeling the Scale with Covariates<a href="heteroskedasticity.html#modeling-the-scale-with-covariates" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The scale can also be modeled with covariates.</p>
 <p>It is common to model the log-transformation of the scale or variance to transform it to <span class="math inline">\(\R\)</span>,
-<span class="math display">\[\log \sigma_i \sim \dnorm(Z_i \gamma, \omega)\]</span>
-where <span class="math inline">\(Z_i\)</span> are covariates used to model the variance, which may or may not be the same as <span class="math inline">\(X_i\)</span>.</p>
+<span class="math display">\[\log \sigma_i \sim \dnorm(\vec{z}_i\T \vec{\gamma}, \omega)\]</span>
+where <span class="math inline">\(\vec{z}_i\)</span> are covariates used to model the variance, which may or may not be the same as <span class="math inline">\(\vec{x}_i\)</span>.</p>
 <p>Another common model is the variance as a function of the mean,
 <span class="math display">\[\begin{align}
 \log \sigma_i = f(\mu_i).
 \end{align}\]</span></p>
 <p>Consider the well-known normal approximation of the binomial distribution,
-<span class="math display">\[\dBinom(n_i | N_i, \pi_i) \approx \dnorm(n_i | \pi N_i, \pi (1 - \pi) N_i) .\]</span>
+<span class="math display">\[\dBinom(n_i | N_i, \pi_i) \approx \dnorm(n_i | \pi N_i, \sqrt{\pi (1 - \pi) N_i}) .\]</span>
 At the cost of treating the outcome as continuous rather than discrete,
-this approximation can provide a flexible model for over- or under-dispersion, by adding a dispersion term <span class="math inline">\(\delta \in R^{+}\)</span>,
-<span class="math display">\[n_i \sim \dnorm(\pi N_i, \delta \pi (1 - \pi) N_i) .\]</span>
-A similar approximation can be applied to unbounded count models using the normal approximation to the Poisson, <span class="math inline">\(\dpois(y_i | \lambda_i) \approx \dnorm(y_i | \lambda_i, \lambda_i)\)</span>.</p>
+this approximation can provide a flexible model for over- or under-dispersion, by adding a dispersion term <span class="math inline">\(\delta \in \RealPos\)</span>,
+<span class="math display">\[n_i \sim \dnorm(\pi N_i, \sqrt{\delta \pi (1 - \pi) N_i}) .\]</span>
+A similar approximation can be applied to unbounded count models using the normal approximation to the Poisson, <span class="math inline">\(\dpois(y_i | \lambda_i) \approx \dnorm(y_i | \lambda_i, \sqrt{\lambda_i})\)</span>.</p>
 </div>
 <div id="prior-distributions" class="section level2 hasAnchor" number="16.4">
 <h2><span class="header-section-number">16.4</span> Prior Distributions<a href="heteroskedasticity.html#prior-distributions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -674,14 +678,14 @@ A similar approximation can be applied to unbounded count models using the norma
 distribution with unequal scale parameters as the product of a common global
 scale parameter (<span class="math inline">\(\omega\)</span>), and observation specific local scale parameters,
 <span class="math inline">\(\lambda_i\)</span>,<a href="#fn15" class="footnote-ref" id="fnref15"><sup>15</sup></a>
-<span class="math display">\[y_i \sim \dnorm(X\beta, \lambda_i \omega) .\]</span>
+<span class="math display">\[y_i \sim \dnorm(\vec{x}_i\T \vec{\beta}, \lambda_i \omega) .\]</span>
 If the local variance parameters are distributed inverse-gamma,
-<span class="math display">\[\lambda^2 \sim \dinvgamma(\nu / 2, \nu / 2)\]</span>
+<span class="math display">\[\lambda_i^2 \sim \dinvgamma(\nu / 2, \nu / 2)\]</span>
 then the above is equivalent to a regression with errors distributed Student-t with <span class="math inline">\(\nu\)</span> degrees of freedom,
-<span class="math display">\[y_i \sim \dt\left(\nu, X \beta, \sigma \right) .\]</span></p>
+<span class="math display">\[y_i \sim \dt\left(\nu, \vec{x}_i\T \vec{\beta}, \omega \right) .\]</span></p>
 <p>Note that if a random variable <span class="math inline">\(X\)</span> is distributed inverse-gamma, it is equivalent
 to <span class="math inline">\(1 / X\)</span> being distributed gamma. In this example,
-<span class="math display">\[\dinvgamma(\lambda^2 | \nu / 2, \nu / 2) = \dgamma\left(\frac{1}{\lambda^2} \middle| \nu / 2, \nu / 2\right) .\]</span></p>
+<span class="math display">\[\dinvgamma(\lambda_i^2 | \nu / 2, \nu / 2) = \dgamma\left(\frac{1}{\lambda_i^2} \middle| \nu / 2, \nu / 2\right) .\]</span></p>
 <p><strong>Example:</strong> Simulate Student-<span class="math inline">\(t\)</span> distribution with <span class="math inline">\(\nu\)</span> degrees of freedom as a scale mixture of normal. For <span class="math inline">\(s \in 1:S\)</span>,</p>
 <ol style="list-style-type: decimal">
 <li>Simulate <span class="math inline">\(z_s \sim \dgamma(\nu / 2, \nu / 2)\)</span></li>
@@ -692,14 +696,14 @@ to <span class="math inline">\(1 / X\)</span> being distributed gamma. In this e
 <p>We can also model heteroskedasticity by placing a prior distribution on the variances.</p>
 <p><span class="math display">\[\sigma_i = \omega \lambda_i .\]</span>
 Thus, the heteroskedastic likelihood is,
-<span class="math display">\[y_i \sim \dnorm\left( \mu_i, \omega^2 \lambda_i^2\right)\]</span>
+<span class="math display">\[y_i \sim \dnorm\left( \mu_i, \omega \lambda_i \right)\]</span>
 Note that since the number of <span class="math inline">\(\lambda_i\)</span> parameters is equal to the number of observations, this model will not have a proper posterior distribution without a proper prior distribution.
 However, if a proper prior is placed on <span class="math inline">\(\lambda_i\)</span>, then the posterior distribution for this model exists.</p>
 <p>Suppose <span class="math inline">\(1 / \lambda_i^2\)</span> is distributed with a specific gamma distribution,
-<span class="math display">\[1 / \lambda_i^2 \sim \dgamma(d / 2, d / 2) .\]</span></p>
-<p><span class="math display">\[\dt(y_i | \nu, \mu_i, \omega) = \int \dnorm(y | \mu_i, \omega^2 \lambda^2) \dinvgamma(\lambda^2 | \nu / 2, \nu / 2)  d  \lambda^2\]</span></p>
+<span class="math display">\[1 / \lambda_i^2 \sim \dgamma(\nu / 2, \nu / 2) .\]</span></p>
+<p><span class="math display">\[\dt(y_i | \nu, \mu_i, \omega) = \int \dnorm(y_i | \mu_i, \omega \lambda_i) \dinvgamma(\lambda_i^2 | \nu / 2, \nu / 2) \, \dd \lambda_i^2\]</span></p>
 <p>This is equivalent to a regression model with Student-t errors.
-<span class="math display">\[y_i \sim \dt\left(d, \mu_i, \omega \right) .\]</span>
+<span class="math display">\[y_i \sim \dt\left(\nu, \mu_i, \omega \right) .\]</span>
 Thus, “robust” regression models with Student-<span class="math inline">\(t\)</span> errors can be derived from a particular model of heteroskedastic normal errors.</p>
 <p>The Stan model that estimates this is <code>lm_student_t_1.stan</code>:</p>
 <pre class="stan">

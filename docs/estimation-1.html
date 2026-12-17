@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="estimation-1" class="section level1 hasAnchor" number="6">
 <h1><span class="header-section-number">6</span> Estimation<a href="estimation-1.html#estimation-1" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -639,7 +643,7 @@ Let <span class="math inline">\(L(\theta, \hat{\theta})\)</span> be a loss funct
 </ul>
 <p>Let <span class="math inline">\(\hat{\theta}(x)\)</span> be an estimator.
 The <strong>Bayes risk</strong> of <span class="math inline">\(\hat{\theta}\)</span> is the expected value of the loss function over the probability distribution of <span class="math inline">\(\theta\)</span>.
-<span class="math display">\[\E_{\pi}(L(\theta, \hat{\theta})) = \int L(\theta, \hat{\theta}) \pi(\theta) d\,\theta\]</span></p>
+<span class="math display">\[\E_{\pi}[L(\theta, \hat{\theta})] = \int L(\theta, \hat{\theta}) \pi(\theta) \dd \theta\]</span></p>
 <p>An estimator is a <strong>Bayes estimator</strong> if it minimizes the Bayes risk over all estimators.</p>
 <!--lint disable table-cell-padding table-pipe-alignment  -->
 <table>
@@ -674,14 +678,14 @@ The <strong>Bayes risk</strong> of <span class="math inline">\(\hat{\theta}\)</s
 </table>
 <!--lint enable table-cell-padding table-pipe-alignment  -->
 <p>The posterior mode can often be directly estimated by maximizing the posterior distribution,
-<span class="math display">\[\hat{\theta}_{\text{mode}} = \arg \max_{\theta} p(\theta | y) .\]</span>
+<span class="math display">\[\hat{\theta}_{\mathrm{mode}} = \argmax_{\theta} p(\theta | y) .\]</span>
 This is called <strong>maximum a posteriori</strong> (MAP) estimation.</p>
 </div>
 <div id="credible-intervals" class="section level2 hasAnchor" number="6.2">
 <h2><span class="header-section-number">6.2</span> Credible Intervals<a href="estimation-1.html#credible-intervals" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <!-- TODO: I need better notation here -->
 <p>A <span class="math inline">\(p \times 100\)</span> credible interval of a parameter <span class="math inline">\(\theta\)</span> with distribution <span class="math inline">\(f(\theta)\)</span> is an interval <span class="math inline">\((a, b)\)</span> such that,
-<span class="math display">\[CI(\theta | p) = (a, b) s.t. \int_{a}^{b} f(\theta) \,d\theta = p.\]</span></p>
+<span class="math display">\[CI(\theta | p) = (a, b) s.t. \int_{a}^{b} f(\theta) \dd \theta = p.\]</span></p>
 <p>The credible interval is not uniquely defined.
 There may be multiple intervals that satisfy the definition of a credible interval.
 The most common are the</p>
@@ -697,7 +701,7 @@ If the distribution is not unimodal and symmetric, the HPD interval is not the s
 <li><p>is harder to calculate.</p></li>
 <li><p>may not be a convex interval if it is a multimodal distribution. (Though that may be a desirable feature.)</p></li>
 <li><p>unlike the central interval, not invariant under transformation. For some function <span class="math inline">\(g\)</span>,
-if <span class="math inline">\(CI_{HPD}(\theta) = (a, b)\)</span>, then generally <span class="math inline">\(CI(g(\theta)) \neq (g(a), g(b))\)</span>.
+if <span class="math inline">\(CI_{\mathrm{HPD}}(\theta) = (a, b)\)</span>, then generally <span class="math inline">\(CI(g(\theta)) \neq (g(a), g(b))\)</span>.
 However, for the equal-tailed interval, <span class="math inline">\(CI(g(\theta)) = (g(a), g(b))\)</span>.</p></li>
 </ul>
 <p>How to calculate?</p>
@@ -729,9 +733,9 @@ However, for the equal-tailed interval, <span class="math inline">\(CI(g(\theta)
 Choosing an estimate is an action that aims to minimize the loss function of guessing a parameter value.</p>
 <p>Given <span class="math inline">\(\theta\)</span> and its distribution <span class="math inline">\(p(\theta)\)</span> and a loss function <span class="math inline">\(L(a, \theta)\)</span>,
 the optimal action <span class="math inline">\(a^*\)</span> from a set of actions <span class="math inline">\(\mathcal{A}\)</span> is
-<span class="math display">\[a^* = \arg \min_{a \in \mathcal{A}} \int p(\theta) L(a, \theta) \,d \theta .\]</span>
+<span class="math display">\[a^* = \argmin_{a \in \mathcal{A}} \int p(\theta) L(a, \theta) \dd \theta .\]</span>
 If we only have a sample of size <span class="math inline">\(S\)</span> from <span class="math inline">\(p(\theta)\)</span> (as in a posterior distribution estimated by MCMC), the optimal decision would be calculated as:
-<span class="math display">\[a^* = \arg \min_{a \in \mathcal{A}} \sum_{s = 1}^S L(a, \theta_s) .\]</span></p>
+<span class="math display">\[a^* = \argmin_{a \in \mathcal{A}} \sum_{s = 1}^S L(a, \theta_s) .\]</span></p>
 
 </div>
 </div>

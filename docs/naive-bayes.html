@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="naive-bayes" class="section level1 hasAnchor" number="4">
 <h1><span class="header-section-number">4</span> Naive Bayes<a href="naive-bayes.html#naive-bayes" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -657,7 +661,7 @@ p(y | x_1, \dots, x_K) &amp;= \frac{p(y) p(x_1 | y) \cdots p(x_K | y)}{\sum_{j =
 <li><p>Choose the distributional form of <span class="math inline">\(p(y)\)</span> and the <span class="math inline">\(k\)</span> distributions <span class="math inline">\(p(x_k | y)\)</span></p></li>
 <li><p>Find the maximum a posteriori (MAP) estimates of <span class="math inline">\(\hat{p}(y)\)</span> and <span class="math inline">\(\hat{p}(x_k | y)\)</span> for all <span class="math inline">\(k \in 1, \dots, K\)</span> using training data.</p></li>
 <li><p>Predict the most likely class for new data with features <span class="math inline">\(x_1, \dots, x_K\)</span>,
-<span class="math display">\[\hat{y} = \arg \max_y \hat{p}(y) \prod_{k = 1}^K \hat{p}(x_k | y)\]</span></p></li>
+<span class="math display">\[\hat{y} = \argmax_y \hat{p}(y) \prod_{k = 1}^K \hat{p}(x_k | y)\]</span></p></li>
 </ol>
 </div>
 <div id="examples-1" class="section level2 hasAnchor" number="4.2">
@@ -680,19 +684,19 @@ Let <span class="math inline">\(x_1, \dots, x_K \geq 0, \sum x_k = w\)</span> be
 These word counts are our features.</p>
 <p>We need to choose distributional forms of <span class="math inline">\(p(x_1, \dots, x_K | y)\)</span> and <span class="math inline">\(p(y)\)</span>.
 Since <span class="math inline">\(y\)</span> is a discrete unordered categorical variable, we will use a categorical distribution,
-<span class="math display">\[p(y | \pi) = \mathrm{Categorical}(\pi) .\]</span>
+<span class="math display">\[p(y | \pi) = \dcategorical(\pi) .\]</span>
 There are <span class="math inline">\(\pi_j\)</span> for <span class="math inline">\(j \in 1, \dots, J\)</span> parameters, which represent the probability of category <span class="math inline">\(j\)</span>, where <span class="math inline">\(\pi_j &gt; 0\)</span>, and <span class="math inline">\(\sum \pi = 1\)</span>.</p>
 <p>For the distribution <span class="math inline">\(p(x_1, \dots, x_K | y)\)</span>, we will use the multinomial distribution,
-<span class="math display">\[p(x | y = j, \theta) = \mathrm{Multinomial}(x | \theta^{(j)}) .\]</span>
+<span class="math display">\[p(x | y = j, \theta) = \dmultinom(x | \theta^{(j)}) .\]</span>
 The parameter <span class="math inline">\(\theta^{(j)}\)</span> is length <span class="math inline">\(K\)</span> vector, such that <span class="math inline">\(\sum_{k = 1}^K \theta_k^{(j)} = 1\)</span>.
 The superscript <span class="math inline">\((j)\)</span> indicates that <span class="math inline">\(\theta^{(j)}\)</span> is specific to a particular class.
 Thus there are <span class="math inline">\(\text{classes} \times \text{features} = J \times K\)</span> parameters to estimate for this model.
-<span class="math display">\[p(y | x_1, \dots, x_K) \propto \mathrm{Multinomial}(x | \theta, y) \mathrm{Categorical}(y | \pi) .\]</span>
+<span class="math display">\[p(y | x_1, \dots, x_K) \propto \dmultinom(x | \theta, y) \dcategorical(y | \pi) .\]</span>
 This model is called a <a href="http://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.MultinomialNB.html">multinomial Naive Bayes</a> model.</p>
 <p>To use a multinomial model to classify new observations we need to estimate <span class="math inline">\(\theta\)</span> (<span class="math inline">\(J \times K\)</span> parameters) and <span class="math inline">\(\pi\)</span> (<span class="math inline">\(J\)</span> parameters).
 For these, we will use the maximum a posteriori estimator.
 The MAP estimator for the prior probability of class <span class="math inline">\(y\)</span> is
-<span class="math display">\[\hat{\pi}_j = \frac{ \sum_i I(y_i = j) + 1}{n + J} .\]</span>
+<span class="math display">\[\hat{\pi}_j = \frac{ \sum_i \ind\{y_i = j\} + 1}{n + J} .\]</span>
 This is the number of documents in class <span class="math inline">\(j\)</span> plus one, divided by the total number of documents in the training data plus <span class="math inline">\(J\)</span>.</p>
 <p>Calculate the proportion of documents written by Hamilton and Madison:</p>
 <div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="naive-bayes.html#cb34-1" tabindex="-1"></a>p_author <span class="ot">&lt;-</span> federalist<span class="sc">$</span>docs <span class="sc">%&gt;%</span></span>
@@ -704,7 +708,7 @@ This is the number of documents in class <span class="math inline">\(j\)</span> 
 <span id="cb34-7"><a href="naive-bayes.html#cb34-7" tabindex="-1"></a><span class="co">#&gt; 1 Hamilton 51 0.776</span></span>
 <span id="cb34-8"><a href="naive-bayes.html#cb34-8" tabindex="-1"></a><span class="co">#&gt; 2  Madison 14 0.224</span></span></code></pre></div>
 <p>The MAP estimator for the conditional probability of <span class="math inline">\(p(x | y)\)</span> is
-<span class="math display">\[\hat{\theta}_k^{(j)} = \frac{(\sum_i I(y_i = j) \cdot x_k) + 1}{(\sum_i I(y_i = j)\cdot w_i) + K} .\]</span>
+<span class="math display">\[\hat{\theta}_k^{(j)} = \frac{(\sum_i \ind\{y_i = j\} \cdot x_{ik}) + 1}{(\sum_i \ind\{y_i = j\}\cdot w_i) + K} .\]</span>
 The estimator <span class="math inline">\(\hat{\theta}_{k}^{(j)}\)</span> is the fraction of times that word <span class="math inline">\(k\)</span> appears among all words in all documents in category <span class="math inline">\(j\)</span>.</p>
 <div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="naive-bayes.html#cb35-1" tabindex="-1"></a>p_words_author <span class="ot">&lt;-</span> federalist<span class="sc">$</span>wordcounts <span class="sc">%&gt;%</span></span>
 <span id="cb35-2"><a href="naive-bayes.html#cb35-2" tabindex="-1"></a>  <span class="co"># keep only Hamilton and Madison</span></span>
@@ -737,7 +741,7 @@ The estimator <span class="math inline">\(\hat{\theta}_{k}^{(j)}\)</span> is the
 <p>Note that in our MAP estimators of both <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\pi\)</span>, we add one to the observed counts in order to keep the probabilities strictly greater than 0.
 These can be justified as using <a href="https://en.wikipedia.org/wiki/Conjugate_prior">conjugate prior distributions</a> for the categorical and multinomial distributions.</p>
 <p>Now that we’ve estimated <span class="math inline">\(\hat{p}(x | y)\)</span> and <span class="math inline">\(\hat{p}(y)\)</span> we can predict the classes for both the papers where the author was observed, and those that it wasn’t observed.</p>
-<p>Calculate the probability of each class, <span class="math inline">\(p(y_{test} | x_{test}, \hat{\theta})\)</span>, for all documents given the learned parameters <span class="math inline">\(\theta\)</span>.</p>
+<p>Calculate the probability of each class, <span class="math inline">\(p(y^{\new} | x^{\new}, \hat{\theta})\)</span>, for all documents given the learned parameters <span class="math inline">\(\theta\)</span>.</p>
 <div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="naive-bayes.html#cb36-1" tabindex="-1"></a>pred_doc_author <span class="ot">&lt;-</span> federalist<span class="sc">$</span>wordcounts <span class="sc">%&gt;%</span></span>
 <span id="cb36-2"><a href="naive-bayes.html#cb36-2" tabindex="-1"></a>  <span class="co"># keep only Hamilton, Madison, and undetermined</span></span>
 <span id="cb36-3"><a href="naive-bayes.html#cb36-3" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span>author <span class="sc">%in%</span> <span class="st">&quot;Jay&quot;</span>) <span class="sc">%&gt;%</span></span>
@@ -817,17 +821,17 @@ These can be justified as using <a href="https://en.wikipedia.org/wiki/Conjugate
 <li><p>Evaluate the effectiveness of this model using <span class="math inline">\(\hat{p}(y)\)</span> that gives equal weight to each author? Do any predictions change?</p></li>
 <li><p>Instead of a multinomial model for <span class="math inline">\(p(x | y)\)</span> use independent Poisson distributions for each <span class="math inline">\(p(x_k | y, \lambda)\)</span>.
 For an MAP estimator of the rate parameter of the Poisson distribution use the following:
-<span class="math display">\[\hat{\lambda}^{(j)}_k = \frac{\sum_i I(y_i = j) x_k + 1}{\sum_i I(y_i = j) w_i + K}\]</span></p></li>
+<span class="math display">\[\hat{\lambda}^{(j)}_k = \frac{\sum_i \ind\{y_i = j\} x_{ik} + 1}{\sum_i \ind\{y_i = j\} w_i + K}\]</span></p></li>
 <li><p>Instead of a multinomial model for <span class="math inline">\(p(x | y)\)</span> use independent binomial distributions for each <span class="math inline">\(p(x_k | y, \lambda)\)</span>,
-<span class="math display">\[p(x_1, \dots, x_K| y) = \prod_{k = 1}^K \textrm{Binomial}(x_k | w, \theta_k)\]</span>
+<span class="math display">\[p(x_1, \dots, x_K| y) = \prod_{k = 1}^K \dBinom(x_k | w, \theta_k)\]</span>
 Take the word count of each document as given.
 A MAP estimator of the frequency parameter of the Binomial distribution is
-<span class="math display">\[\hat{\theta}^{(j)}_k = \frac{\sum_i I(y_i = j) x_k + 1}{\sum_i I(y_i = j) w_i + K}\]</span></p></li>
+<span class="math display">\[\hat{\theta}^{(j)}_k = \frac{\sum_i \ind\{y_i = j\} x_{ik} + 1}{\sum_i \ind\{y_i = j\} w_i + K}\]</span></p></li>
 <li><p>Instead of a multinomial model for <span class="math inline">\(p(x | y)\)</span> use independent Poisson distributions for each <span class="math inline">\(p(x_k | y)\)</span>,
-<span class="math display">\[p(x_k | w, \theta) = \mathrm{Poisson}(w \theta_k)\]</span>
+<span class="math display">\[p(x_k | w, \theta) = \dpois(w \theta_k)\]</span>
 The parameter <span class="math inline">\(\theta\)</span> is the rate at which the word <span class="math inline">\(k\)</span> is used in text.
 A MAP estimator for <span class="math inline">\(\theta_k^{(j)}\)</span> is,
-<span class="math display">\[\hat{\theta}^{(j)}_k = \frac{\sum_i I(y_i = j) x_k + 1}{\sum_i I(y_i = j) w_i + K}\]</span>
+<span class="math display">\[\hat{\theta}^{(j)}_k = \frac{\sum_i \ind\{y_i = j\} x_{ik} + 1}{\sum_i \ind\{y_i = j\} w_i + K}\]</span>
 This is the same equation as the Binomial distribution MAP estimator for <span class="math inline">\(\theta\)</span>, and have the same interpretation (frequency of appearance of a term).
 However, the likelihoods are slightly different.</p></li>
 <li><p>Use cross-validation to evaluate the Naive Bayes models that use multinomial, Poisson, and binomial likelihoods. There are several reasonable ways to proceed with cross validation. Choose a reasonable one associated with the prediction task.</p></li>
@@ -857,7 +861,7 @@ p(y | x) = \frac{p(x, y)}{p(x)} = \frac{p(x | y) p(y)}{p(x)} .
 </div>
 <div id="estimation" class="section level3 hasAnchor" number="4.3.2">
 <h3><span class="header-section-number">4.3.2</span> Estimation<a href="naive-bayes.html#estimation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>With Naive Bayes we want to classify observations (<span class="math inline">\(\tilde{y}\)</span>) given the features (<span class="math inline">\(\tilde{x}\)</span>) of those new observations, and training data (<span class="math inline">\(y\)</span>, <span class="math inline">\(x\)</span>).</p>
+<p>With Naive Bayes we want to classify observations (<span class="math inline">\(y^{\new}\)</span>) given the features (<span class="math inline">\(x^{\new}\)</span>) of those new observations, and training data (<span class="math inline">\(y\)</span>, <span class="math inline">\(x\)</span>).</p>
 <p>Naive Bayes models define <span class="math inline">\(p(x | y)\)</span> and <span class="math inline">\(p(y)\)</span>.
 Let <span class="math inline">\(p(x | y, \theta)\)</span> be the conditional distribution of a feature given the class <span class="math inline">\(y\)</span>.
 Let <span class="math inline">\(p(y | \pi)\)</span> be the prior distribution of the classes <span class="math inline">\(y\)</span>.
@@ -872,48 +876,48 @@ p(\theta, \pi | y, x) &amp;= \frac{p(y, x | \theta, \pi) p(\theta, \pi)}{p(y, x)
 \end{aligned}\]</span></p>
 <p>The maximum a posteriori (MAP) estimator of <span class="math inline">\((\theta, \pi)\)</span> is
 <span class="math display">\[\begin{aligned}[t]
-\hat{\theta}, \hat{\pi} = \arg \max_{\theta, \pi} p(\theta, \pi | y, x) &amp;= \arg \max_{\theta, \pi} p( x | y, \theta) p(y | \pi ) p(\theta) p(\pi)
+\hat{\theta}, \hat{\pi} = \argmax_{\theta, \pi} p(\theta, \pi | y, x) &amp;= \argmax_{\theta, \pi} p( x | y, \theta) p(y | \pi ) p(\theta) p(\pi)
 \end{aligned}\]</span>
 Since <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\pi\)</span> are conditionally independent, we can maximize the parameters separately,
 <span class="math display">\[\begin{aligned}[t]
-\hat{\theta} &amp;= \arg \max_{\theta}  p( x | y, \theta) p(\theta) \\
-\hat{\pi} &amp;= \arg \max_{\pi}  p(y | \pi ) p(\pi) \\
+\hat{\theta} &amp;= \argmax_{\theta}  p( x | y, \theta) p(\theta) \\
+\hat{\pi} &amp;= \argmax_{\pi}  p(y | \pi ) p(\pi) \\
 \end{aligned}\]</span></p>
 <p>For many distributions, the MAP estimators of their parameters have a closed form, and thus easy to estimate.
 That we factor <span class="math inline">\(p(x | y, \theta)\)</span> into conditionally independent distributions <span class="math inline">\(p(x_1 | y, \theta_1)\)</span>, <span class="math inline">\(p(x_2 | y, \theta_2)\)</span>, …, allows us to choose these distributions to allow for particularly easy MAP estimators.</p>
 </div>
 <div id="prediction" class="section level3 hasAnchor" number="4.3.3">
 <h3><span class="header-section-number">4.3.3</span> Prediction<a href="naive-bayes.html#prediction" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Suppose that we would like to classify new observations <span class="math inline">\(\tilde{y}\)</span> after observing features of those observations, <span class="math inline">\(\tilde{x}\)</span>.</p>
+<p>Suppose that we would like to classify new observations <span class="math inline">\(y^{\new}\)</span> after observing features of those observations, <span class="math inline">\(x^{\new}\)</span>.</p>
 <p>We would use the same likelihood function as in estimation,
 <span class="math display">\[\begin{aligned}[t]
-p(\tilde{y} | \tilde{x}, \theta, \pi) &amp;= \frac{p(\tilde{x} | \tilde{y}, \theta) p(\tilde{y} | \pi) }{p(\tilde{x} | \theta, \pi)} \\
-&amp;\propto p(\tilde{x} | \tilde{y}, \theta) p(\tilde{y} | \pi)
+p(y^{\new} | x^{\new}, \theta, \pi) &amp;= \frac{p(x^{\new} | y^{\new}, \theta) p(y^{\new} | \pi) }{p(x^{\new} | \theta, \pi)} \\
+&amp;\propto p(x^{\new} | y^{\new}, \theta) p(y^{\new} | \pi)
 \end{aligned}\]</span></p>
 <p>However, the values of <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\pi\)</span> are unknown.
 Generally, in Bayesian inference we would calculate the posterior predictive distribution by using the posterior distribution of <span class="math inline">\(p(\theta, \pi | x, y)\)</span>.
 <span class="math display">\[\begin{aligned}[t]
-p(\tilde{y} | \tilde{x}, x, y)
+p(y^{\new} | x^{\new}, x, y)
 &amp;= \int_{\pi}\int_{\theta}
-p(\tilde{y} | \tilde{x}, \theta, \pi)
-p(\theta, \pi | y, x)\, d\theta \,d\pi \\
+p(y^{\new} | x^{\new}, \theta, \pi)
+p(\theta, \pi | y, x)\, \dd \theta \, \dd \pi \\
 &amp;= \int_{\pi}\int_{\theta}
-\frac{p(\tilde{x} | \tilde{y}, \theta) p(\tilde{y} | \pi)}{p(\tilde{x} | \theta, \pi)}
-p(\theta, \pi | y, x)\, d\theta \,d\pi &amp; \text{Bayes&#39; Theorem} \\
+\frac{p(x^{\new} | y^{\new}, \theta) p(y^{\new} | \pi)}{p(x^{\new} | \theta, \pi)}
+p(\theta, \pi | y, x)\, \dd \theta \, \dd \pi &amp; \text{Bayes&#39; Theorem} \\
 &amp;= \int_{\pi}\int_{\theta}
-\frac{p(\tilde{x} | \tilde{y}, \theta) p(\tilde{y} | \pi)}{p(\tilde{x} | \theta, \pi)}
-p(\theta, \pi | y, x)\, d\theta \,d\pi
+\frac{p(x^{\new} | y^{\new}, \theta) p(y^{\new} | \pi)}{p(x^{\new} | \theta, \pi)}
+p(\theta, \pi | y, x)\, \dd \theta \, \dd \pi
 \end{aligned}\]</span></p>
 <p>However, in this case we will ignore the uncertainty inherent in estimating <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\pi\)</span>, and simply plug in the MAP estimators,
 <span class="math display">\[\begin{aligned}[t]
-p(\tilde{y} | \tilde{x}, x, y)
-&amp;= p(\tilde{y} | \tilde{x}, \hat{\theta}, \hat{\pi}) \\
-&amp;=\frac{p(\tilde{x} | \tilde{y}, \hat{\theta}) p(\tilde{y} | \hat{\pi})}{p(\tilde{x} | \hat{\pi}, \hat{\theta})} \\
-&amp;\propto p(\tilde{x} | \tilde{y}, \hat{\theta}) p(\tilde{y} | \hat{\pi})
+p(y^{\new} | x^{\new}, x, y)
+&amp;= p(y^{\new} | x^{\new}, \hat{\theta}, \hat{\pi}) \\
+&amp;=\frac{p(x^{\new} | y^{\new}, \hat{\theta}) p(y^{\new} | \hat{\pi})}{p(x^{\new} | \hat{\pi}, \hat{\theta})} \\
+&amp;\propto p(x^{\new} | y^{\new}, \hat{\theta}) p(y^{\new} | \hat{\pi})
 \end{aligned}\]</span></p>
 <p>Commonly we would like to estimate the most likely class.
-The most likely class of an observation given its features, <span class="math inline">\(\tilde{x}\)</span>, and training data <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> is,
-<span class="math display">\[\hat{y} = \arg \max_{\tilde{y}} p(\tilde{y} | \tilde{x}, x, y) = \arg \max_{\tilde{y}} p(\tilde{x} | \tilde{y}, \hat{\theta}) p(\tilde{y} | \hat{\pi}).\]</span></p>
+The most likely class of an observation given its features, <span class="math inline">\(x^{\new}\)</span>, and training data <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> is,
+<span class="math display">\[\hat{y} = \argmax_{y^{\new}} p(y^{\new} | x^{\new}, x, y) = \argmax_{y^{\new}} p(x^{\new} | y^{\new}, \hat{\theta}) p(y^{\new} | \hat{\pi}).\]</span></p>
 </div>
 </div>
 <div id="references-1" class="section level2 hasAnchor" number="4.4">

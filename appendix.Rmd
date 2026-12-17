@@ -39,13 +39,13 @@ is equivalent to $Y \sim \dnorm(\mu, \sigma)$ (normal with mean $\mu$ and standa
 **Student-t distribution** (including Cauchy):
 $$
 \begin{aligned}[t]
-X &\sim \dt{\nu}(0, 1) \\
+X &\sim \dt(\nu, 0, 1) \\
 Y &= \mu + \sigma X 
 \end{aligned}
 $$
 implies
 $$
-Y \sim \dt{\nu}(\mu, \sigma),
+Y \sim \dt(\nu, \mu, \sigma),
 $$
 i.e. $Y$ is distributed Student-$t$ with location $\mu$ and scale $\sigma$.
 
@@ -72,10 +72,10 @@ Some commonly used distributions can be represented as scale mixtures of normal 
 For formal details of scale mixtures of normal distributions see @West1987a.
 Distributions that are scale-mixtures of normal distributions can be written as,
 $$
-Y \sim \dnorm(\mu, \sigma_i^2) \\
-\sigma_i \sim \pi(\sigma_i)
+Y \sim \dnorm(\mu, \sigma_i) \\
+\sigma_i \sim p(\sigma_i)
 $$
-As its name suggests, the individual variances (scales) themselves, have a distribution.
+As its name suggests, the individual scales themselves, have a distribution.
 
 Some examples:
 
@@ -91,13 +91,13 @@ And in HMC, it may induce a more tractable posterior density.
 
 ### Covariance-Correlation Matrix Decomposition
 
-The suggested method for modeling covariance matrices in Stan is the separation strategy which decomposes a covariance matrix $\Sigma$ into a standard deviation vector $\sigma$,  and a correlation matrix $R$ [@BarnardMcCullochMeng2000a],
+The suggested method for modeling covariance matrices in Stan is the separation strategy which decomposes a covariance matrix $\mat{\Sigma}$ into a standard deviation vector $\vec{\sigma}$,  and a correlation matrix $\mat{R}$ [@BarnardMcCullochMeng2000a],
 $$
-\Sigma = \diag(\sigma) R \diag(\sigma) .
+\mat{\Sigma} = \diag(\vec{\sigma}) \mat{R} \diag(\vec{\sigma}) .
 $$
 This is useful for setting priors on covariance because separate priors can be set 
-for the scales of the variables via $\sigma$, and the correlation between them,
-via $R$.
+for the scales of the variables via $\vec{\sigma}$, and the correlation between them,
+via $\mat{R}$.
 
 The [rstanarm](https://github.com/stan-dev/rstanarm/wiki/Prior-distributions) `decov` prior goes further and decomposes the covariance matrix into a correlation matrix, $\mat{R}$, 
 a diagonal variance matrix $\mat{\Omega}$ with trace $n \sigma^2$, a scalar global variance $\sigma^2$, and a simplex $\vec{\pi}$ (proportion of total variance for each variable):
@@ -111,11 +111,11 @@ Separate and interpretable priors can be put on $\mat{R}$, $\vec{\pi}$, and $\si
 
 The LKJ [@LewandowskiKurowickaJoe2009a] distribution is a distribution over correlation coefficients,
 $$
-R \sim \dlkjcorr(\eta) ,
+\mat{R} \sim \dlkj(\eta) ,
 $$
 where
 $$
-\dlkjcorr(\Sigma | \eta) \propto \det(\Sigma)^{(\eta - 1)} .
+\dlkj(\mat{\Sigma} | \eta) \propto \det(\mat{\Sigma})^{(\eta - 1)} .
 $$
 
 This distribution has the following properties:
@@ -123,7 +123,7 @@ This distribution has the following properties:
 - $\eta = 1$: uniform correlations
 - $\eta \to \infty$: approaches the identity matrix
 - $0 < \eta < 1$: there is a trough at the identity matrix with higher probabilities placed on non-zero correlations.
-- For all positive $\eta$ ($\eta > 0$), $\E(R) = \mat{I}$.
+- For all positive $\eta$ ($\eta > 0$), $\E[\mat{R}] = \mat{I}$.
 
 
 ```{r}
@@ -169,7 +169,7 @@ For other discussions of the LKJ correlation distribution, see these:
 
 ### QR Factorization
 
-For a full-rank $N \times K$ matrix, the QR factorization is 
+For a full-rank $n \times p$ matrix, the QR factorization is 
 $$
 \mat{X} = \mat{Q} \mat{R} 
 $$
@@ -179,18 +179,18 @@ $\mat{R}$ is an upper triangular matrix.
 @Stan2016a suggest writing it as
 $$
 \begin{aligned}[t]
-\mat{Q}^* = \mat{Q} \times \sqrt{N - 1} \\
-\mat{R}^* = \frac{1}{\sqrt{N - 1}} \mat{R}
+\mat{Q}^* = \mat{Q} \times \sqrt{n - 1} \\
+\mat{R}^* = \frac{1}{\sqrt{n - 1}} \mat{R}
 \end{aligned}
 $$
 
 This is used for solving linear model.
 
-Suppose $\vec{\beta}$  is a $K \times 1$ vector, then
+Suppose $\vec{\beta}$  is a $p \times 1$ vector, then
 $$
 \vec{\eta} = \mat{X} \vec{\beta} =\mat{Q} \mat{R} \vec{\beta} = \mat{Q}^* \mat{R}^* \vec{\beta} .
 $$
-Suppose $\mat{\theta} = \mat{R}^* \vec{\beta}$, then $\vec{\eta} = \mat{Q}^* \mat{\theta}$ and $\vec{\beta} ={\mat{R}^*}^{-1} \mat{\theta}$.
+Suppose $\vec{\theta} = \mat{R}^* \vec{\beta}$, then $\vec{\eta} = \mat{Q}^* \vec{\theta}$ and $\vec{\beta} ={\mat{R}^*}^{-1} \vec{\theta}$.
 
 [rstanarm](https://cran.r-project.org/web/packages/rstanarm/vignettes/lm.html) provides a prior for a normal linear model which uses the QR decomposition to parameterize a prior in terms of $R^2$.
 
@@ -205,7 +205,7 @@ See @Stan2016a [Sec 8.2]
 ### Cholesky Decomposition
 
 The [Cholesky decomposition](https://en.wikipedia.org/wiki/Cholesky_decomposition) of a
-positive definite matrix $A$ is,
+positive definite matrix $\mat{A}$ is,
 $$
 \mat{A} = \mat{L} \mat{L}\T ,
 $$
@@ -230,9 +230,9 @@ where $\mat{L}$ is a lower-triangular matrix.
     - `multi_normal_cholesky_lpdf`
     
 The Cholesky factor is used for sampling from a multivariate normal distribution using i.i.d. standard normal distributions.
-Suppose $X_1, \dots, X_N$ are $N$ i.i.d. standard normal distributions, $\mat{\Omega}$ is an $N \times N$ lower-triangular matrix such that $\mat{\Omega} \mat{\Omega}\T = \mat{\Sigma}$, and $\mu$ is an $N \times 1$ vector, then
+Suppose $X_1, \dots, X_N$ are $N$ i.i.d. standard normal distributions, $\mat{\Omega}$ is an $N \times N$ lower-triangular matrix such that $\mat{\Omega} \mat{\Omega}\T = \mat{\Sigma}$, and $\vec{\mu}$ is an $N \times 1$ vector, then
 $$
-\vec{\mu} + \mat{\Omega} X \sim \dnorm(\vec{\mu}, \mat{\Sigma})
+\vec{\mu} + \mat{\Omega} \vec{X} \sim \dmvnorm(\vec{\mu}, \mat{\Sigma})
 $$
 
 See @Stan2016a [p. 40, 147, 241, 246]
@@ -246,16 +246,16 @@ $$
 These random variables have the following properties,
 $$
 \begin{aligned}[t]
-\tilde{Y} &= \frac{Y - \bar{Y}}{\sigma_Y}, & \E[\tilde{Y}] &= 0, & \sigma_Y^2 &= \Var[\tilde{Y}] = 1 \\
-\tilde{X} &= \frac{X - \bar{X}}{\sigma_X}, &  \E[\tilde{X}] &= 0, & \sigma_X^2 &= \Var[\tilde{X}] = 1 , \\
-&& \E[\epsilon] &= 0 & \sigma_{\tilde{\epsilon}}^2 &= \Var[\tilde{\epsilon}]
+\tilde{Y} &= \frac{Y - \bar{Y}}{\sigma_Y}, & \E[\tilde{Y}] &= 0, & \var[\tilde{Y}] &= 1 \\
+\tilde{X} &= \frac{X - \bar{X}}{\sigma_X}, &  \E[\tilde{X}] &= 0, & \var[\tilde{X}] &= 1 , \\
+&& \E[\epsilon] &= 0 & \sigma_{\tilde{\epsilon}}^2 &= \var[\tilde{\epsilon}]
 \end{aligned}
 $$
 where 
 $$
 \begin{aligned}[t]
-\bar{X} &= \E[X] , & s_X^2 &= \Var[X] , \\
-\bar{Y} &= \E[Y] , & s_Y^2 &= \Var[Y] . 
+\bar{X} &= \E[X] , & \sigma_X^2 &= \var[X] , \\
+\bar{Y} &= \E[Y] , & \sigma_Y^2 &= \var[Y] . 
 \end{aligned}
 $$
 
@@ -284,42 +284,42 @@ $$
 This implies the following relationships between their means and variances,
 $$
 \begin{aligned}[t]
-E(\alpha) &= \sigma_{Y} E(\tilde{\alpha}) + \bar{Y} - \frac{\sigma_Y}{\sigma_X} E(\tilde{\beta}) \bar{X} , &
-V(\alpha) &= \sigma_{Y}^2 V(\tilde{\alpha}) + \frac{\sigma_Y^2}{\sigma_X^2} V(\tilde{\beta}) \bar{X}^2 , \\
- &= \sigma_{Y} E(\tilde{\alpha}) + \bar{Y} - \bar{X} E(\beta) , &
- &= \sigma_{Y}^2 V(\tilde{\alpha}) + \bar{X}^2 V(\beta) , \\
-E(\tilde{\alpha}) &= \frac{E(\alpha) - \bar{Y} + E(\beta) \bar{X} }{\sigma_Y} , &
-V(\tilde{\alpha}) &= \sigma_Y^{-2} \left[ V(\alpha) + \bar{X}^2 V(\beta) \right]
+\E[\alpha] &= \sigma_{Y} \E[\tilde{\alpha}] + \bar{Y} - \frac{\sigma_Y}{\sigma_X} \E[\tilde{\beta}] \bar{X} , &
+\var[\alpha] &= \sigma_{Y}^2 \var[\tilde{\alpha}] + \frac{\sigma_Y^2}{\sigma_X^2} \var[\tilde{\beta}] \bar{X}^2 , \\
+ &= \sigma_{Y} \E[\tilde{\alpha}] + \bar{Y} - \bar{X} \E[\beta] , &
+ &= \sigma_{Y}^2 \var[\tilde{\alpha}] + \bar{X}^2 \var[\beta] , \\
+\E[\tilde{\alpha}] &= \frac{\E[\alpha] - \bar{Y} + \E[\beta] \bar{X} }{\sigma_Y} , &
+\var[\tilde{\alpha}] &= \sigma_Y^{-2} \left[ \var[\alpha] + \bar{X}^2 \var[\beta] \right]
 \end{aligned}
 $$
 For example, a weakly informative prior on $\tilde{\alpha}$ implies a prior on $\alpha$,
 $$
-\tilde{\alpha} \sim N(0, 10^2) \to \alpha \sim N \left( \bar{Y} - \beta \bar{X}, \sigma_Y^2 10^2 \right) .
+\tilde{\alpha} \sim \dnorm(0, 10) \to \alpha \sim \dnorm \left( \bar{Y} - \beta \bar{X}, \sigma_Y 10 \right) .
 $$
 
 $$
 \begin{aligned}[t]
-E(\beta) &= \frac{\sigma_Y}{\sigma_X} E(\tilde{\beta})  , &
-V(\beta) &= \frac{\sigma_Y^2}{\sigma_X^2} V(\tilde{\beta})  , \\
-E(\tilde{\beta}) &= \frac{\sigma_X}{\sigma_Y} E(\beta)  , &
-V(\tilde{\beta}) &= \frac{\sigma_X^2}{\sigma_Y^2} V(\beta) . 
+\E[\beta] &= \frac{\sigma_Y}{\sigma_X} \E[\tilde{\beta}]  , &
+\var[\beta] &= \frac{\sigma_Y^2}{\sigma_X^2} \var[\tilde{\beta}]  , \\
+\E[\tilde{\beta}] &= \frac{\sigma_X}{\sigma_Y} \E[\beta]  , &
+\var[\tilde{\beta}] &= \frac{\sigma_X^2}{\sigma_Y^2} \var[\beta] . 
 \end{aligned}
 $$
 
 For example, a weakly informative prior on $\tilde{\beta}$ implies the following prior on $\beta$,
 $$
-\tilde{\beta} \sim N(0, 2.5^2) \to \beta \sim N\left(0, \frac{\sigma_Y^2}{\sigma_X^2} 2.5^2 \right) .
+\tilde{\beta} \sim \dnorm(0, 2.5) \to \beta \sim \dnorm\left(0, \frac{\sigma_Y}{\sigma_X} 2.5 \right) .
 $$
 
 
 $$
 \begin{aligned}[t]
-E(\epsilon) &= 0 , & V(\epsilon) &= \sigma_Y^2 V(\tilde{\epsilon}), \\
-E(\tilde{\epsilon}) &= 0 , & V(\tilde{\epsilon}) &= \sigma_Y^{-2}  V(\epsilon) .
+\E[\epsilon] &= 0 , & \var[\epsilon] &= \sigma_Y^2 \var[\tilde{\epsilon}], \\
+\E[\tilde{\epsilon}] &= 0 , & \var[\tilde{\epsilon}] &= \sigma_Y^{-2}  \var[\epsilon] .
 \end{aligned}
 $$
-For example, a weakly informative prior on the variance of $\tilde{\epsilon}$ implies a weakly informative prior on the variance of $\epsilon$,
+For example, a weakly informative prior on the scale of $\tilde{\epsilon}$ implies a weakly informative prior on the scale of $\epsilon$,
 $$
-\sigma_{\tilde{\epsilon}} \sim C^{+}\left(0, 5 \right) \to 
-\sigma_{\epsilon} \sim C^{+}\left(0, 5 \sigma_Y \right) .
+\sigma_{\tilde{\epsilon}} \sim \dhalfcauchy\left(0, 5 \right) \to 
+\sigma_{\epsilon} \sim \dhalfcauchy\left(0, 5 \sigma_Y \right) .
 $$

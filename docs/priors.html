@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="priors" class="section level1 hasAnchor" number="5">
 <h1><span class="header-section-number">5</span> Priors<a href="priors.html#priors" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -640,7 +644,7 @@ div.csl-indent {
 <div id="conjugate-priors" class="section level2 hasAnchor" number="5.2">
 <h2><span class="header-section-number">5.2</span> Conjugate Priors<a href="priors.html#conjugate-priors" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>In a few cases, the posterior distribution,
-<span class="math display">\[p(\theta | y) = \frac{p(y | \theta) p(\theta)}{\int p(y | \theta&#39;) p(\theta&#39;) d\theta&#39;},\]</span>
+<span class="math display">\[p(\theta | y) = \frac{p(y | \theta) p(\theta)}{\int p(y | \theta&#39;) p(\theta&#39;) \, \dd \theta&#39;},\]</span>
 has a <a href="https://en.wikipedia.org/wiki/Closed-form_expression">closed-form solution</a> and can be calculated exactly.
 In those cases, the posterior distribution is calculated exactly, and more costly numerical approximation methods do not need to be used.
 Unfortunately, these cases are few.</p>
@@ -655,9 +659,9 @@ In the case of a conjugate prior, the posterior distribution is in the same fami
 Also see <a href="distributions.html#distributions">Distributions</a> for more information about probability distributions.</p>
 <div id="binomial-beta" class="section level3 hasAnchor" number="5.2.1">
 <h3><span class="header-section-number">5.2.1</span> Binomial-Beta<a href="priors.html#binomial-beta" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Binomial distribution: If <span class="math inline">\(N \in \Nats\)</span> (number of trials), <span class="math inline">\(\theta \in (0, 1)\)</span> (success probability in each trial),
-then for <span class="math inline">\(n \in \{0, \dots, N\}\)</span>,
-<span class="math display">\[\dBinom(n | N, \theta) = \binom{N}{n} \theta^{n} (1 - \theta)^{N - n} .\]</span></p>
+<p>Binomial distribution: If <span class="math inline">\(n \in \Nats\)</span> (number of trials), <span class="math inline">\(\theta \in (0, 1)\)</span> (success probability in each trial),
+then for <span class="math inline">\(y \in \{0, \dots, n\}\)</span>,
+<span class="math display">\[\dBinom(y | n, \theta) = \binom{n}{y} \theta^{y} (1 - \theta)^{n - y} .\]</span></p>
 <p>Beta distribution: If <span class="math inline">\(\alpha \in \RealPos\)</span> (shape) and <span class="math inline">\(\beta \in \RealPos\)</span> (shape), then for <span class="math inline">\(\theta \in (0, 1)\)</span>,
 <span class="math display">\[\dbeta(\theta | \alpha, \beta) = \frac{1}{\mathrm{B}(\alpha, \beta)} \theta^{\alpha - 1} (1 - \theta)^{\beta - 1},\]</span>
 where <span class="math inline">\(\mathrm{B}\)</span> is the beta function,
@@ -672,25 +676,25 @@ p(\theta | y, \alpha, \beta) &amp;= \dbeta(\theta | \alpha + y, \beta + n - y) &
 <div id="categorical-dirichlet" class="section level3 hasAnchor" number="5.2.2">
 <h3><span class="header-section-number">5.2.2</span> Categorical-Dirichlet<a href="priors.html#categorical-dirichlet" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The Dirichlet distribution is a multivariate generalization of the Beta,
-If <span class="math inline">\(K \in \N\)</span> and <span class="math inline">\(\alpha \in (\R^{+})^{K}\)</span>, then for the <span class="math inline">\(\theta \in K-\text{simplex}\)</span> and <span class="math inline">\(\theta_k &gt; 0\)</span> for all <span class="math inline">\(k\)</span>,
-<span class="math display">\[\ddirichlet(\theta | \alpha) = \frac{\Gamma(\sum_{k = 1}^K \alpha_k)}{\prod_{k = 1}^K \Gamma(\alpha_k)} \prod_{k = 1}^K \theta_{k}^{\alpha_k - 1}\]</span></p>
+If <span class="math inline">\(K \in \N\)</span> and <span class="math inline">\(\vec{\alpha} \in (\RealPos)^{K}\)</span>, then for the <span class="math inline">\(\vec{\theta} \in K-\text{simplex}\)</span> and <span class="math inline">\(\theta_k &gt; 0\)</span> for all <span class="math inline">\(k\)</span>,
+<span class="math display">\[\ddirichlet(\vec{\theta} | \vec{\alpha}) = \frac{\Gamma(\sum_{k = 1}^K \alpha_k)}{\prod_{k = 1}^K \Gamma(\alpha_k)} \prod_{k = 1}^K \theta_{k}^{\alpha_k - 1}\]</span></p>
 <p>The multinomial distribution is a generalization of the binomial distribution with <span class="math inline">\(K\)</span> categories instead of 2.</p>
-<p>If <span class="math inline">\(K \in \N\)</span>, <span class="math inline">\(N \in \N\)</span>, and <span class="math inline">\(\theta \in K-\text{simplex}\)</span>, then for <span class="math inline">\(y \in \N^{K}\)</span> such that <span class="math inline">\(\sum_{k = 1}^K y_k = N\)</span>,
-<span class="math display">\[\dmultinom(y | \theta) = \binom{N}{y_1, \dots, y_K} \prod_{k = 1}^{K} \theta_k^{y_k},\]</span>
+<p>If <span class="math inline">\(K \in \N\)</span>, <span class="math inline">\(n \in \N\)</span>, and <span class="math inline">\(\vec{\theta} \in K-\text{simplex}\)</span>, then for <span class="math inline">\(\vec{y} \in \N^{K}\)</span> such that <span class="math inline">\(\sum_{k = 1}^K y_k = n\)</span>,
+<span class="math display">\[\dmultinom(\vec{y} | \vec{\theta}) = \binom{N}{y_1, \dots, y_K} \prod_{k = 1}^{K} \theta_k^{y_k},\]</span>
 where the multinomial coefficient is defined as,
 <span class="math display">\[\binom{N}{y_1, \dots, y_K} = \frac{N!}{\prod_{k = 1}^K y_k!}\]</span></p>
 <p><span class="math display">\[\begin{aligned}[t]
-p(\theta | \alpha) &amp;= \ddirichlet(\theta | \alpha) &amp;&amp; \text{Dirichlet prior} \\
-p(y | \theta) &amp;= \dmultinom(y | n, \theta)  &amp;&amp; \text{Multinomial likelihood} \\
-p(\theta | y, \alpha) &amp;= \ddirichlet(\theta | \alpha + y) &amp;&amp; \text{Dirichlet posterior}
+p(\vec{\theta} | \vec{\alpha}) &amp;= \ddirichlet(\vec{\theta} | \vec{\alpha}) &amp;&amp; \text{Dirichlet prior} \\
+p(\vec{y} | \vec{\theta}) &amp;= \dmultinom(\vec{y} | \vec{\theta})  &amp;&amp; \text{Multinomial likelihood} \\
+p(\vec{\theta} | \vec{y}, \vec{\alpha}) &amp;= \ddirichlet(\vec{\theta} | \vec{\alpha} + \vec{y}) &amp;&amp; \text{Dirichlet posterior}
 \end{aligned}\]</span></p>
 </div>
 <div id="poisson-gamma" class="section level3 hasAnchor" number="5.2.3">
 <h3><span class="header-section-number">5.2.3</span> Poisson-Gamma<a href="priors.html#poisson-gamma" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Let <span class="math inline">\(\lambda\)</span> be the rate parameter of the Poisson distribution.</p>
-<p>If <span class="math inline">\(\lambda \in \R^+\)</span> (rate parameter), then for <span class="math inline">\(n \in \N\)</span>,
-<span class="math display">\[\dpois(n|\lambda) = \frac{1}{n!} \lambda^n \exp(-\lambda)\]</span>
-If <span class="math inline">\(\alpha \in \R^{+}\)</span> (shape parameter), <span class="math inline">\(\beta \in \R^{+}\)</span> (inverse scale parameter), then for <span class="math inline">\(y \in \R^{+}\)</span>,
+<p>If <span class="math inline">\(\lambda \in \RealPos\)</span> (rate parameter), then for <span class="math inline">\(y \in \N\)</span>,
+<span class="math display">\[\dpois(y|\lambda) = \frac{1}{y!} \lambda^y \exp(-\lambda)\]</span>
+If <span class="math inline">\(\alpha \in \RealPos\)</span> (shape parameter), <span class="math inline">\(\beta \in \RealPos\)</span> (inverse scale parameter), then for <span class="math inline">\(y \in \RealPos\)</span>,
 <span class="math display">\[\dgamma(y | \alpha, \beta) = \frac{\beta^{\alpha}}{\Gamma(\alpha)} y^{\alpha - 1} \exp(- \beta y)\]</span></p>
 <p>Then,
 <span class="math display">\[\begin{aligned}[t]
@@ -702,9 +706,9 @@ p(\lambda | n, \alpha, \beta) &amp;= \dgamma(\lambda | \alpha + n, \beta + 1)
 <div id="normal-with-known-variance" class="section level3 hasAnchor" number="5.2.4">
 <h3><span class="header-section-number">5.2.4</span> Normal with known variance<a href="priors.html#normal-with-known-variance" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p><span class="math display">\[\begin{aligned}[t]
-p(\mu | \mu_0, \sigma_0) &amp;= \dnorm(\mu | \mu_0, \sigma_0^2) &amp;&amp; \text{Normal prior} \\
-p(y | \mu) &amp;= \dnorm(y | \mu, \sigma^2)  &amp;&amp; \text{Normal likelihood} \\
-p(\mu | y, \mu, \sigma^2, \mu_0, \sigma_0^2) &amp;= \dnorm(\mu | \tilde{\mu}, \tilde{\sigma}^2) &amp;&amp; \text{Normal posterior} \\
+p(\mu | \mu_0, \sigma_0) &amp;= \dnorm(\mu | \mu_0, \sigma_0) &amp;&amp; \text{Normal prior} \\
+p(y | \mu) &amp;= \dnorm(y | \mu, \sigma)  &amp;&amp; \text{Normal likelihood} \\
+p(\mu | y, \sigma, \mu_0, \sigma_0) &amp;= \dnorm(\mu | \tilde{\mu}, \tilde{\sigma}) &amp;&amp; \text{Normal posterior} \\
 \tilde{\mu} &amp;= \tilde{\sigma}^{2} \left(\frac{\mu_0}{\sigma_0^2} + \frac{y}{\sigma^2} \right) \\
 \tilde{\sigma}^2 &amp;= \left(\frac{1}{\sigma_0^2} +\frac{1}{\sigma^2}\right)^{-1} \\
 \end{aligned}\]</span></p>
@@ -757,7 +761,7 @@ Suppose that the data are modeled with a parametric family <span class="math inl
 <div id="proper-and-improper-priors" class="section level2 hasAnchor" number="5.6">
 <h2><span class="header-section-number">5.6</span> Proper and Improper Priors<a href="priors.html#proper-and-improper-priors" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>A prior distribution <span class="math inline">\(p(\theta)\)</span> is improper when it is not a probability distribution, meaning
-<span class="math display">\[\int p(\theta) \,d\theta = \infty .\]</span>
+<span class="math display">\[\int p(\theta) \, \dd \theta = \infty .\]</span>
 Perhaps the most common improper distribution is an unbounded uniform distribution,
 <span class="math display">\[p(\theta) \propto 1\]</span>
 for <span class="math inline">\(-\infty &lt; \theta &lt; \infty\)</span>.</p>
@@ -781,21 +785,21 @@ for <span class="math inline">\(-\infty &lt; \theta &lt; \infty\)</span>.</p>
 </tbody>
 </table>
 <p>One common case of this is a linear regression model with improper priors.
-<span class="math display">\[p(\beta, \sigma | y, X) =
+<span class="math display">\[p(\vec{\beta}, \sigma | \vec{y}, \mat{X}) =
 \begin{cases}
-y &amp;\sim \dnorm(X \beta, \sigma^{2} I)
+\vec{y} &amp;\sim \dmvnorm(\mat{X} \vec{\beta}, \sigma^{2} \mat{I})
 \end{cases}\]</span>
-If the number of observations (rows of <span class="math inline">\(X\)</span>) is less than the number of
-independent columns in <span class="math inline">\(X\)</span> (variables plus the constant), then the MLE of
-<span class="math inline">\(\beta\)</span> is undefined, and also the posterior distribution is improper.
+If the number of observations (rows of <span class="math inline">\(\mat{X}\)</span>) is less than the number of
+independent columns in <span class="math inline">\(\mat{X}\)</span> (variables plus the constant), then the MLE of
+<span class="math inline">\(\vec{\beta}\)</span> is undefined, and also the posterior distribution is improper.
 But if we alter that model to include a proper prior,
-<span class="math display">\[p(\beta, \sigma | y, X) =
+<span class="math display">\[p(\vec{\beta}, \sigma | \vec{y}, \mat{X}) =
 \begin{cases}
-y &amp;\sim \dnorm(X \beta, \sigma^{2} I) \\
-\beta &amp; \sim \dnorm(\mu_\beta, \Sigma_\beta) \\
+\vec{y} &amp;\sim \dmvnorm(\mat{X} \vec{\beta}, \sigma^{2} \mat{I}) \\
+\vec{\beta} &amp; \sim \dmvnorm(\vec{\mu}_\beta, \mat{\Sigma}_\beta) \\
 \sigma &amp;\sim p(\sigma)
 \end{cases}\]</span>
-then we can estimate <span class="math inline">\(p(\beta, \sigma | y, X)\)</span> even if the number of
+then we can estimate <span class="math inline">\(p(\vec{\beta}, \sigma | \vec{y}, \mat{X})\)</span> even if the number of
 observations is less than the number of variables. Consider the case if we
 observe <em>no</em> data; then the posterior distribution is equal to the prior, and
 since the prior is a proper distribution, so is the posterior.</p>
@@ -820,21 +824,21 @@ parameter to its constrained scale.</p>
 <p>A hyperparameter is a parameter in a prior.</p>
 <p>Consider the case of a binomial likelihood with a beta prior on the proportion parameter <span class="math inline">\(\theta\)</span>.
 <span class="math display">\[\begin{aligned}[t]
-p(n | \theta) &amp;\sim \dBinom(N, \theta) &amp;&amp; \text{likelihood for } n \\
-p(\theta) &amp;\sim \dbeta(a, b)  &amp;&amp; \text{prior on } \theta \\
+y &amp;\sim \dBinom(n, \theta) &amp;&amp; \text{likelihood for } y \\
+\theta &amp;\sim \dbeta(a, b)  &amp;&amp; \text{prior on } \theta \\
 \end{aligned}\]</span>
 This is a model of the posterior distribution of <span class="math inline">\(\theta\)</span> given the data,
-where the data consists of the <span class="math inline">\(n\)</span> successes, the total number of trials <span class="math inline">\(N\)</span>, <em>and</em> <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, the assumed shape parameters of the beta prior on <span class="math inline">\(\theta\)</span>.
+where the data consists of the <span class="math inline">\(y\)</span> successes, the total number of trials <span class="math inline">\(n\)</span>, <em>and</em> <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, the assumed shape parameters of the beta prior on <span class="math inline">\(\theta\)</span>.
 Thus our posterior distribution is,
-<span class="math display">\[p(\theta | n, N, a, b) .\]</span></p>
+<span class="math display">\[p(\theta | y, n, a, b) .\]</span></p>
 <p>However, suppose we decided that since we did not have a good reason to choose any particular values of <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> for the prior distribution, we would treat the shape parameters of the beta distribution as parameters and assign them their own prior distributions,
 <span class="math display">\[\begin{aligned}[t]
-p(n | \theta) &amp;\sim \dBinom(N, \theta) &amp;&amp; \text{likelihood for } n \\
-p(\theta) &amp;\sim \dbeta(\alpha, \beta)  &amp;&amp; \text{prior on } \theta \\
-p(\alpha) &amp;\sim \dexp(a^*)  &amp;&amp; \text{hyperprior} \\
-p(\beta) &amp;\sim \dexp(b^*)  &amp;&amp; \text{hyperprior}
+y &amp;\sim \dBinom(n, \theta) &amp;&amp; \text{likelihood for } y \\
+\theta &amp;\sim \dbeta(\alpha, \beta)  &amp;&amp; \text{prior on } \theta \\
+\alpha &amp;\sim \dexp(a^*)  &amp;&amp; \text{hyperprior} \\
+\beta &amp;\sim \dexp(b^*)  &amp;&amp; \text{hyperprior}
 \end{aligned}\]</span>
-Now the parameters of the model are <span class="math inline">\(\theta\)</span>, <span class="math inline">\(\alpha\)</span>, and <span class="math inline">\(\beta\)</span>, and the data are <span class="math inline">\(n\)</span>, <span class="math inline">\(N\)</span>, <span class="math inline">\(a^{*}\)</span>, and <span class="math inline">\(b^{*}\)</span>.
+Now the parameters of the model are <span class="math inline">\(\theta\)</span>, <span class="math inline">\(\alpha\)</span>, and <span class="math inline">\(\beta\)</span>, and the data are <span class="math inline">\(y\)</span>, <span class="math inline">\(n\)</span>, <span class="math inline">\(a^{*}\)</span>, and <span class="math inline">\(b^{*}\)</span>.
 Since one parameter in the model (<span class="math inline">\(\theta\)</span>) is a function of other parameters, <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span>, we call <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> hyperparameters.</p>
 </div>
 <div id="references-2" class="section level2 hasAnchor" number="5.8">

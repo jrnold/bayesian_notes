@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="model-comparison" class="section level1 hasAnchor" number="10">
 <h1><span class="header-section-number">10</span> Model Comparison<a href="model-comparison.html#model-comparison" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -699,7 +703,7 @@ This will require specifying</p>
 <p>Some examples of continuous model expansion:</p>
 <ul>
 <li><p>The normal distribution can be expanded to the Student-t distribution since
-<span class="math display">\[\dnorm(\mu, \sigma^2) = \dt(\nu = \infty, \mu, \sigma) .\]</span>
+<span class="math display">\[\dnorm(\mu, \sigma) = \dt(\nu = \infty, \mu, \sigma) .\]</span>
 Let <span class="math inline">\(\nu\)</span> be a parameter to be estimated instead of imposing <span class="math inline">\(\nu = \infty\)</span>
 as in the normal distribution.</p></li>
 <li><p>Any case where a distribution is a special case of a more general distribution:</p>
@@ -713,26 +717,26 @@ as in the normal distribution.</p></li>
 </ul></li>
 <li><p>Linear regression can be thought of as a case of model expansion, where
 a model where all observations have the same mean,
-<span class="math display">\[y_i \sim \dnorm(\mu, \sigma^2) ,\]</span>
+<span class="math display">\[y_i \sim \dnorm(\mu, \sigma) ,\]</span>
 is replaced by one in which each observation has a different mean,
-<span class="math display">\[y_i \sim \dnorm(\mu_i, \sigma^2)\]</span>
+<span class="math display">\[y_i \sim \dnorm(\mu_i, \sigma)\]</span>
 with a particular model,
-<span class="math display">\[\mu_i = x_i \beta .\]</span></p></li>
-<li><p>Given a regression where observation <span class="math inline">\(i\)</span> is a group <span class="math inline">\(k \in \{1, \dots, K \}\)</span>,
+<span class="math display">\[\mu_i = \vec{x}_i\T \vec{\beta} .\]</span></p></li>
+<li><p>Given a regression where observation <span class="math inline">\(i\)</span> is in a group <span class="math inline">\(j \in \{1, \dots, J \}\)</span>,
 a regression where the slope and intercept coefficients are assumed to be
 the same across groups,
-<span class="math display">\[y_{i,k} \sim \dnorm(\alpha + x_i \beta, \sigma^2) ,\]</span>
+<span class="math display">\[y_i \sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma) ,\]</span>
 can be generalized to a model in which the intercepts and slopes vary across groups,
-<span class="math display">\[y_{i,k} \sim \dnorm(\alpha_k + x_i \beta_k, \sigma^2) .\]</span></p></li>
+<span class="math display">\[y_i \sim \dnorm(\alpha_{j[i]} + \vec{x}_i\T \vec{\beta}_{j[i]}, \sigma) .\]</span></p></li>
 <li><p>A linear regression with heteroskedastic errors,
-<span class="math display">\[y_i \sim \dnorm(\alpha + x_i \beta, \sigma_i^2)\]</span>
+<span class="math display">\[y_i \sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma_i)\]</span>
 is a continuous model expansion of a homoskedastic regression model which
 assumes <span class="math inline">\(\sigma_i = \sigma\)</span> for all <span class="math inline">\(i\)</span>.</p></li>
 <li><p>The regression model which adds a variable(s) is a continuous model expansion.
 For example, the regression,
-<span class="math display">\[y_i \sim \dnorm(\alpha + x_1 \beta_1, \sigma_i^2),\]</span>
+<span class="math display">\[y_i \sim \dnorm(\alpha + x_1 \beta_1, \sigma_i),\]</span>
 is a special case of the larger regression model,
-<span class="math display">\[y_i \sim \dnorm(\alpha + x_1 \beta_1 + x_2 \beta_2, \sigma_i^2) ,\]</span>
+<span class="math display">\[y_i \sim \dnorm(\alpha + x_1 \beta_1 + x_2 \beta_2, \sigma_i) ,\]</span>
 where <span class="math inline">\(\beta_2 = 0\)</span>.
 Adding a variable to a regression is estimating the coefficient of that
 new variable rather than assuming it is zero.</p></li>
@@ -754,17 +758,17 @@ and computational time.</p></li>
 <div id="discrete-model-expansion" class="section level2 hasAnchor" number="10.4">
 <h2><span class="header-section-number">10.4</span> Discrete Model Expansion<a href="model-comparison.html#discrete-model-expansion" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Suppose that you are considering <span class="math inline">\(\mathcal{M} = \{M_1, \dots, M_K\}\)</span> models, estimate a model that is a weighted average of those models.
-<span class="math display">\[p(\theta | y) = \sum_{k = 1}^K \pi_k p(\theta_k | y),\]</span>
-where <span class="math inline">\(\pi_k \geq 0\)</span> and <span class="math inline">\(\sum \pi_k = 1\)</span>.
+<span class="math display">\[p(\theta | y) = \sum_{k = 1}^K w_k p(\theta_k | y),\]</span>
+where <span class="math inline">\(w_k \geq 0\)</span> and <span class="math inline">\(\sum w_k = 1\)</span>.
 Like continuous model expansion this embeds models in a larger meta-model.
 However, whereas the continuous model expansion generally involves models being special cases of a continuous parameter value in the meta-model, the discrete model expansion is a brute-force approach that treats models as discrete and independent, and averages them.
 There are two general approaches to this,</p>
 <ol style="list-style-type: decimal">
-<li><p>Mixture models estimate <span class="math inline">\(\pi_k\)</span> simultaneously with <span class="math inline">\(p(\theta_k | y)\)</span>.</p></li>
+<li><p>Mixture models estimate <span class="math inline">\(w_k\)</span> simultaneously with <span class="math inline">\(p(\theta_k | y)\)</span>.</p></li>
 <li><p>Bayesian model averaging is a two step process.</p>
 <ol style="list-style-type: decimal">
 <li>Estimate each <span class="math inline">\(p(\theta_k | y)\)</span></li>
-<li>Define weights <span class="math inline">\(\pi_k\)</span> and average the models.</li>
+<li>Define weights <span class="math inline">\(w_k\)</span> and average the models.</li>
 </ol></li>
 </ol>
 </div>
@@ -773,44 +777,44 @@ There are two general approaches to this,</p>
 <p>Consider data <span class="math inline">\(y_1, \dots, y_n\)</span>, which is independent given parameters <span class="math inline">\(\theta\)</span>.
 Thus the likelihood can be decomposed into a product of pointwise likelihoods,
 <span class="math display">\[p(y | \theta) = \prod_{i = 1}^n p(y_i | \theta) .\]</span>
-Suppose a prior distribution <span class="math inline">\(p(\theta)\)</span> and a posterior predictive distribution for new data <span class="math inline">\(\tilde{y}\)</span>,
-<span class="math display">\[p(\tilde{y} | y) = \int p(\tilde{y}_i | \theta) p(\theta | y)\,d\theta .\]</span>
+Suppose a prior distribution <span class="math inline">\(p(\theta)\)</span> and a posterior predictive distribution for new data <span class="math inline">\(y^{\new}\)</span>,
+<span class="math display">\[p(y^{\new} | y) = \int p(y^{\new} | \theta) p(\theta | y)\, \dd \theta .\]</span>
 The expected log-predictive accuracy for a new point is,
 <span class="math display">\[\begin{aligned}[t]
 \text{elpd} &amp;= \text{expected log pointwise predictive density for a new dataset} \\
-&amp;= \sum_{i = 1}^n \int p_t(\tilde{y}_i) \log p(\tilde{y}_i | y)\,d\tilde{y}_i ,
+&amp;= \sum_{i = 1}^n \int p_t(y_i^{\new}) \log p(y_i^{\new} | y)\, \dd y_i^{\new} ,
 \end{aligned}\]</span>
-where <span class="math inline">\(p_t(\tilde{y}_i)\)</span> is the distribution of the true DGP for <span class="math inline">\(\tilde{y}_i\)</span>.
+where <span class="math inline">\(p_t(y_i^{\new})\)</span> is the distribution of the true DGP for <span class="math inline">\(y_i^{\new}\)</span>.
 Since the true DGP is unknown, it will be needed to be approximated.
-The most common way to approximate <span class="math inline">\(p_t(\tilde{y}_i)\)</span> is via either cross-validation or information criteria.</p>
+The most common way to approximate <span class="math inline">\(p_t(y_i^{\new})\)</span> is via either cross-validation or information criteria.</p>
 <p><span class="math display">\[\begin{aligned}[t]
 \text{lpd} &amp;= \text{log pointwise predictive density} \\
 &amp;= \sum_{i = 1}^n \log p(y_i | y) \\
-&amp;= \sum_{i = 1}^n \log \int p(y_i | \theta) p(\theta | y) \,d\theta .
+&amp;= \sum_{i = 1}^n \log \int p(y_i | \theta) p(\theta | y) \, \dd \theta .
 \end{aligned}\]</span>
 The lpd of observed data is overly optimistic for future data.
-To compute the lpd from <span class="math inline">\(S\)</span> draws from a posterior distribution <span class="math inline">\(p_{post}(\theta)\)</span>,
+To compute the lpd from <span class="math inline">\(S\)</span> draws from a posterior distribution <span class="math inline">\(p_{\mathrm{post}}(\theta)\)</span>,
 <span class="math display">\[\begin{aligned}[t]
 \widehat{\text{lpd}} &amp;= \text{computed log pointwise predictive density} \\
 &amp;= \sum_{i = 1}^n \log \left( \frac{1}{S} \sum_{s = 1}^S p(y_i |
-\theta^s) \right) .
+\theta^{(s)}) \right) .
 \end{aligned}\]</span></p>
 <p>The Bayesian LOO-CV estimate of elpd is,
-<span class="math display">\[\text{elpd}_{\text{loo}} = \sum_{i = 1}^n \log p(y_i | y_{-i}) ,\]</span>
+<span class="math display">\[\text{elpd}_{\mathrm{loo}} = \sum_{i = 1}^n \log p(y_i | y_{-i}) ,\]</span>
 where
-<span class="math display">\[p(y_i | y_{-i}) = \int p(y_i | \theta) p(\theta | y_{-i})\,d\theta .\]</span></p>
-<p>The value of <span class="math inline">\(\text{elpd}_{\text{loo}}\)</span> can be calculated by cross-validation (running the model <span class="math inline">\(n\)</span> times) or by an approximation of LOO-CV using importance sampling, with PSIS-LOO being the best implementation of this approach.</p>
+<span class="math display">\[p(y_i | y_{-i}) = \int p(y_i | \theta) p(\theta | y_{-i})\, \dd \theta .\]</span></p>
+<p>The value of <span class="math inline">\(\text{elpd}_{\mathrm{loo}}\)</span> can be calculated by cross-validation (running the model <span class="math inline">\(n\)</span> times) or by an approximation of LOO-CV using importance sampling, with PSIS-LOO being the best implementation of this approach.</p>
 </div>
 <div id="stacking" class="section level2 hasAnchor" number="10.6">
 <h2><span class="header-section-number">10.6</span> Stacking<a href="model-comparison.html#stacking" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Stacking is a method for averaging (point) estimates from models.
 It proceeds in two steps.</p>
 <ol style="list-style-type: decimal">
-<li><p>Fit <span class="math inline">\(K\)</span> models, where <span class="math inline">\(\hat{y}_i\)</span> is the predicted value of <span class="math inline">\(y_i\)</span> from a model trained on data not including <span class="math inline">\(y_i\)</span> (e.g. LOO-CV).</p></li>
+<li><p>Fit <span class="math inline">\(K\)</span> models, where <span class="math inline">\(\hat{y}_{ik} = f_k(x_i \mid \hat{\theta}_k, y_{-i})\)</span> is the predicted value of <span class="math inline">\(y_i\)</span> from model <span class="math inline">\(k\)</span> trained on data not including <span class="math inline">\(y_i\)</span> (e.g. LOO-CV).</p></li>
 <li><p>Calculate a weight for each model by minimizing the LOO-mean squared error,
-<span class="math display">\[\hat{w} = \arg \min_{w} \sum_{i = 1}^n \left( y_i - \sum_{k} w_k \hat{y}_i \right)^2\]</span></p></li>
+<span class="math display">\[\hat{w} = \argmin_{w} \sum_{i = 1}^n \left( y_i - \sum_{k} w_k \hat{y}_{ik} \right)^2\]</span></p></li>
 <li><p>The point prediction for a new point is,
-<span class="math display">\[\hat{\tilde{y}} = \sum_{k = 1}^K \hat{w}_k f_k\left(\tilde{x} | \tilde{\theta}_k, y_{1:n} \right)\]</span></p></li>
+<span class="math display">\[\hat{y}^{\new} = \sum_{k = 1}^K \hat{w}_k f_k\left(x^{\new} \mid \hat{\theta}_k, y_{1:n} \right)\]</span></p></li>
 </ol>
 <p>Whereas stacking is typically used with point estimates, <span class="citation">Yao et al. (2018)</span> generalize stacking to use proper scoring rules.
 In particular, they use the logarithmic scoring rule (e.g. the log predictive distribution).
@@ -823,7 +827,7 @@ This is implemented in the <strong>loo</strong> package.</p>
 <h3><span class="header-section-number">10.7.1</span> Summary and Advice<a href="model-comparison.html#summary-and-advice" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Models can be compared using their <em>expected predictive accuracy</em> on new data. Ways to evaluate predictive accuracy:</p>
 <ul>
-<li>log posterior predictive density: <span class="math inline">\(\log p_{post}(\tilde{y})\)</span>.</li>
+<li>log posterior predictive density: <span class="math inline">\(\log p_{\mathrm{post}}(y^{\new})\)</span>.</li>
 <li><a href="https://en.wikipedia.org/wiki/Scoring_rule">scoring rules</a> or <a href="https://en.wikipedia.org/wiki/Loss_function">loss functions</a> specific to the problem/research question</li>
 </ul>
 <p>Several methods to estimate expected log posterior predictive density (elpd)</p>
@@ -857,15 +861,15 @@ Bayes factors, BIC, and marginal likelihood-based measures are used to find the 
 </div>
 <div id="expected-log-predictive-density" class="section level3 hasAnchor" number="10.7.2">
 <h3><span class="header-section-number">10.7.2</span> Expected Log Predictive Density<a href="model-comparison.html#expected-log-predictive-density" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Let <span class="math inline">\(f\)</span> be the true model, <span class="math inline">\(y\)</span> be the observed data, and <span class="math inline">\(\tilde{y}\)</span> be future data or alternative data not used in fitting the model.
+<p>Let <span class="math inline">\(f\)</span> be the true model, <span class="math inline">\(y\)</span> be the observed data, and <span class="math inline">\(y^{\new}\)</span> be future data or alternative data not used in fitting the model.
 The out-of-sample predictive fit for new data is
-<span class="math display">\[\log p_{post}(\tilde{y}_i) = \log \E_{post}(p(\tilde{y}_i)) = \log \int p(\tilde{y}_i | \theta) p_{post}(\theta) d\,\theta\]</span>
-where <span class="math inline">\(p_{post}(\tilde{y}_i)\)</span> is the predictive density for <span class="math inline">\(\tilde{y}_i\)</span> from <span class="math inline">\(p_{post}(\theta)\)</span>. <span class="math inline">\(\E_{post}\)</span> is an expectation that averages over the posterior distribution of <span class="math inline">\(\theta\)</span>.</p>
-<p>Since the future data <span class="math inline">\(\tilde{y}_i\)</span> are unknown, the <strong>expected out-of-sample log predictive density</strong> (elpd) is,
+<span class="math display">\[\log p_{\mathrm{post}}(y_i^{\new}) = \log \E_{\mathrm{post}}[p(y_i^{\new})] = \log \int p(y_i^{\new} | \theta) p_{\mathrm{post}}(\theta)\, \dd \theta\]</span>
+where <span class="math inline">\(p_{\mathrm{post}}(y_i^{\new})\)</span> is the predictive density for <span class="math inline">\(y_i^{\new}\)</span> from <span class="math inline">\(p_{\mathrm{post}}(\theta)\)</span>. <span class="math inline">\(\E_{\mathrm{post}}\)</span> is an expectation that averages over the posterior distribution of <span class="math inline">\(\theta\)</span>.</p>
+<p>Since the future data <span class="math inline">\(y_i^{\new}\)</span> are unknown, the <strong>expected out-of-sample log predictive density</strong> (elpd) is,
 <span class="math display">\[\begin{aligned}[t]
 \mathrm{elpd} &amp;= \text{expected log predictive density for a new data point} \\
-&amp;= E_f(\log p_{post}(\tilde{y}_i)) \\
-&amp;= \int (\log p_{post}(\tilde{y}_i)) f(\tilde{y}_i) \,d\tilde{y}_i
+&amp;= \E_f[\log p_{\mathrm{post}}(y_i^{\new})] \\
+&amp;= \int (\log p_{\mathrm{post}}(y_i^{\new})) f(y_i^{\new}) \, \dd y_i^{\new}
 \end{aligned}\]</span></p>
 </div>
 </div>
@@ -874,11 +878,11 @@ where <span class="math inline">\(p_{post}(\tilde{y}_i)\)</span> is the predicti
 <p>Suppose there is an exhaustive list of candidate models, <span class="math inline">\(\{M_k\}_{k = 1}^K\)</span>, the distribution over the model space is,
 <span class="math display">\[p(M | D) \propto p(D | M) p(M).\]</span>
 The predictions from Bayesian Model Averaging (BMA) are
-<span class="math display">\[p(\tilde{y} | D) = \sum_{k = 1}^{K} p(\tilde{y} | D, M_k) p(M_k | D)\]</span>
+<span class="math display">\[p(y^{\new} | D) = \sum_{k = 1}^{K} p(y^{\new} | D, M_k) p(M_k | D)\]</span>
 In BMA each model is weighted by its marginal likelihood,
 <span class="math display">\[p(M_k | y) = \frac{p(y | M_k) p(M_k)}{\sum_{k = 1}^K p(y | M_k) p(M_k)},\]</span>
 where
-<span class="math display">\[p(y | M) = \int p(y | \theta_k, M_k) p(\theta_k| M_k) \,d\theta_k.\]</span></p>
+<span class="math display">\[p(y | M) = \int p(y | \theta_k, M_k) p(\theta_k| M_k) \, \dd \theta_k.\]</span></p>
 <ul>
 <li>In the <span class="math inline">\(\mathcal{M}\)</span>-closed case, BMA will asymptotically select the correct model.</li>
 <li>In the <span class="math inline">\(\mathcal{M}\)</span>-open and -complete cases, it will asymptotically select the closest, in terms of KL-divergence, model to the true model.</li>
@@ -895,8 +899,8 @@ Sparse shrinkage priors, e.g. horseshoe priors, and the use of methods that pro
 <p>Pseudo-BMA is similar to Bayesian model averaging, but instead of weighting models by marginal likelihoods, it weights models using an approximation of the predictive distribution: e.g. AIC, DIC, or WAIC.</p>
 <p>The use of the predictive distribution rather than the marginal likelihood makes the weights less sensitive to the prior distributions of the priors.</p>
 <p><span class="citation">Yao et al. (2018)</span> propose using the expected log-pointwise predictive density (elpd) PSIS-LOO weights to weight each model.
-<span class="math display">\[w_k = \frac{\exp\left( \widehat{\text{elpd}}_{\text{loo}}^k \right)}{ \sum_{k = 1}^K \exp \left( \widehat{\text{elpd}}_{\text{loo}}^k \right)}\]</span>
-where <span class="math inline">\(\widehat{\text{elpd}}_{\text{loo}}^k\)</span> is estimated using PSIS-LOO.</p>
+<span class="math display">\[w_k = \frac{\exp\left( \widehat{\text{elpd}}_{\mathrm{loo}}^k \right)}{ \sum_{k = 1}^K \exp \left( \widehat{\text{elpd}}_{\mathrm{loo}}^k \right)}\]</span>
+where <span class="math inline">\(\widehat{\text{elpd}}_{\mathrm{loo}}^k\)</span> is estimated using PSIS-LOO.</p>
 <p>These point-estimates of the elpd are adjusted by estimates of the uncertainty calculated via a log-normal approximation or Bayesian bootstrap <span class="citation">(Yao et al. 2018)</span>.
 The effect of adjusting for uncertainty is to regularize weights by adjusting them towards equal weighting for each model, and away from weights of 0 or 1.</p>
 <p>This is implemented in the <strong>loo</strong> package.</p>
@@ -905,15 +909,15 @@ The effect of adjusting for uncertainty is to regularize weights by adjusting th
 <h2><span class="header-section-number">10.10</span> LOO-CV via importance sampling<a href="model-comparison.html#loo-cv-via-importance-sampling" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Leave-one-out cross validation (LOO-CV) is costly because it requires re-estimating the model <span class="math inline">\(n\)</span> times.
 The LOO predictive density is,
-<span class="math display">\[p(y_{i} | y_{-i})  = \int p(y_i | \theta) p(\theta | y_{-i})\,d\theta .\]</span></p>
+<span class="math display">\[p(y_{i} | y_{-i})  = \int p(y_i | \theta) p(\theta | y_{-i})\, \dd \theta .\]</span></p>
 <p>However, if the model was computed for <span class="math inline">\(y_{1:n}\)</span> it seems wasteful to ignore it when calculating LOO posterior distributions since <span class="math inline">\(p(\theta | y_{1:n}) \approx p(\theta | y_{-i})\)</span>.
 Importance sampling can be used to sample from the LOO predictive density using the already estimated posterior density as a proposal distribution.</p>
 <p>Suppose that there are <span class="math inline">\(S\)</span> simulation draws from the full-posterior <span class="math inline">\(p(\theta | y)\)</span>, the importance sampling weights are
-<span class="math display">\[r^{s}_i = \frac{1}{p(y_i | \theta^s)} \propto \frac{p(\theta^s | y_{-i})}{p(\theta^{s} | y)}\]</span>
+<span class="math display">\[r_i^{(s)} = \frac{1}{p(y_i | \theta^{(s)})} \propto \frac{p(\theta^{(s)} | y_{-i})}{p(\theta^{(s)} | y)}\]</span>
 The LOO predictive distribution is approximated by,
 <span class="math display">\[\begin{aligned}[t]
-p(y_i | y_{-i}) &amp;= \int p(y_i | \theta) \frac{p(\theta|y_{-i})}{p(\theta |y)} p(\theta | y)\,d \theta \\
-&amp;\approx \frac{\sum_{s = 1}^S r^s_i p(y_i | \theta^{s})}{\sum_{s = 1}^S r_i^s
+p(y_i | y_{-i}) &amp;= \int p(y_i | \theta) \frac{p(\theta|y_{-i})}{p(\theta |y)} p(\theta | y)\, \dd \theta \\
+&amp;\approx \frac{\sum_{s = 1}^S r_i^{(s)} p(y_i | \theta^{(s)})}{\sum_{s = 1}^S r_i^{(s)}
 } .
 \end{aligned}\]</span></p>
 <p>An issue with these proposal weights is that the full posterior distribution is likely to be narrower than the LOO posterior distribution.

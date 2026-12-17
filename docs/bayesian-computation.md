@@ -6,11 +6,11 @@
 
 Bayesian inference requires calculating the posterior distribution,
 $$
-p(\theta | y) = \frac{p(y | \theta) p(\theta)}{\int_{\theta' \in \Theta} p(y | \theta') p(\theta')\, d\theta' } .
+p(\theta \mid y) = \frac{p(y \mid \theta) p(\theta)}{\int_{\theta' \in \Theta} p(y \mid \theta') p(\theta')\, \dd \theta' } .
 $$
 However, calculating this quantity is difficult.
 The denominator (marginal likelihood) is an integral.
-Additionally, any function of the distribution, e.g. the mean is $\int \theta p(\theta | y) \,d\theta$ also requires calculating an integral.
+Additionally, any function of the distribution, e.g. the mean is $\int \theta p(\theta \mid y) \,\dd \theta$ also requires calculating an integral.
 
 In general there are several strategies for this.
 
@@ -50,12 +50,12 @@ To summarize, this model is
 $$
 \begin{aligned}[t]
 y &\sim \dBinom(n, \theta) \\
-\theta &\sim beta(1, 1) \\
+\theta &\sim \dbeta(1, 1) \\
 \end{aligned}
 $$
 Suppose we use
 $$
-\theta \sim beta(1, 1)
+\theta \sim \dbeta(1, 1)
 $$
 
 We will calculate this posterior distribution in multiple ways.
@@ -74,14 +74,14 @@ posterior <- list(a = prior$a + y,  b = prior$b + n - y)
 ```
 The posterior distribution is
 $$
-p(\theta | y) = \dbeta(3, 9)
+p(\theta \mid y) = \dbeta(3, 9)
 $$
 
 ## Quadrature
 
 ### Grid approximation
 
-tl;dr: Approximate the posterior distribution by taking a grid of points in $\theta$ and calculating $p(\theta|y)$.
+tl;dr: Approximate the posterior distribution by taking a grid of points in $\theta$ and calculating $p(\theta \mid y)$.
 Doesn't work well in large dimensions, or if the grid does not include many points in the area with high posterior density.
 
 
@@ -116,7 +116,7 @@ See @BDA3 [Sec 10.3, 13.3]
 
 Maximum a posteriori estimation finds value of $\theta$ that maximizes the posterior distribution,
 $$
-\hat{\theta} = \arg\max_{\theta} p(\theta |y) .
+\hat{\theta} = \argmax_{\theta} p(\theta \mid y) .
 $$
 
 The MAP is best thought of as a Bayesian point estimate of the mode of the posterior distribution.
@@ -129,7 +129,7 @@ Notes:
 -   often the maximum of the posterior is much easier to calculate than the
     entire posterior distribution
 
--   when the prior is flat, $p(\theta | y) \propto p(y | \theta)$ and the
+-   when the prior is flat, $p(\theta \mid y) \propto p(y \mid \theta)$ and the
     MAP and maximum likelihood (MLE) estimators produce the same point estimate.
 
 ### Laplace Approximation
@@ -138,22 +138,22 @@ tl;dr: approximate the posterior distribution with a normal distribution centere
 
 The Laplace or quadratic approximation to the posterior distribution uses a normal approximation to the posterior distribution.
 
-1.  Find maximum of $p(\theta | y)$.
+1.  Find maximum of $p(\theta \mid y)$.
 1.  Take the Taylor expansion around the maximum $\hat{\theta}$,
 
 $$
 \begin{aligned}[t]
-\log p(\theta | y) &
-\approx \log p(\widehat{\theta} | y) + (\theta - \widehat{\theta}) \left[ \frac{d}{d \theta} \log p(\theta | y) \right]_{\theta = \hat{\theta}} + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} \log p(\theta| y) \right]_{\theta = \hat{\theta}} \\
-&= \log p(\widehat{\theta} | y) + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} \log p(\theta| y) \right]_{\theta = \hat{\theta}} \\
+\log p(\theta \mid y) &
+\approx \log p(\hat{\theta} \mid y) + (\theta - \hat{\theta}) \left[ \frac{d}{d \theta} \log p(\theta \mid y) \right]_{\theta = \hat{\theta}} + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} \log p(\theta \mid y) \right]_{\theta = \hat{\theta}} \\
+&= \log p(\hat{\theta} \mid y) + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} \log p(\theta \mid y) \right]_{\theta = \hat{\theta}} \\
 \end{aligned}
 $$
-where the second term is zero since $\hat{\theta}$ is the maximum of $p(\theta | y)$, $d / d\theta \log p(\theta | y) = 0$.
+where the second term is zero since $\hat{\theta}$ is the maximum of $p(\theta \mid y)$, $d / d\theta \log p(\theta \mid y) = 0$.
 
-The first term $\log p(\hat{\theta} | y)$ is a constant.
+The first term $\log p(\hat{\theta} \mid y)$ is a constant.
 The second term is proportional to the logarithm of a normal density,
 $$
-p(\theta | y) \approx dnorm\left(\hat{\theta},\left[ - \frac{d^2}{d \theta^2} \log p(\theta | y) \middle|_{\theta = \hat{\theta}} \right]^{-1} \right)
+p(\theta \mid y) \approx \dnorm\left(\hat{\theta},\left[ - \frac{d^2}{d \theta^2} \log p(\theta \mid y) \middle|_{\theta = \hat{\theta}} \right]^{-1/2} \right)
 $$
 
 Extensions of this approach include:
@@ -168,7 +168,7 @@ Rather than deriving the second derivative for the posterior distribution, I wil
 The idea is the same, although the numerical derivatives are slower than symbolic derivatives.
 
 Use the R function `optim` to calculate the maximum of the posterior.
-We will need to use the option `hessian = TRUE` in order to calculate the second derivatives needed for the variance parameter of the normal distribution.
+We will need to use the option `hessian = TRUE` in order to calculate the second derivatives needed for the scale (standard deviation) of the normal approximation.
 
 Write a function that takes a single parameter `par` and returns the log posterior value.
 
@@ -219,15 +219,15 @@ See @Grimmer2011a, @RanganathGerrishBlei2014a, @KucukelbirEtAl2015a, and @BleiKu
 
 ### Numerical Integration
 
-Numerical integration calculates an expectation of a function using samples $\theta^1, \dots, \theta^S$ from a distribution $p(\theta)$,
+Numerical integration calculates an expectation of a function using samples $\theta^{(1)}, \dots, \theta^{(S)}$ from a distribution $p(\theta)$,
 $$
-\E(h(\theta) | y) = \int h(\theta) p(\theta | y) d\theta \approx \frac{1}{S} \sum_{s = 1}^S h(\theta^s) .
+\E[h(\theta) \mid y] = \int h(\theta) p(\theta \mid y) \dd \theta \approx \frac{1}{S} \sum_{s = 1}^S h(\theta^{(s)}) .
 $$
 The estimation error improves with the number of (independent) samples.
 
-Deterministic numerical integration is based on evaluating $h(\theta) p(\theta | y)$ at a set of points $\theta^1, \dots, \theta^S$.
+Deterministic numerical integration is based on evaluating $h(\theta) p(\theta \mid y)$ at a set of points $\theta^{(1)}, \dots, \theta^{(S)}$.
 $$
-\E(h(\theta) | y) = \int h(\theta) p(\theta | y) \, d\theta \approx \sum_{s = 1}^S w_s h(\theta^s) p(\theta^s | y) ,
+\E[h(\theta) \mid y] = \int h(\theta) p(\theta \mid y) \, \dd \theta \approx \sum_{s = 1}^S w_s h(\theta^{(s)}) p(\theta^{(s)} \mid y) ,
 $$
 with weights $w_s$ for the volume of each point.
 The accuracy of this method can improve with smarter choices of the grid and also better interpolation between points.
@@ -237,12 +237,12 @@ The simplest method is a grid with equal weights, but more sophisticated quadrat
 
 A common method of random sampling is [inverse-transformation sampling](https://en.wikipedia.org/wiki/Inverse_transform_sampling).
 
-Suppose we want to sample from random variable $X$ which has a distribution with a CDF of $P(X)$.
+Suppose we want to sample from random variable $X$ which has a distribution with a CDF of $F(X)$.
 We can draw a sample as follows,
 
-1.  Draw $u$ from $unif(0, 1)$
+1.  Draw $u$ from $\dunif(0, 1)$
 
-1.  Let $x = P^{-1}(u)$, where $P^{-1}(X)$ is the inverse of the CDF (quantile)
+1.  Let $x = F^{-1}(u)$, where $F^{-1}(X)$ is the inverse of the CDF (quantile)
     function for $X$.
 
 
@@ -265,14 +265,14 @@ ggplot(tibble(x = post_inverse), aes(x = x)) +
 
 Compute the target density at the set of evenly spaced values $\theta_1, \dots, \theta_S$ that cover (most of) the parameter space for $\theta$.
 
-Approximate $p(\theta | y)$ by the density at these values with
+Approximate $p(\theta \mid y)$ by the density at these values with
 $$
-p(\theta | y) \approx \left\{ \frac{p(\theta_s| y)}{ \sum_{j = 1}^S p(\theta_{j} | y)} \right\}_{s = 1}^S
+p(\theta \mid y) \approx \left\{ \frac{p(\theta_s \mid y)}{ \sum_{j = 1}^S p(\theta_{j} \mid y)} \right\}_{s = 1}^S
 $$
 This will also work with an un-normalized density function.
 
 To draw a random sample from this, sample from the discrete
-approximation with weights proportional to the $p(\theta_s | y)$.
+approximation with weights proportional to the $p(\theta_s \mid y)$.
 
 #### Example
 
@@ -299,22 +299,22 @@ tl;dr: Sample from a proposal density and reject with a probability proportional
 Rejection sampling consists of the following:
 
 1.  Sample from a proposal density, e.g. the prior $p(\theta)$
-1.  Accept with probability $p(\theta | y) / p(\theta)$
+1.  Accept with probability $p(\theta \mid y) / p(\theta)$
 
-Suppose there is a positive function $g(\theta)$ for all $\theta$ for which $p(\theta | y) > 0$,
+Suppose there is a positive function $g(\theta)$ for all $\theta$ for which $p(\theta \mid y) > 0$,
 
 -   Draw from a probability density proportional to $g$
--   Importance ratio $p(\theta | y) / g(\theta)$ must have a known bound, which means that there exists a constant $M$ such that $p(\theta | y) / g(\theta) \leq M$ for all $\theta$.
+-   Importance ratio $p(\theta \mid y) / g(\theta)$ must have a known bound, which means that there exists a constant $M$ such that $p(\theta \mid y) / g(\theta) \leq M$ for all $\theta$.
 
 The algorithm proceeds as follows
 
 1.  Sample $\theta$ at random from the probability proportional to $g(\theta)$
-1.  With probability $p(\theta | y) / (M g(\theta))$ accept $\theta$ as a draw from $p$. If rejected, return to 1.
+1.  With probability $p(\theta \mid y) / (M g(\theta))$ accept $\theta$ as a draw from $p$. If rejected, return to 1.
 
 Need to choose $M$ so that the probability in step 2 is not greater than 1.
 In general, the efficiency of the algorithm depends on $M$, but it may be hard to find a good value.
 
-The ideal case is that the approximate density $g(\theta)$ is roughly proportional to $p(\theta | y)$.
+The ideal case is that the approximate density $g(\theta)$ is roughly proportional to $p(\theta \mid y)$.
 
 -   univariate distributions
 -   truncated distributions, e.g. normal truncated distribution
@@ -326,20 +326,20 @@ weight those samples by the ratio of target distribution to the approximate dist
 Works best if the proposal density is close to the target density, or at least wider
 than the target density.
 
-Suppose that we want to know $\E(h(\theta) | y)$ but cannot directly sample from $p(\theta | y)$.
+Suppose that we want to know $\E[h(\theta) \mid y]$ but cannot directly sample from $p(\theta \mid y)$.
 
 However, we can sample from a distribution $g(\theta)$.
 Then,
 $$
-\E(h(\theta) | y) = \frac{\int h(\theta) q(\theta | y) d\theta}{\int q(\theta | y) d\theta} = \frac{\int \left[h(\theta) q(\theta | y) / g(\theta) \right] g(\theta) d\theta}{\int \left[ q(\theta | y) / g(\theta) \right] g(\theta) d\theta}  
+\E[h(\theta) \mid y] = \frac{\int h(\theta) q(\theta \mid y) \dd \theta}{\int q(\theta \mid y) \dd \theta} = \frac{\int \left[h(\theta) q(\theta \mid y) / g(\theta) \right] g(\theta) \dd \theta}{\int \left[ q(\theta \mid y) / g(\theta) \right] g(\theta) \dd \theta}  
 $$
-This can be estimated using $S$ draws $\theta^1, \dots, \theta^S$ from $g(\theta)$,
+This can be estimated using $S$ draws $\theta^{(1)}, \dots, \theta^{(S)}$ from $g(\theta)$,
 $$
-\frac{\frac{1}{S} \sum_{s = 1}^S h(\theta^s) w(\theta^s)}{\frac{1}{S} \sum_{s = 1}^S w(\theta^s)} ,
+\frac{\frac{1}{S} \sum_{s = 1}^S h(\theta^{(s)}) w(\theta^{(s)})}{\frac{1}{S} \sum_{s = 1}^S w(\theta^{(s)})} ,
 $$
 where
 $$
-w(\theta^s) = \frac{q(\theta^s | y)}{g(\theta^s)}
+w(\theta^{(s)}) = \frac{q(\theta^{(s)} \mid y)}{g(\theta^{(s)})}
 $$
 are called the *importance ratios* or *importance weights*.
 
@@ -356,30 +356,30 @@ If any ratios are too large, estimates will be poor.
 
 If the variance of the weights is finite, the effective sample size is
 $$
-S_{eff} = \frac{1}{\sum_{s = 1}^S (\tilde{w}(\theta^s))^2} .
+S_{\mathrm{eff}} = \frac{1}{\sum_{s = 1}^S (\tilde{w}(\theta^{(s)}))^2} .
 $$
 where $\tilde{w}$ are the normalized weights,
 $$
-\tilde{w}(\theta^s) = \frac{w(\theta^s)}{\sum_{s' = 1}^S w(\theta^{s'})}.
+\tilde{w}(\theta^{(s)}) = \frac{w(\theta^{(s)})}{\sum_{s' = 1}^S w(\theta^{(s')})}.
 $$
 
 The **loo** package uses a method to smooth these importance weights as well as diagnostics for overly large sample weights [@VehtariGelmanGabry2015a;@VehtariGelmanGabry2017a].
 
 *Importance resampling* (or *sampling-importance resampling*) obtains independent samples with equal weights.
 
-Draw $S$ draws $\theta^1, \dots, \theta^S$ from the approximate distribution $g$.
+Draw $S$ draws $\theta^{(1)}, \dots, \theta^{(S)}$ from the approximate distribution $g$.
 
 Then to draw a sample of size $k < S$, sample *without replacement*
-where sampling $\theta^s$ is proportional to its weight,
+where sampling $\theta^{(s)}$ is proportional to its weight,
 $$
-    \Pr(\theta^s) \propto w(\theta^s) = \frac{q(\theta^s | y)}{g(\theta^s)} .
+    \Pr[\theta^{(s)}] \propto w(\theta^{(s)}) = \frac{q(\theta^{(s)} \mid y)}{g(\theta^{(s)})} .
 $$
 
-Sampling *without replacement* helps to prevent a degenerate case where all or most of the $k$ samples are the same $\theta^s$ due to large importance ratios.
+Sampling *without replacement* helps to prevent a degenerate case where all or most of the $k$ samples are the same $\theta^{(s)}$ due to large importance ratios.
 
 If the proposal distribution is the prior, then the weights are proportional to the likelihood,
 $$
-w(\theta^s) = \frac{p(\theta | y)}{p(\theta)} = \frac{p(y | \theta) p(\theta)}{p(\theta)} = p(y | \theta)
+w(\theta^{(s)}) = \frac{p(\theta \mid y)}{p(\theta)} = \frac{p(y \mid \theta) p(\theta)}{p(\theta)} = p(y \mid \theta)
 $$
 
 Other notes
@@ -392,9 +392,9 @@ Other notes
 
 -   To update a model when a similar posterior is available. E.g. the posterior
     distribution for leave-one-out cross validation [@VehtariGelmanGabry2015a].
-    The distribution $p(\theta | y_{-i})$ is likely to be similar to $p(\theta | y)$,
-    so if we have already calculated $p(\theta | y)$ we can use the latter as the
-    proposal distribution for $p(\theta | y_{-i})$.
+    The distribution $p(\theta \mid y_{-i})$ is likely to be similar to $p(\theta \mid y)$,
+    so if we have already calculated $p(\theta \mid y)$ we can use the latter as the
+    proposal distribution for $p(\theta \mid y_{-i})$.
 
 See @BDA3 [Sec 10.4], @GelfandSmith1990a, @LopesPolsonCarvalho2012a, and
 @SmithGelfand1992a for more on importance sampling.
@@ -443,7 +443,7 @@ See @BDA3 [Ch 11--12] for more on MCMC methods.
 
 The *Metropolis-Hastings* algorithm is a family of MCMC methods useful for sampling from posterior distributions.
 
-1.  Draw a starting value $\theta^0$ for which $p(\theta^0 | y) > 0$.
+1.  Draw a starting value $\theta^{(0)}$ for which $p(\theta^{(0)} \mid y) > 0$.
     This can be specified manually or sampled from a crude approximation.
 
 1.  For iterations $t = 1, 2, \dots$:
@@ -451,40 +451,40 @@ The *Metropolis-Hastings* algorithm is a family of MCMC methods useful for sampl
     <!-- lint disable no-inline-padding -->
 
     1.  Sample a *proposal* value $\theta^{*}$ from a *jumping distribution*
-        (*proposal distribution*) at time $t$, $J_t(\theta^{*} | \theta^{t - 1})$.
+        (*proposal distribution*) at time $t$, $J_t(\theta^{*} \mid \theta^{(t - 1)})$.
 
     <!-- lint enable no-inline-padding -->
 
     1.  Calculate the ratio of the density of the proposal and target distributions,
         $$
-        r = \frac{p(\theta^{*} | y) / J_t(\theta^* | \theta^{t - 1})}{p(\theta^{t - 1} | y) / J_t(\theta^{t - 1} | \theta^{*})} .
+        r = \frac{p(\theta^{*} \mid y) / J_t(\theta^* \mid \theta^{(t - 1)})}{p(\theta^{(t - 1)} \mid y) / J_t(\theta^{(t - 1)} \mid \theta^{*})} .
         $$
 
     1.  Set
         $$
-        \theta^t =
+        \theta^{(t)} =
         \begin{cases}
         \theta^* & \text{with probability } \min(r, 1) \\
-        \theta^{t - 1} & \text{otherwise.}
+        \theta^{(t - 1)} & \text{otherwise.}
         \end{cases}
         $$
 
-Thus the transition distribution $T_t(\theta^t | \theta^{t - 1})$ is a mixture distribution of
+Thus the transition distribution $T_t(\theta^{(t)} \mid \theta^{(t - 1)})$ is a mixture distribution of
 
-1.  point mass at $\theta^t = \theta^{t - 1}$
-1.  jumping distribution $J_t(\theta^t | \theta^{t - 1})$,
+1.  point mass at $\theta^{(t)} = \theta^{(t - 1)}$
+1.  jumping distribution $J_t(\theta^{(t)} \mid \theta^{(t - 1)})$,
 
 with the weights adjusting for the acceptance rates.
 
 The main requirements for this algorithm are
 
-1.  Be able to draw samples from the jumping distribution $J_t(\theta^* | \theta)$
-1.  Be able to calculate the density ratio $r$, usually meaning that both $p(\theta^* | y)$ and $p(\theta^{t - 1} | y)$ must be able to be calculated for all $\theta$.
+1.  Be able to draw samples from the jumping distribution $J_t(\theta^* \mid \theta)$
+1.  Be able to calculate the density ratio $r$, usually meaning that both $p(\theta^* \mid y)$ and $p(\theta^{(t - 1)} \mid y)$ must be able to be calculated for all $\theta$.
 
 The jumping distribution can be asymmetric.
 However, if it is symmetric (Metropolis algorithm), then the acceptance ratio simplifies to,
 $$
-r = \frac{p(\theta^* | y)}{p(\theta^{t - 1} | y)} .
+r = \frac{p(\theta^* \mid y)}{p(\theta^{(t - 1)} \mid y)} .
 $$
 
 Notes:
@@ -518,11 +518,11 @@ Suppose that the parameter vector $\theta$ can be divided into $d$ subvectors.
 
         -   Draw a value from the conditional distribution of $\theta_j$ given all the other parameters,
             $$
-            \theta_{j}^t \sim p(\theta_j | \theta^{t - 1}_{-j}, y),
+            \theta_{j}^{(t)} \sim p(\theta_j \mid \theta^{(t - 1)}_{-j}, y),
             $$
-            where $\theta^{t - 1}_{-j}$ consists of updated parameters for all parameters preceding $j$ and the previous iteration's values for all succeeding parameters,
+            where $\theta^{(t - 1)}_{-j}$ consists of updated parameters for all parameters preceding $j$ and the previous iteration's values for all succeeding parameters,
             $$
-            \theta_{-j}^{t - 1} = \left(\theta_1^t, \dots, \theta_{j - 1}^t, \theta_{j + 1}^{t - 1}, \dots, \theta_d^{t - 1}\right) .
+            \theta_{-j}^{(t - 1)} = \left(\theta_1^{(t)}, \dots, \theta_{j - 1}^{(t)}, \theta_{j + 1}^{(t - 1)}, \dots, \theta_d^{(t - 1)}\right) .
             $$
 
 -   Gibbs sampler is a special case of MH algorithm. It is appealing because the use of full-conditional distributions means that draws are **never** rejected.
@@ -580,26 +580,26 @@ Monte Carlo methods are used to numerically approximate integrals, when the inte
 
 In Bayesian stats, the mean of a probability density $p(\theta)$ is
 $$
-\mu = \int_{\Theta} \theta p(\theta) \, d \theta .
+\mu = \int_{\Theta} \theta p(\theta) \, \dd \theta .
 $$
 
 The Monte Carlo estimate of $\mu$ is.
 
--   Draw $N$ independent samples, $\theta^{(1)}, \dots, \theta^{(N)}$, from $p(\theta)$.
+-   Draw $S$ independent samples, $\theta^{(1)}, \dots, \theta^{(S)}$, from $p(\theta)$.
 
 -   Estimate $\hat{\mu}$ with
     $$
-    \hat{\mu} = \frac{1}{N} \sum_{n = 1}^N \theta^{(n)} .
+    \hat{\mu} = \frac{1}{S} \sum_{s = 1}^S \theta^{(s)} .
     $$
 
 If $p(\theta)$ has finite mean and variance, the law of large numbers ensures
 that the Monte Carlo estimate converges to the true value
 $$
-\lim_{N \to \infty} \hat\mu = \mu
+\lim_{S \to \infty} \hat\mu = \mu
 $$
 and the estimation error is governed by the CLT,
 $$
-| \mu - \hat{\mu} | \propto \frac{\sigma}{\sqrt{N}}
+| \mu - \hat{\mu} | \propto \frac{\sigma}{\sqrt{S}}
 $$
 
 **Example:** The mean of $Y = X^2$ where $X \sim \dnorm(0, 1)$.

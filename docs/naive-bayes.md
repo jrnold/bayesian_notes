@@ -51,7 +51,7 @@ To apply Naive Bayes to predict the class of data:
 
 1.  Predict the most likely class for new data with features $x_1, \dots, x_K$,
     $$
-    \hat{y} = \arg \max_y \hat{p}(y) \prod_{k = 1}^K \hat{p}(x_k | y)
+    \hat{y} = \argmax_y \hat{p}(y) \prod_{k = 1}^K \hat{p}(x_k | y)
     $$
 
 ## Examples
@@ -84,19 +84,19 @@ These word counts are our features.
 We need to choose distributional forms of $p(x_1, \dots, x_K | y)$ and $p(y)$.
 Since $y$ is a discrete unordered categorical variable, we will use a categorical distribution,
 $$
-p(y | \pi) = \mathrm{Categorical}(\pi) .
+p(y | \pi) = \dcategorical(\pi) .
 $$
 There are $\pi_j$ for $j \in 1, \dots, J$ parameters, which represent the probability of category $j$, where $\pi_j > 0$, and $\sum \pi = 1$.
 
 For the distribution $p(x_1, \dots, x_K | y)$, we will use the multinomial distribution,
 $$
-p(x | y = j, \theta) = \mathrm{Multinomial}(x | \theta^{(j)}) .
+p(x | y = j, \theta) = \dmultinom(x | \theta^{(j)}) .
 $$
 The parameter $\theta^{(j)}$ is length $K$ vector, such that $\sum_{k = 1}^K \theta_k^{(j)} = 1$.
 The superscript $(j)$ indicates that $\theta^{(j)}$ is specific to a particular class.
 Thus there are $\text{classes} \times \text{features} = J \times K$ parameters to estimate for this model.
 $$
-p(y | x_1, \dots, x_K) \propto \mathrm{Multinomial}(x | \theta, y) \mathrm{Categorical}(y | \pi) .
+p(y | x_1, \dots, x_K) \propto \dmultinom(x | \theta, y) \dcategorical(y | \pi) .
 $$
 This model is called a [multinomial Naive Bayes](http://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.MultinomialNB.html) model.
 
@@ -104,7 +104,7 @@ To use a multinomial model to classify new observations we need to estimate $\th
 For these, we will use the maximum a posteriori estimator.
 The MAP estimator for the prior probability of class $y$ is
 $$
-\hat{\pi}_j = \frac{ \sum_i I(y_i = j) + 1}{n + J} .
+\hat{\pi}_j = \frac{ \sum_i \ind\{y_i = j\} + 1}{n + J} .
 $$
 This is the number of documents in class $j$ plus one, divided by the total number of documents in the training data plus $J$.
 
@@ -123,7 +123,7 @@ p_author
 
 The MAP estimator for the conditional probability of $p(x | y)$ is
 $$
-\hat{\theta}_k^{(j)} = \frac{(\sum_i I(y_i = j) \cdot x_k) + 1}{(\sum_i I(y_i = j)\cdot w_i) + K} .
+\hat{\theta}_k^{(j)} = \frac{(\sum_i \ind\{y_i = j\} \cdot x_{ik}) + 1}{(\sum_i \ind\{y_i = j\}\cdot w_i) + K} .
 $$
 The estimator $\hat{\theta}_{k}^{(j)}$ is the fraction of times that word $k$ appears among all words in all documents in category $j$.
 
@@ -164,7 +164,7 @@ These can be justified as using [conjugate prior distributions](https://en.wikip
 
 Now that we've estimated $\hat{p}(x | y)$ and $\hat{p}(y)$ we can predict the classes for both the papers where the author was observed, and those that it wasn't observed.
 
-Calculate the probability of each class, $p(y_{test} | x_{test}, \hat{\theta})$, for all documents given the learned parameters $\theta$.
+Calculate the probability of each class, $p(y^{\new} | x^{\new}, \hat{\theta})$, for all documents given the learned parameters $\theta$.
 
 ``` r
 pred_doc_author <- federalist$wordcounts %>%
@@ -270,27 +270,27 @@ ggplot(predictions, aes(x = number, colour = author, y = p_author_doc)) +
 -   Instead of a multinomial model for $p(x | y)$ use independent Poisson distributions for each $p(x_k | y, \lambda)$.
     For an MAP estimator of the rate parameter of the Poisson distribution use the following:
     $$
-    \hat{\lambda}^{(j)}_k = \frac{\sum_i I(y_i = j) x_k + 1}{\sum_i I(y_i = j) w_i + K}
+    \hat{\lambda}^{(j)}_k = \frac{\sum_i \ind\{y_i = j\} x_{ik} + 1}{\sum_i \ind\{y_i = j\} w_i + K}
     $$
 
 -   Instead of a multinomial model for $p(x | y)$ use independent binomial distributions for each $p(x_k | y, \lambda)$,
     $$
-    p(x_1, \dots, x_K| y) = \prod_{k = 1}^K \textrm{Binomial}(x_k | w, \theta_k)
+    p(x_1, \dots, x_K| y) = \prod_{k = 1}^K \dBinom(x_k | w, \theta_k)
     $$
     Take the word count of each document as given.
     A MAP estimator of the frequency parameter of the Binomial distribution is
     $$
-    \hat{\theta}^{(j)}_k = \frac{\sum_i I(y_i = j) x_k + 1}{\sum_i I(y_i = j) w_i + K}
+    \hat{\theta}^{(j)}_k = \frac{\sum_i \ind\{y_i = j\} x_{ik} + 1}{\sum_i \ind\{y_i = j\} w_i + K}
     $$
 
 -   Instead of a multinomial model for $p(x | y)$ use independent Poisson distributions for each $p(x_k | y)$,
     $$
-    p(x_k | w, \theta) = \mathrm{Poisson}(w \theta_k)
+    p(x_k | w, \theta) = \dpois(w \theta_k)
     $$
     The parameter $\theta$ is the rate at which the word $k$ is used in text.
     A MAP estimator for $\theta_k^{(j)}$ is,
     $$
-    \hat{\theta}^{(j)}_k = \frac{\sum_i I(y_i = j) x_k + 1}{\sum_i I(y_i = j) w_i + K}
+    \hat{\theta}^{(j)}_k = \frac{\sum_i \ind\{y_i = j\} x_{ik} + 1}{\sum_i \ind\{y_i = j\} w_i + K}
     $$
     This is the same equation as the Binomial distribution MAP estimator for $\theta$, and have the same interpretation (frequency of appearance of a term).
     However, the likelihoods are slightly different.
@@ -328,7 +328,7 @@ $$
 
 ### Estimation
 
-With Naive Bayes we want to classify observations ($\tilde{y}$) given the features ($\tilde{x}$) of those new observations, and training data ($y$, $x$).
+With Naive Bayes we want to classify observations ($y^{\new}$) given the features ($x^{\new}$) of those new observations, and training data ($y$, $x$).
 
 Naive Bayes models define $p(x | y)$ and $p(y)$.
 Let $p(x | y, \theta)$ be the conditional distribution of a feature given the class $y$.
@@ -351,14 +351,14 @@ $$
 The maximum a posteriori (MAP) estimator of $(\theta, \pi)$ is
 $$
 \begin{aligned}[t]
-\hat{\theta}, \hat{\pi} = \arg \max_{\theta, \pi} p(\theta, \pi | y, x) &= \arg \max_{\theta, \pi} p( x | y, \theta) p(y | \pi ) p(\theta) p(\pi)
+\hat{\theta}, \hat{\pi} = \argmax_{\theta, \pi} p(\theta, \pi | y, x) &= \argmax_{\theta, \pi} p( x | y, \theta) p(y | \pi ) p(\theta) p(\pi)
 \end{aligned}
 $$
 Since $\theta$ and $\pi$ are conditionally independent, we can maximize the parameters separately,
 $$
 \begin{aligned}[t]
-\hat{\theta} &= \arg \max_{\theta}  p( x | y, \theta) p(\theta) \\
-\hat{\pi} &= \arg \max_{\pi}  p(y | \pi ) p(\pi) \\
+\hat{\theta} &= \argmax_{\theta}  p( x | y, \theta) p(\theta) \\
+\hat{\pi} &= \argmax_{\pi}  p(y | \pi ) p(\pi) \\
 \end{aligned}
 $$
 
@@ -367,13 +367,13 @@ That we factor $p(x | y, \theta)$ into conditionally independent distributions $
 
 ### Prediction
 
-Suppose that we would like to classify new observations $\tilde{y}$ after observing features of those observations, $\tilde{x}$.
+Suppose that we would like to classify new observations $y^{\new}$ after observing features of those observations, $x^{\new}$.
 
 We would use the same likelihood function as in estimation,
 $$
 \begin{aligned}[t]
-p(\tilde{y} | \tilde{x}, \theta, \pi) &= \frac{p(\tilde{x} | \tilde{y}, \theta) p(\tilde{y} | \pi) }{p(\tilde{x} | \theta, \pi)} \\
-&\propto p(\tilde{x} | \tilde{y}, \theta) p(\tilde{y} | \pi)
+p(y^{\new} | x^{\new}, \theta, \pi) &= \frac{p(x^{\new} | y^{\new}, \theta) p(y^{\new} | \pi) }{p(x^{\new} | \theta, \pi)} \\
+&\propto p(x^{\new} | y^{\new}, \theta) p(y^{\new} | \pi)
 \end{aligned}
 $$
 
@@ -381,33 +381,33 @@ However, the values of $\theta$ and $\pi$ are unknown.
 Generally, in Bayesian inference we would calculate the posterior predictive distribution by using the posterior distribution of $p(\theta, \pi | x, y)$.
 $$
 \begin{aligned}[t]
-p(\tilde{y} | \tilde{x}, x, y)
+p(y^{\new} | x^{\new}, x, y)
 &= \int_{\pi}\int_{\theta}
-p(\tilde{y} | \tilde{x}, \theta, \pi)
-p(\theta, \pi | y, x)\, d\theta \,d\pi \\
+p(y^{\new} | x^{\new}, \theta, \pi)
+p(\theta, \pi | y, x)\, \dd \theta \, \dd \pi \\
 &= \int_{\pi}\int_{\theta}
-\frac{p(\tilde{x} | \tilde{y}, \theta) p(\tilde{y} | \pi)}{p(\tilde{x} | \theta, \pi)}
-p(\theta, \pi | y, x)\, d\theta \,d\pi & \text{Bayes' Theorem} \\
+\frac{p(x^{\new} | y^{\new}, \theta) p(y^{\new} | \pi)}{p(x^{\new} | \theta, \pi)}
+p(\theta, \pi | y, x)\, \dd \theta \, \dd \pi & \text{Bayes' Theorem} \\
 &= \int_{\pi}\int_{\theta}
-\frac{p(\tilde{x} | \tilde{y}, \theta) p(\tilde{y} | \pi)}{p(\tilde{x} | \theta, \pi)}
-p(\theta, \pi | y, x)\, d\theta \,d\pi
+\frac{p(x^{\new} | y^{\new}, \theta) p(y^{\new} | \pi)}{p(x^{\new} | \theta, \pi)}
+p(\theta, \pi | y, x)\, \dd \theta \, \dd \pi
 \end{aligned}
 $$
 
 However, in this case we will ignore the uncertainty inherent in estimating $\theta$ and $\pi$, and simply plug in the MAP estimators,
 $$
 \begin{aligned}[t]
-p(\tilde{y} | \tilde{x}, x, y)
-&= p(\tilde{y} | \tilde{x}, \hat{\theta}, \hat{\pi}) \\
-&=\frac{p(\tilde{x} | \tilde{y}, \hat{\theta}) p(\tilde{y} | \hat{\pi})}{p(\tilde{x} | \hat{\pi}, \hat{\theta})} \\
-&\propto p(\tilde{x} | \tilde{y}, \hat{\theta}) p(\tilde{y} | \hat{\pi})
+p(y^{\new} | x^{\new}, x, y)
+&= p(y^{\new} | x^{\new}, \hat{\theta}, \hat{\pi}) \\
+&=\frac{p(x^{\new} | y^{\new}, \hat{\theta}) p(y^{\new} | \hat{\pi})}{p(x^{\new} | \hat{\pi}, \hat{\theta})} \\
+&\propto p(x^{\new} | y^{\new}, \hat{\theta}) p(y^{\new} | \hat{\pi})
 \end{aligned}
 $$
 
 Commonly we would like to estimate the most likely class.
-The most likely class of an observation given its features, $\tilde{x}$, and training data $x$ and $y$ is,
+The most likely class of an observation given its features, $x^{\new}$, and training data $x$ and $y$ is,
 $$
-\hat{y} = \arg \max_{\tilde{y}} p(\tilde{y} | \tilde{x}, x, y) = \arg \max_{\tilde{y}} p(\tilde{x} | \tilde{y}, \hat{\theta}) p(\tilde{y} | \hat{\pi}).
+\hat{y} = \argmax_{y^{\new}} p(y^{\new} | x^{\new}, x, y) = \argmax_{y^{\new}} p(x^{\new} | y^{\new}, \hat{\theta}) p(y^{\new} | \hat{\pi}).
 $$
 
 ## References

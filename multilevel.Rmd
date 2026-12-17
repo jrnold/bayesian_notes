@@ -44,13 +44,13 @@ See ["Some false friends"](https://cran.r-project.org/web/packages/plm/vignettes
 Notation:
 
 -   Units: $i = 1, \dots, n$.
--   Outcomes: $y = (y_1, \dots, y_n)$
--   Predictors: $X$ is a $n \times p$ matrix; $x_i$ is the $p \times 1$
+-   Outcomes: $\vec{y} = (y_1, \dots, y_n)$
+-   Predictors: $\mat{X}$ is a $n \times p$ matrix; $\vec{x}_i$ is the $p \times 1$
     column vector of individual $i$'s predictors.
 -   Groups: $j = 1, \dots, m$. Each observation is in a group.
     Let $j[i]$ indicate the group that observation $i$ is in.
 
-Suppose we want to estimate a regression for these data, where the data generating process is $y_i = \alpha_i + X_i \beta_i$ with normal errors.
+Suppose we want to estimate a regression for these data, where the data generating process is $y_i = \alpha_{j[i]} + \vec{x}_i\T \vec{\beta}_{j[i]}$ with normal errors.
 
 Depending on how we model differences between groups we can approach this in
 three ways
@@ -63,7 +63,7 @@ In the *pooled model* we ignore differences between groups and use common
 coefficients.
 $$
 \begin{aligned}[t]
-y_i &\sim \dnorm(\alpha + x_i' \beta, \sigma) \\
+y_i &\sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma) \\
 \end{aligned}
 $$
 The pooled model estimates one model, with three parameters: $\alpha$, $\beta$,
@@ -73,7 +73,7 @@ In an *individual* or *non-pooled model*, a separate model is estimated for each
 For each $j' \in 1, \dots, m$, estimate the model
 $$
 \begin{aligned}[t]
-y_i &\sim \dnorm(\alpha_{j[i]} + x_i' \beta_{j[i]}, \sigma_{j[i]}) & \text{ where } j[i] = j' .
+y_i &\sim \dnorm(\alpha_{j[i]} + \vec{x}_i\T \vec{\beta}_{j[i]}, \sigma_{j[i]}) & \text{ where } j[i] = j' .
 \end{aligned}
 $$
 The non-pooled model estimates $m$ separate models with $m \times 3$ parameters, one $\alpha$, $\beta$, and $\sigma$ for each group.
@@ -94,21 +94,21 @@ y_i &\sim \dnorm(\alpha_{j[i]} + \beta_{j[i]} x_i, \sigma_{j[i]}) \\
   \beta_j
   \end{bmatrix}
 & \sim
-\dnorm
+\dmvnorm
 \left(
   \begin{bmatrix}
   \mu_\alpha \\
   \mu_\beta
   \end{bmatrix},
-\Omega
+\mat{\Omega}
 \right) \\
 \sigma_{j[i]} &\sim p(.)
 \end{aligned} .
 $$
-The important feature of this model, is that the priors for the parameters $\alpha_j$, $\beta_j$ are functions of other parameters, often called *hyperparameters*, $\mu_{\alpha}$, $\mu_{\beta}$, and $\Omega$.
+The important feature of this model, is that the priors for the parameters $\alpha_j$, $\beta_j$ are functions of other parameters, often called *hyperparameters*, $\mu_{\alpha}$, $\mu_{\beta}$, and $\mat{\Omega}$.
 This allows for sharing information between groups.
 The observations from one group help to estimate $\mu_{\alpha}$, $\mu_{\beta}$,
-and $\Omega$, which in turn help to estimate the $\alpha_j$ and $\beta_j$ in another group.
+and $\mat{\Omega}$, which in turn help to estimate the $\alpha_j$ and $\beta_j$ in another group.
 If the parameters of the prior distribution of $\alpha$ and $\beta$ were fixed (data) and not themselves parameters, this sharing of information would not occur.
 
 ```{r echo=FALSE, fig.cap="Visual representation of hierarchical models"}
@@ -155,7 +155,7 @@ We can also allow some parameters to vary between groups, but pool other paramet
 *Group-heteroskedastic*: Assume that the intercept ($\alpha$) and slope ($\beta$) are the same across groups, but allow the scale of the regression error to vary between groups.
 $$
 \begin{aligned}[t]
-y_i &\sim \dnorm(\alpha + x'_i \beta, \sigma_{j[i]}) \\
+y_i &\sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma_{j[i]}) \\
 \log \sigma_j &\sim \dnorm(\tau, \psi)
 \end{aligned}
 $$
@@ -173,7 +173,7 @@ In a *varying-slope model*, the groups share a common intercept, $\alpha$, but t
 
 $$
 \begin{aligned}[t]
-y_i &\sim \dnorm(\alpha + \beta_{j[i]} x_i, \sigma^2) \\
+y_i &\sim \dnorm(\alpha + \beta_{j[i]} x_i, \sigma) \\
 \beta_{j} & \sim \dnorm(\mu_{\beta}, \omega_{\beta})
 \end{aligned}
 $$
@@ -183,19 +183,19 @@ the intercepts should as well.
 This is the more-general *varying-slope varying-intercept* model,
 $$
 \begin{aligned}[t]
-y_i &\sim \dnorm(\alpha + \beta_{j[i]} x_i, \sigma^2) \\
+y_i &\sim \dnorm(\alpha_{j[i]} + \beta_{j[i]} x_i, \sigma) \\
   \begin{bmatrix}
   \alpha_j \\
   \beta_j
   \end{bmatrix}
 & \sim
-\dnorm
+\dmvnorm
 \left(
   \begin{bmatrix}
   \mu_\alpha \\
   \mu_\beta
   \end{bmatrix},
-\Omega
+\mat{\Omega}
 \right)
 \end{aligned}
 $$
@@ -301,16 +301,15 @@ However, now these county-means share a prior which has its own parameters.
 $$
 \begin{aligned}[t]
 y_i &\sim \dnorm(\alpha_{j[i]}, \sigma) & \text{for } i \in 1, \dots, n \\
-\alpha_j &\sim \dnorm(\mu, \tau) & \text{for } j \in 1, \dots, m
+\alpha_j &\sim \dnorm(\gamma, \tau) & \text{for } j \in 1, \dots, m
 \end{aligned}
 $$
-We could also write the model with the county-level average in the
-mean equation for $y$, and the $\alpha_j$ values distributed around the county
-level average, $\gamma$.
+We could also write the model with the county-level average, $\gamma$, in the
+mean equation for $y$, and the $\alpha_j$ values as county deviations from that average.
 $$
 \begin{aligned}[t]
-y_i &\sim \dnorm(\alpha_{j[i]}, \sigma) & \text{for } i \in 1, \dots, n \\
-\alpha_j &\sim \dnorm(\gamma, \tau) & \text{for } j \in 1, \dots, m \\
+y_i &\sim \dnorm(\gamma + \alpha_{j[i]}, \sigma) & \text{for } i \in 1, \dots, n \\
+\alpha_j &\sim \dnorm(0, \tau) & \text{for } j \in 1, \dots, m \\
 \tau &\sim \dexp(1)
 \end{aligned}
 $$
@@ -377,7 +376,7 @@ ggplot(all_models, aes(x = county, y = estimate, ymin = conf.low, ymax = conf.hi
 Individual covariates can also be added.
 $$
 \begin{aligned}
-y_i &\sim  N(\mu_i, \sigma^2) \\
+y_i &\sim  \dnorm(\mu_i, \sigma) \\
 \mu_i &= \alpha_{j[i]} + \beta~\mathtt{floor}_i  \\
 \alpha_j &\sim \dnorm(\gamma, \tau) & \text{for } j \in 1, \dots, m \\
 \beta &\sim \dnorm(0, 2.5)\\
@@ -399,21 +398,21 @@ fit_radon_4 <- stan_glmer(log_radon ~ (1 | county) + floor,
 We could also allow the parameter of $\beta$ to vary between counties and give it a prior distribution.
 $$
 \begin{aligned}
-y_i &\sim  N(\mu_i, \sigma^2) \\
+y_i &\sim  \dnorm(\mu_i, \sigma) \\
 \mu_i &= \alpha_{j[i]} + \beta_{j[i]}~\mathtt{floor}_i
 \end{aligned}
 $$
 Both $\alpha_j$ and $\beta_j$ need to be given hierarchical priors.
 Since there are features common to each group, it is common to specify a prior
 that allows these parameters to be correlated, such as a multivariate normal
-distribution with mean $\gamma$ and covariance $\Sigma$,
+distribution with mean $\gamma$ and covariance $\mat{\Sigma}$,
 $$
 \begin{aligned}[t]
 \begin{bmatrix}
 \alpha_j \\
 \beta_j
 \end{bmatrix} &\sim
-\dnorm\left(\begin{bmatrix}\gamma_{\alpha} \\ \gamma_{\beta} \end{bmatrix}, \Sigma\right) \\
+\dmvnorm\left(\begin{bmatrix}\gamma_{\alpha} \\ \gamma_{\beta} \end{bmatrix}, \mat{\Sigma}\right) \\
 \end{aligned}
 $$
 The vector of locations of $\alpha$ and $\beta$ can be given weakly informative
@@ -429,7 +428,7 @@ See the section [Priors for Covariances] for a discussion of appropriate prior
 distributions.
 
 If instead, $\alpha_j$ and $\beta_j$ were given improper priors, or
-alternatively, $\Sigma \to \tau I$ where $\tau \to \infty$, then this model
+alternatively, $\mat{\Sigma} \to \tau \mat{I}$ where $\tau \to \infty$, then this model
 would be equivalent to an MLE model with county fixed effects, and with
 `county` interacted with `floor`, e.g. `log_radon ~ county * floor`.
 
@@ -452,7 +451,7 @@ plot(fit_radon_5, regex_pars = c("^b\\[floor"))
 Group-level covariates could also be added as predictors.
 $$
 \begin{aligned}
-y_i &\sim  N(\mu_i, \sigma^2) \\
+y_i &\sim  \dnorm(\mu_i, \sigma) \\
 \mu_i &= \alpha_{j[i]} + \beta~\mathtt{log\_uranium}_{j[i]}  \\
 \alpha_j &\sim \dnorm(\gamma, \tau) & \text{for } j \in 1, \dots, m \\
 \beta &\sim \dnorm(0, 2.5)\\
@@ -464,7 +463,7 @@ $$
 We could also write that model with group-level predictors included in the prior for the group level intercepts as
 $$
 \begin{aligned}
-y_i &\sim  N(\mu_i, \sigma^2) \\
+y_i &\sim  \dnorm(\mu_i, \sigma) \\
 \mu_i &= \alpha_{j[i]} \\
 \alpha_j &\sim \dnorm(\gamma +  \beta~\mathtt{log\_uranium}_j, \tau) & \text{for } j \in 1, \dots, m \\
 \end{aligned}
@@ -486,13 +485,13 @@ What does partial pooling do?
 This is easiest to understand in a simple mean-model with normal errors.
 $$
 \begin{aligned}[t]
-y &\sim \dnorm(\mu_{j[i]}, \sigma) \\
+y_i &\sim \dnorm(\mu_{j[i]}, \sigma) \\
 \mu_{j} &\sim \dnorm(\gamma, \tau) .
 \end{aligned}
 $$
 If the hyperparameters were known, the posterior of $\mu_j$ is
 $$
-\mu_j | y, \gamma, \sigma, \tau \sim \dnorm(\hat{\mu}_j, V_j)
+\mu_j \mid \vec{y}, \gamma, \sigma, \tau \sim \dnorm(\hat{\mu}_j, \sqrt{V_j})
 $$
 where
 $$
@@ -522,18 +521,18 @@ If there is enough data it will converge to the no-pooling case, but if there is
 If instead the group means $\mu_j$ were known, we can calculate some crude estimates.
 The *data variance*, $\sigma^2$, is the residual variance,
 $$
-\E(\sigma^2 | y, \mu)  = \frac{1}{n} \sum_{i = 1}^n (y_i - \mu_{j[i]})^2 .
+\E[\sigma^2 \mid \vec{y}, \vec{\mu}]  = \frac{1}{n} \sum_{i = 1}^n (y_i - \mu_{j[i]})^2 .
 $$
 The global mean is approximately the average of the group-level means,
 $$
 \begin{aligned}[t]
-\E(\gamma | y, \mu) &= \frac{1}{J} \sum_{j = 1}^J \mu_j \\
-\Var(\gamma | y, \mu) &= \frac{1}{J} \tau^2
+\E[\gamma \mid \vec{y}, \vec{\mu}] &= \frac{1}{J} \sum_{j = 1}^J \mu_j \\
+\var[\gamma \mid \vec{y}, \vec{\mu}] &= \frac{1}{J} \tau^2
 \end{aligned}
 $$
 The group level variance $\tau^2$ is,
 $$
-\E(\tau^2 | y, \mu) = \frac{1}{J} \sum_{j = 1}^J (\mu_j - \gamma)^2
+\E[\tau^2 \mid \vec{y}, \vec{\mu}] = \frac{1}{J} \sum_{j = 1}^J (\mu_j - \gamma)^2
 $$
 
 ## lme4
@@ -593,10 +592,10 @@ Traditionally the Wishart and inverse Wishart distributions have been used for m
 distributions. However, they have several poor properties.
 See <https://github.com/pymc-devs/pymc3/issues/538#issuecomment-94153586>
 
-A preferred approach is to first decompose the covariance matrix ($\Sigma$) into
-a vector of standard deviations ($\omega$) and a correlation matrix ($R$),
+A preferred approach is to first decompose the covariance matrix ($\mat{\Sigma}$) into
+a vector of standard deviations ($\vec{\omega}$) and a correlation matrix ($\mat{R}$),
 $$
-\Sigma = \diag(\omega) R \diag(\omega) ,
+\mat{\Sigma} = \diag(\vec{\omega}) \mat{R} \diag(\vec{\omega}) ,
 $$
 and then place priors on each of those.
 
@@ -609,29 +608,29 @@ When $\eta = 1$, then there is a uniform distribution over all correlation matri
 As $\eta \to \infty$, the correlation matrix approaches the identity matrix.
 As $\eta \to 0$, the density has a trough at the identity matrix.
 $$
-\mathsf{LKJ}(R | \eta) \propto |R|^{\eta - 1}
+\dlkj(\mat{R} \mid \eta) \propto |\mat{R}|^{\eta - 1}
 $$
 
-There are a few ways to assign prior distributions to the standard deviation vector, $\omega$.
+There are a few ways to assign prior distributions to the standard deviation vector, $\vec{\omega}$.
 
 The `lkj()` prior used by `stan_mvmer()` and `stan_jm()` assigns independent Half Student-t priors, with degrees of freedom $d$, and scale, $s_j$,
 $$
-\omega_j \sim \HalfStudentT(d, 0, s_j) .
+\omega_j \sim \dhalft(d, 0, s_j) .
 $$
 
 The `decov()` prior used by `stan_glmer` decomposes the standard deviation vector further.
 It notes that the trace of a covariance matrix is equal to the sum of the variances.
-This suggests decomposing the variance vector ($\omega^2$) into the product of the
-trace ($\psi^2$) and a simplex ($\pi$) which allocates how much of the total variance
+This suggests decomposing the variance vector ($\vec{\omega}^2$) into the product of the
+trace ($\psi^2$) and a simplex ($\vec{\pi}$) which allocates how much of the total variance
 is associated with each element.
 $$
 \begin{aligned}
-\omega &= \psi \sqrt{\pi}
+\vec{\omega} &= \psi \sqrt{\vec{\pi}}
 \end{aligned}
 $$
 The simplex is given a symmetric Dirichlet prior with concentration parameter $k$,
 $$
-\pi \sim \ddirchlet(k, 1 / p).
+\vec{\pi} \sim \ddirichlet(k, 1 / p).
 $$
 The default for `decov()` is 1, for a uniform distribution over the space of simplex vectors of that size.
 
@@ -640,7 +639,7 @@ and scale parameter $b$,
 $$
 \psi \sim \dgamma(a, b) .
 $$
-The default for `decov()` is $a = 1$ and $b = 1$, which is equal to $\dexp(\psi | 1)$.
+The default for `decov()` is $a = 1$ and $b = 1$, which is equal to $\dexp(\psi \mid 1)$.
 
 ## Centered and Non-centered Parameterizations
 
@@ -660,7 +659,7 @@ The non-centered parameterization centers and scales the distribution of the int
 $$
 \begin{aligned}[t]
 y_i &\sim \dnorm(\alpha_{j[i]}, \sigma) \\
-\alpha_{j} &= \mu_{\alpha} + \omega_{\alpha} \alpha^* \\
+\alpha_{j} &= \mu_{\alpha} + \omega_{\alpha} \alpha^*_j \\
 \alpha^*_{j} &\sim \dnorm(0, 1)
 \end{aligned}
 $$

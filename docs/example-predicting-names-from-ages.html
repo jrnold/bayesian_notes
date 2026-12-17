@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="example-predicting-names-from-ages" class="section level1 hasAnchor" number="3">
 <h1><span class="header-section-number">3</span> Example: Predicting Ages from Names<a href="example-predicting-names-from-ages.html#example-predicting-names-from-ages" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -634,7 +638,7 @@ div.csl-indent {
 <h2><span class="header-section-number">3.1</span> Statement of the problem<a href="example-predicting-names-from-ages.html#statement-of-the-problem" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Suppose I know your sex and name, can I guess your age?</p>
 <p>The probability of an age given a name and sex,
-<span class="math display">\[P(\text{age} | \text{name}, \text{sex}) \propto P(\text{name} | \text{age}, \text{sex}) P(\text{age} | \text{sex})\]</span></p>
+<span class="math display">\[p(\text{age} \mid \text{name}, \text{sex}) \propto p(\text{name} \mid \text{age}, \text{sex}) p(\text{age} \mid \text{sex})\]</span></p>
 </div>
 <div id="data-wrangling" class="section level2 hasAnchor" number="3.2">
 <h2><span class="header-section-number">3.2</span> Data Wrangling<a href="example-predicting-names-from-ages.html#data-wrangling" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -742,7 +746,7 @@ age distribution is different.</p>
 <span id="cb19-6"><a href="example-predicting-names-from-ages.html#cb19-6" tabindex="-1"></a><span class="co">#&gt; $ name &lt;chr&gt; &quot;Mary&quot;, &quot;Anna&quot;, &quot;Emma&quot;, &quot;Elizabeth&quot;, &quot;Minnie&quot;, &quot;Margaret&quot;, &quot;Ida&quot;,…</span></span>
 <span id="cb19-7"><a href="example-predicting-names-from-ages.html#cb19-7" tabindex="-1"></a><span class="co">#&gt; $ n    &lt;int&gt; 7065, 2604, 2003, 1939, 1746, 1578, 1472, 1414, 1320, 1288, 1258,…</span></span>
 <span id="cb19-8"><a href="example-predicting-names-from-ages.html#cb19-8" tabindex="-1"></a><span class="co">#&gt; $ prop &lt;dbl&gt; 0.07238, 0.02668, 0.02052, 0.01987, 0.01789, 0.01617, 0.01508, 0.…</span></span></code></pre></div>
-<p>The column <code>prop</code> is the proportion of people of that gender with that name born in each year, <span class="math inline">\(P(\text{name} | \text{age}, \text{sex})\)</span>.</p>
+<p>The column <code>prop</code> is the proportion of people of that gender with that name born in each year, <span class="math inline">\(p(\text{name} \mid \text{age}, \text{sex})\)</span>.</p>
 <div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="example-predicting-names-from-ages.html#cb20-1" tabindex="-1"></a>baby_names <span class="ot">&lt;-</span> babynames<span class="sc">::</span>babynames</span></code></pre></div>
 <p>Also, since the SSA only releases names with &gt; 5 individuals in a year, add
 an additional entry for each year for babies born and given rare names.</p>
@@ -765,8 +769,8 @@ an additional entry for each year for babies born and given rare names.</p>
 <h2><span class="header-section-number">3.3</span> Probability of age given name and sex<a href="example-predicting-names-from-ages.html#probability-of-age-given-name-and-sex" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Consider someone with the name of “Emma” and sex is “female”.
 What is the posterior distribution of their age,
-<span class="math display">\[p(\text{age} | \text{name} = \text{&quot;Emma&quot;}, \text{sex} = \text{&quot;F&quot;}) \propto
-p(\text{name} = \text{&quot;Emma&quot;} | \text{age}, \text{sex} = \text{&quot;F&quot;}) p(\text{age} | \text{sex} = \text{&quot;F&quot;}) .\]</span></p>
+<span class="math display">\[p(\text{age} \mid \text{name} = \text{&quot;Emma&quot;}, \text{sex} = \text{&quot;F&quot;}) \propto
+p(\text{name} = \text{&quot;Emma&quot;} \mid \text{age}, \text{sex} = \text{&quot;F&quot;}) p(\text{age} \mid \text{sex} = \text{&quot;F&quot;}) .\]</span></p>
 <div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="example-predicting-names-from-ages.html#cb23-1" tabindex="-1"></a>name <span class="ot">&lt;-</span> <span class="st">&quot;Emma&quot;</span></span>
 <span id="cb23-2"><a href="example-predicting-names-from-ages.html#cb23-2" tabindex="-1"></a>sex <span class="ot">&lt;-</span> <span class="st">&quot;F&quot;</span></span></code></pre></div>
 <p>Filter <code>babynames</code> to only include observations for the name “Emma” and sex “F”:</p>
@@ -791,7 +795,7 @@ However, very few of those born when Emma was first popular are likely to still 
 <span id="cb26-9"><a href="example-predicting-names-from-ages.html#cb26-9" tabindex="-1"></a>         <span class="at">post =</span> likelihood <span class="sc">*</span> prior,</span>
 <span id="cb26-10"><a href="example-predicting-names-from-ages.html#cb26-10" tabindex="-1"></a>         <span class="co"># normalize posterior to sum to 1</span></span>
 <span id="cb26-11"><a href="example-predicting-names-from-ages.html#cb26-11" tabindex="-1"></a>         <span class="at">post =</span> post <span class="sc">/</span> <span class="fu">sum</span>(post))</span></code></pre></div>
-<p>Let’s plot the prior (<span class="math inline">\(P(age)\)</span>), likelihood (<span class="math inline">\(P(name | age)\)</span>), and posterior (<span class="math inline">\(P(age | name)\)</span>).</p>
+<p>Let’s plot the prior (<span class="math inline">\(p(\text{age})\)</span>), likelihood (<span class="math inline">\(p(\text{name} \mid \text{age})\)</span>), and posterior (<span class="math inline">\(p(\text{age} \mid \text{name})\)</span>).</p>
 <div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="example-predicting-names-from-ages.html#cb27-1" tabindex="-1"></a>posterior <span class="sc">%&gt;%</span></span>
 <span id="cb27-2"><a href="example-predicting-names-from-ages.html#cb27-2" tabindex="-1"></a>  <span class="fu">select</span>(age, post, likelihood, prior) <span class="sc">%&gt;%</span></span>
 <span id="cb27-3"><a href="example-predicting-names-from-ages.html#cb27-3" tabindex="-1"></a>  <span class="fu">gather</span>(variable, value, <span class="sc">-</span>age) <span class="sc">%&gt;%</span></span>
@@ -804,9 +808,9 @@ However, very few of those born when Emma was first popular are likely to still 
 <span id="cb27-10"><a href="example-predicting-names-from-ages.html#cb27-10" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
 <span id="cb27-11"><a href="example-predicting-names-from-ages.html#cb27-11" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> variable, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">scales =</span> <span class="st">&quot;free_y&quot;</span>)</span></code></pre></div>
 <p><img src="example-names-and-ages_files/figure-html/plot_posterior-1.png" alt="" width="70%" style="display: block; margin: auto;" /></p>
-<p>Alternatively, instead of calculating <span class="math inline">\(p(age | name, sex)\)</span> from Bayes’ Theorem,
+<p>Alternatively, instead of calculating <span class="math inline">\(p(\text{age} \mid \text{name}, \text{sex})\)</span> from Bayes’ Theorem,
 we can calculate it directly from the joint distribution of name, age, and sex.
-<span class="math display">\[p(age | name, sex) = p(age, name, sex) / p(name, sex)\]</span></p>
+<span class="math display">\[p(\text{age} \mid \text{name}, \text{sex}) = p(\text{age}, \text{name}, \text{sex}) / p(\text{name}, \text{sex})\]</span></p>
 <div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="example-predicting-names-from-ages.html#cb28-1" tabindex="-1"></a>baby_names_joint <span class="ot">&lt;-</span> baby_names <span class="sc">%&gt;%</span></span>
 <span id="cb28-2"><a href="example-predicting-names-from-ages.html#cb28-2" tabindex="-1"></a>  <span class="co"># add probability that the person is alive</span></span>
 <span id="cb28-3"><a href="example-predicting-names-from-ages.html#cb28-3" tabindex="-1"></a>  <span class="fu">left_join</span>(<span class="fu">select</span>(age_distr, age, sex, birthyear, p_alive),</span>
@@ -817,7 +821,7 @@ we can calculate it directly from the joint distribution of name, age, and sex.
 <span id="cb28-8"><a href="example-predicting-names-from-ages.html#cb28-8" tabindex="-1"></a>  <span class="co"># calculate p(sex, age, name)</span></span>
 <span id="cb28-9"><a href="example-predicting-names-from-ages.html#cb28-9" tabindex="-1"></a>  <span class="co"># number alive with sex, age, name / total estimated to be alive</span></span>
 <span id="cb28-10"><a href="example-predicting-names-from-ages.html#cb28-10" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">prop =</span> n_alive <span class="sc">/</span> <span class="fu">sum</span>(n_alive))</span></code></pre></div>
-<p>Calculate <span class="math inline">\(p(name, sex)\)</span> by summing the probabilities of all
+<p>Calculate <span class="math inline">\(p(\text{name}, \text{sex})\)</span> by summing the probabilities of all
 values of age.</p>
 <div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="example-predicting-names-from-ages.html#cb29-1" tabindex="-1"></a>p_name_sex <span class="ot">&lt;-</span> baby_names_joint <span class="sc">%&gt;%</span></span>
 <span id="cb29-2"><a href="example-predicting-names-from-ages.html#cb29-2" tabindex="-1"></a>  <span class="fu">group_by</span>(name, sex) <span class="sc">%&gt;%</span></span>
@@ -829,7 +833,7 @@ values of age.</p>
 <span id="cb29-8"><a href="example-predicting-names-from-ages.html#cb29-8" tabindex="-1"></a><span class="co">#&gt; ℹ Use `summarise(.by = c(name, sex))` for per-operation grouping</span></span>
 <span id="cb29-9"><a href="example-predicting-names-from-ages.html#cb29-9" tabindex="-1"></a><span class="co">#&gt;   (`?dplyr::dplyr_by`) instead.</span></span></code></pre></div>
 <p>Calculate,
-<span class="math display">\[p(\text{age} | \text{name}, \text{sex}) = \frac{p(\text{age}, \text{name}, \text{sex})}{p(\text{name}, \text{sex})}\]</span></p>
+<span class="math display">\[p(\text{age} \mid \text{name}, \text{sex}) = \frac{p(\text{age}, \text{name}, \text{sex})}{p(\text{name}, \text{sex})}\]</span></p>
 <div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="example-predicting-names-from-ages.html#cb30-1" tabindex="-1"></a><span class="fu">inner_join</span>(baby_names_joint,</span>
 <span id="cb30-2"><a href="example-predicting-names-from-ages.html#cb30-2" tabindex="-1"></a>           <span class="fu">select</span>(p_name_sex, name, sex, <span class="at">p_name_sex =</span> prop),</span>
 <span id="cb30-3"><a href="example-predicting-names-from-ages.html#cb30-3" tabindex="-1"></a>           <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;name&quot;</span>, <span class="st">&quot;sex&quot;</span>)) <span class="sc">%&gt;%</span></span>
@@ -857,7 +861,7 @@ values of age.</p>
 <span id="cb31-6"><a href="example-predicting-names-from-ages.html#cb31-6" tabindex="-1"></a><span class="co">#&gt;   name      n</span></span>
 <span id="cb31-7"><a href="example-predicting-names-from-ages.html#cb31-7" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt; &lt;int&gt;</span></span>
 <span id="cb31-8"><a href="example-predicting-names-from-ages.html#cb31-8" tabindex="-1"></a><span class="co">#&gt; 1 Shyah     1</span></span></code></pre></div></li>
-<li><p>How would you calculate <span class="math inline">\(p(age | name)\)</span> if you don’t know the sex of the individual?</p></li>
+<li><p>How would you calculate <span class="math inline">\(p(\text{age} \mid \text{name})\)</span> if you don’t know the sex of the individual?</p></li>
 </ol>
 </div>
 <div id="references" class="section level3 hasAnchor" number="3.3.2">

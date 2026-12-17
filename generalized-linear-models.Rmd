@@ -12,7 +12,7 @@ library("tidyverse")
 Generalized linear models (GLMs) are a class of commonly used models.
 In GLMs, the mean is specified as a function of a linear model of predictors,
 $$
-E(Y) = \mu = g^{-1}(\mat{X} \vec{\beta}) .
+\E[Y] = \mu = g^{-1}(\mat{X} \vec{\beta}) .
 $$
 GLMs are a generalization of linear regression from an unbounded continuous outcome variable to other types of data: binary, count, categorical, bounded continuous.
 
@@ -91,11 +91,11 @@ $$
 with positive mean parameter $\lambda_i \in (0, \infty)$.
 Since $\lambda_i$ has to be positive, the most common link function is the log,
 $$
-\log(\lambda_i) = \vec{x}_i' \vec{\beta}
+\log(\lambda_i) = \vec{x}_i\T \vec{\beta}
 $$
 which has the inverse,
 $$
-\lambda_i = \exp(\vec{x}_i' \vec{\beta})
+\lambda_i = \exp(\vec{x}_i\T \vec{\beta})
 $$
 
 In Stan, the Poisson distribution has two implementations:
@@ -111,18 +111,18 @@ The [Negative Binomial](https://en.wikipedia.org/wiki/Negative_binomial_distribu
 $$
 Y = 0, 1, \dots, \infty
 $$
-The Poisson distribution has the restriction that the mean is equal to the variance, $\E(X) = \Var(X) = \lambda$.
+The Poisson distribution has the restriction that the mean is equal to the variance, $\E[X] = \var[X] = \lambda$.
 The Negative Binomial distribution has an additional parameter that allows the variance to vary (though it is always larger than the mean).
 
 The outcome is modeled as a negative binomial distribution,
 $$
 y_i \sim \dnbinom(\alpha_i, \beta)
 $$
-with shape $\alpha \in \R^{+}$ and inverse scale $\beta \in \R^{+}$, and $\E(y) = \alpha_i / \beta$ and $\Var(Y) = \frac{\alpha_i}{\beta^2}(\beta + 1)$.
+with shape $\alpha \in \RealPos$ and inverse scale $\beta \in \RealPos$, and $\E[y_i] = \alpha_i / \beta$ and $\var[y_i] = \frac{\alpha_i}{\beta^2}(\beta + 1)$.
 Then the mean can be modeled and transformed to the
 $$
 \begin{aligned}[t]
-\mu_i &= \exp( \vec{x}_i \vec{\gamma} ) \\
+\mu_i &= \exp( \vec{x}_i\T \vec{\gamma} ) \\
 \alpha_i &= \mu_i \beta
 \end{aligned}
 $$
@@ -132,11 +132,11 @@ An alternative parameterization of the negative binomial uses the mean and a ove
 $$
 y_i \sim \dnbinomalt(\mu_i, \phi)
 $$
-with location parameter $\mu \in \R^{+}$ and over-dispersion parameter $\phi \in \R^{+}$, and $\E(y) = \mu_i$ and $\Var(Y) = \mu_i  + \frac{\mu_i^2}{\phi}$.
+with location parameter $\mu \in \RealPos$ and over-dispersion parameter $\phi \in \RealPos$, and $\E[y_i] = \mu_i$ and $\var[y_i] = \mu_i  + \frac{\mu_i^2}{\phi}$.
 Then the mean can be modeled and transformed to the
 $$
 \begin{aligned}[t]
-\mu_i &= \exp( \vec{x}_i \vec{\gamma} ) \\
+\mu_i &= \exp( \vec{x}_i\T \vec{\gamma} ) \\
 \end{aligned}
 $$
 
@@ -155,19 +155,22 @@ Also, `rstanarm` supports Poisson and [negative binomial models](https://cran.r-
 The response variable is continuous and positive.
 In gamma regression, the coefficient of variation is constant rather than the variance.
 $$
-y_i \sim \dgamma(\alpha_i, \beta)
+y_i \sim \dgamma(\alpha, \beta_i)
 $$
 and
 $$
 \begin{aligned}[t]
-\alpha_i &= \mu_i \beta \\
-\mu_i &= \vec{x}_i \vec{\gamma}
+\beta_i &= \alpha / \mu_i \\
+\log \mu_i &= \vec{x}_i\T \vec{\gamma}
 \end{aligned}
 $$
+The shape $\alpha$ is shared by all observations, so $\E[y_i] = \mu_i$ and $\var[y_i] = \mu_i^2 / \alpha$.
+The standard deviation is proportional to the mean, and the coefficient of variation is $1 / \sqrt{\alpha}$ for every observation.
+The log link keeps $\mu_i$ positive.
 
 In Stan,
 
--   `gamma(y | alpha, beta)` with shape parameter $\alpha > 0$ and inverse scale parameter $\beta > 0$. Then $\E(Y) = \alpha / \beta$ and $\Var(Y) = \alpha / \beta^2$.
+-   `gamma(y | alpha, beta)` with shape parameter $\alpha > 0$ and inverse scale parameter $\beta > 0$. Then $\E[Y] = \alpha / \beta$ and $\var[Y] = \alpha / \beta^2$.
 
 ## Beta Regression
 
@@ -178,7 +181,7 @@ $$
 and
 $$
 \begin{aligned}[t]
-\mu_i &= g^{-1}(\vec{x}_i' \vec{\gamma}) \\
+\mu_i &= g^{-1}(\vec{x}_i\T \vec{\gamma}) \\
 \alpha_i &= \mu_i \phi \\
 \beta_i &= (1 - \mu_i) \phi
 \end{aligned}
@@ -187,7 +190,7 @@ Additionally, the $\phi$ parameter could also be modeled.
 
 In Stan:
 
--   `beta(y | alpha, beta)` with positive prior successes plus one, $\alpha > 0$, and negative prior failures plus one, $\beta > 0$. Then $\E(Y) = \alpha / (\alpha + \beta)$ and $\Var(Y) = \alpha\beta / ((\alpha + \beta)^2 (\alpha + \beta + 1))$.
+-   `beta(y | alpha, beta)` with positive prior successes plus one, $\alpha > 0$, and negative prior failures plus one, $\beta > 0$. Then $\E[Y] = \alpha / (\alpha + \beta)$ and $\var[Y] = \alpha\beta / ((\alpha + \beta)^2 (\alpha + \beta + 1))$.
 
 **rstanarm** function `r rdoc("rstanarm", "stan_betareg")`
 

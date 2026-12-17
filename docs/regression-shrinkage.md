@@ -53,44 +53,44 @@ The most well known of these is the lasso.
 
 For all of these examples we will be considering a linear regression with normal errors,
 $$
-y_i \sim \dnorm(\alpha + x'_i \beta, \sigma)
+y_i \sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma)
 $$
-where there are $i = 1, \dots, n$ observations, $x_i$ is a $k \times 1$ vector
-of predictors, $\alpha$ and $\sigma$ are scalars, and $\beta$ is a $k \times 1$
+where there are $i = 1, \dots, n$ observations, $\vec{x}_i$ is a $p \times 1$ vector
+of predictors, $\alpha$ and $\sigma$ are scalars, and $\vec{\beta}$ is a $p \times 1$
 vector of coefficients.
 
 ## Shrinkage Estimators
 
 ### Penalized Maximum Likelihood Regression
 
-OLS finds the $\beta$ that minimize the in-sample sum of squared errors,
+OLS finds the $\vec{\beta}$ that minimize the in-sample sum of squared errors,
 $$
-\hat{\beta}_{\text{OLS}} = \arg\min_{\beta} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2
+\hat{\vec{\beta}}_{\mathrm{OLS}} = \argmin_{\vec{\beta}} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2
 $$
 
-Penalized regressions add a penalty term increasing in the magnitude of $\beta$ to the minimization function.
+Penalized regressions add a penalty term increasing in the magnitude of $\vec{\beta}$ to the minimization function.
 $$
-\hat{\beta}_{\text{penalized}} = \argmin_{\beta} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2 + \underbrace{f(\beta)}_{\text{shrinkage penalty}},
+\hat{\vec{\beta}}_{\mathrm{penalized}} = \argmin_{\vec{\beta}} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2 + \underbrace{f(\vec{\beta})}_{\text{shrinkage penalty}},
 $$
-where $f$ is some sort of penalty function on $\beta$ that penalizes larger (in magnitude) values of $\beta$.
+where $f$ is some sort of penalty function on $\vec{\beta}$ that penalizes larger (in magnitude) values of $\vec{\beta}$.
 
 Penalized regression purposefully introduces bias into the regression in order 
 to reduce variance and improve out-of-sample prediction.
 The penalty term, when chosen by cross-validation or an approximation thereof, allows for trading off bias and variance.
 
-Different penalized regression methods use different choices of $f(\beta)$. 
+Different penalized regression methods use different choices of $f(\vec{\beta})$. 
 The two most common penalty functions are Ridge and Lasso.
 
 Ridge regression uses the following penalty [@HoerlKennard1970a]:
 $$
-\hat{\beta}_{\text{ridge}} = \arg\min_{\beta} \underbrace{\sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2}_{\text{RSS}} + \underbrace{\lambda}_{\text{tuning parameter}} \underbrace{\sum_{k} \beta_k^2}_{\ell_2 \text{ norm}^2}
+\hat{\vec{\beta}}_{\mathrm{ridge}} = \argmin_{\vec{\beta}} \underbrace{\sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2}_{\text{RSS}} + \underbrace{\lambda}_{\text{tuning parameter}} \underbrace{\sum_{j} \beta_j^2}_{\ell_2 \text{ norm}^2}
 $$
-The $\ell_2$ norm of $\beta$ is,
+The $\ell_2$ norm of $\vec{\beta}$ is,
 $$
-||\beta||_{2} = \sqrt{\sum_{k = 1}^K \beta_k^2} .
+||\vec{\beta}||_{2} = \sqrt{\sum_{j = 1}^{p} \beta_j^2} .
 $$
 
-The ridge regression coefficients are smaller in magnitude than the OLS coefficients, $|\hat{\beta}_{ridge}| < |\hat{\beta}_{OLS}|$.
+The ridge regression coefficients are smaller in magnitude than the OLS coefficients, $|\hat{\vec{\beta}}_{\mathrm{ridge}}| < |\hat{\vec{\beta}}_{\mathrm{OLS}}|$.
 However, this bias in the coefficients can be offset by a lower variance, better MSE, and better out-of-sample performance than the OLS estimates.
 
 Unlike many other penalized regression estimators, ridge regression has a 
@@ -99,95 +99,95 @@ The expected value and variance-covariance matrix of the ridge regression
 coefficients is,
 $$
 \begin{aligned}[t]
-\E[\hat{\beta}_{\text{ridge}}] &= W X' X \beta \\
-\Var[\hat{\beta}_{\text{ridge}}] &=  \sigma^2 W' X' X W , \\
-W &= (X' X + \lambda I)^{-1} .
+\E[\hat{\vec{\beta}}_{\mathrm{ridge}}] &= \mat{W} \mat{X}\T \mat{X} \vec{\beta} \\
+\var[\hat{\vec{\beta}}_{\mathrm{ridge}}] &=  \sigma^2 \mat{W}\T \mat{X}\T \mat{X} \mat{W} , \\
+\mat{W} &= (\mat{X}\T \mat{X} + \lambda \mat{I})^{-1} .
 \end{aligned}
 $$
-The solution is similar to the least squares solution, with the addition of the $\lambda I$ term to $X' X$.
+The solution is similar to the least squares solution, with the addition of the $\lambda \mat{I}$ term to $\mat{X}\T \mat{X}$.
 
-As $\lambda \to 0$, $\hat{\beta}_{\text{ridge}} \to \hat{\beta}_{\text{OLS}}$.
+As $\lambda \to 0$, $\hat{\vec{\beta}}_{\mathrm{ridge}} \to \hat{\vec{\beta}}_{\mathrm{OLS}}$.
 
-As $\lambda \to \infty$, $\hat{\beta}_{\text{ridge}} \to 0$.
+As $\lambda \to \infty$, $\hat{\vec{\beta}}_{\mathrm{ridge}} \to 0$.
 
 The bias of ridge regression is,
 $$
-\mathrm{Bias}(\hat{\beta}_{\text{ridge}}) = -\lambda W \beta
+\Bias[\hat{\vec{\beta}}_{\mathrm{ridge}}] = -\lambda \mat{W} \vec{\beta}
 $$
-Thus, $\mathrm{Bias}(\hat{\beta}_{\text{ridge}})$ is increasing in magnitude with the shrinkage factor $\lambda$.
-The bias of ridge regression is non-zero,  $\mathrm{Bias}(\hat{\beta}_{\text{ridge}}) \neq 0$ when $\lambda > 0$.
-When $\lambda \to 0$, then $\mathrm{Bias}(\hat{\beta}_{\text{ridge}}) \to 0$.
+Thus, $\Bias[\hat{\vec{\beta}}_{\mathrm{ridge}}]$ is increasing in magnitude with the shrinkage factor $\lambda$.
+The bias of ridge regression is non-zero,  $\Bias[\hat{\vec{\beta}}_{\mathrm{ridge}}] \neq 0$ when $\lambda > 0$.
+When $\lambda \to 0$, then $\Bias[\hat{\vec{\beta}}_{\mathrm{ridge}}] \to 0$.
 
 Additionally, 
 $$
-\Var(\hat{\beta}_{\text{ridge}}) < \Var(\hat{\beta}_{\text{OLS}})
+\var[\hat{\vec{\beta}}_{\mathrm{ridge}}] < \var[\hat{\vec{\beta}}_{\mathrm{OLS}}]
 $$
-and $\Var(\hat{\beta}_{\text{ridge}})$ is decreasing as $\lambda \to \infty$.
+and $\var[\hat{\vec{\beta}}_{\mathrm{ridge}}]$ is decreasing as $\lambda \to \infty$.
 
 The most important result with respect to ridge regression is that there always exists a $\lambda$ such that,
 $$
-MSE(\hat{\beta}_{\text{ridge}}(\lambda)) < MSE(\hat{\beta}_{\text{OLS}}) .
+\MSE[\hat{\vec{\beta}}_{\mathrm{ridge}}(\lambda)] < \MSE[\hat{\vec{\beta}}_{\mathrm{OLS}}] .
 $$
 
 The complexity of the model is the degrees of freedom.
 In OLS, the degrees of freedom is the trace of the hat matrix,
 $$
-\tr(H_{\text{OLS}}) = k
+\tr(\mat{H}_{\mathrm{OLS}}) = p
 $$
 where
 $$
-H_{\text{OLS}} = X (X' X)^{-1} X' .
+\mat{H}_{\mathrm{OLS}} = \mat{X} (\mat{X}\T \mat{X})^{-1} \mat{X}\T .
 $$
 
 In ridge regression, the degrees of freedom is the trace of the analogous hat matrix,
 $$
-df_{\text{ridge}} = \tr(H_{\text{ridge}}) = \sum \frac{\lambda_i}{\lambda_i + \lambda}
+\mathrm{df}_{\mathrm{ridge}} = \tr(\mat{H}_{\mathrm{ridge}}) = \sum_{j} \frac{\lambda_j}{\lambda_j + \lambda}
 $$
 where
 $$
-H_{\text{ridge}} = X W X' ,
+\mat{H}_{\mathrm{ridge}} = \mat{X} \mat{W} \mat{X}\T ,
 $$
-and $\lambda_i$ are the eigenvalues of $X' X$.
-When $\lambda \to 0$, then $df = k$, and
-when $\lambda \to \infty$, then $df = 0$.
+and $\lambda_j$ are the eigenvalues of $\mat{X}\T \mat{X}$.
+When $\lambda \to 0$, then $\mathrm{df} = p$, and
+when $\lambda \to \infty$, then $\mathrm{df} = 0$.
 As expected, as the penalty factor increases the model complexity decreases.
 
 Some other implications:
 
--   $\hat{\vec{\beta}}$ exists even if $\hat{\vec{\beta}}_{\text{OLS}}$
+-   $\hat{\vec{\beta}}$ exists even if $\hat{\vec{\beta}}_{\mathrm{OLS}}$
     ($(\mat{X}\T\mat{X})^{-1}$), i.e. cases of $n < p$ and collinearity, does
     not exist.
 
 -   If $\mat{X}$ is orthogonal (mean 0, unit variance, zero correlation),
     $\mat{X}\T \mat{X} = n \mat{I}_p$ then
     $$
-    \hat{\vec{\beta}}_{\text{ridge}} = \frac{n}{n + \lambda}
-    \hat{\vec{\beta}}_{\text{ols}}
+    \hat{\vec{\beta}}_{\mathrm{ridge}} = \frac{n}{n + \lambda}
+    \hat{\vec{\beta}}_{\mathrm{OLS}}
     $$
     meaning,
     $$
-    |\hat{\vec{\beta}}_{\text{ols}}| >
-    |\hat{\vec{\beta}}_{\text{ridge}}| \geq 0
+    |\hat{\vec{\beta}}_{\mathrm{OLS}}| >
+    |\hat{\vec{\beta}}_{\mathrm{ridge}}| \geq 0
     $$
 
 -   Ridge does not produce sparse estimates, since
-    $(n / (n + \lambda)) \hat{\vec{\beta}}_{ols} = 0$ iff $\hat{\vec{\beta}}_{ols} = 0$
+    $(n / (n + \lambda)) \hat{\vec{\beta}}_{\mathrm{OLS}} = 0$ iff $\hat{\vec{\beta}}_{\mathrm{OLS}} = 0$
 
 -   If $\lambda = 0$, then the ridge coefficients are the same as the OLS 
     coefficients, 
-    $\lambda \to 0 \Rightarrow \hat{\beta}_{\text{ridge}} \to \hat{\beta}_{OLS}$ 
+    $\lambda \to 0 \Rightarrow \hat{\vec{\beta}}_{\mathrm{ridge}} \to \hat{\vec{\beta}}_{\mathrm{OLS}}$ 
 
 -   As $\lambda$ increases the coefficients are shrunk to 0, 
-    $\lambda \to \infty \Rightarrow \hat{\beta}_{\text{ridge}} = 0$.
+    $\lambda \to \infty \Rightarrow \hat{\vec{\beta}}_{\mathrm{ridge}} = 0$.
 
 ### Bayesian Shrinkage
 
 As shown in the hierarchical chapter, modeling parameters hierarchically can shrink them.
 Consider the regression model,
 $$
-y_i \sim \dnorm(\alpha + x'_i \beta, \sigma) .
+y_i \sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma) .
 $$
-In the case of shrinkage in regularization, a hierarchical prior is applied to the regression coefficients $\beta$.
+In the case of shrinkage in regularization, a hierarchical prior is applied to the regression coefficients $\vec{\beta}$.
 
 The intercept, $\alpha$, is generally not shrunk.
 In all these cases, it can be given a weakly-informative prior such as,
@@ -199,7 +199,7 @@ $$
 
 Unlike the weakly informative priors, the prior distributions all share a scale parameter $\tau$.
 $$
-\beta_k | \tau \sim \dnorm(0, \tau)
+\beta_j | \tau \sim \dnorm(0, \tau)
 $$
 
 We need to assign a prior to $\tau$.
@@ -214,31 +214,31 @@ $$
 For a given $\lambda$, the ridge regression estimator is a MAP estimator of the model,
 $$
 \begin{aligned}[t]
-y_i &\sim \dnorm(\alpha + x' \beta, \sigma) \\
-\beta_k &\sim \dnorm(0, (2 \lambda)^{-1/2} ) .
+y_i &\sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma) \\
+\beta_j &\sim \dnorm(0, (2 \lambda)^{-1/2} ) .
 \end{aligned}
 $$
 
 Recall that although OLS does not require normal errors, the OLS coefficients are equivalent to the MLE of a probability model with normal errors,
 $$
 \begin{aligned}
-\hat{\beta}_{MLE} &= \arg \max_{\beta} \dnorm(y | x \beta, \sigma) \\
-& = \arg \max_{\beta} {(2 \pi \sigma^2)}^{-n / 2} \prod_{i = 1}^{n} \exp\left(-\frac{(y_i - x_i' \beta)^2}{2 \sigma^2}\right) \\
-&= \arg \max_{\beta} -\frac{n}{2} (\log 2 + \log \pi) - n \log \sigma + \sum_{i = 1}^{n} \left( -\frac{(y_i - x_i' \beta)^2}{2 \sigma^2} \right) \\
-& = \arg \max_{\beta} \sum_{i = 1}^{n} - (y_i - x'_i \beta)^2 \\
-&= \arg \min_{\beta} \sum_{i = 1}^{n} (y_i - x'_i \beta)^2 \\
-&= \hat{\beta}_{OLS}
+\hat{\vec{\beta}}_{\mathrm{MLE}} &= \argmax_{\vec{\beta}} \dnorm(\vec{y} | \mat{X} \vec{\beta}, \sigma) \\
+& = \argmax_{\vec{\beta}} {(2 \pi \sigma^2)}^{-n / 2} \prod_{i = 1}^{n} \exp\left(-\frac{(y_i - \vec{x}_i\T \vec{\beta})^2}{2 \sigma^2}\right) \\
+&= \argmax_{\vec{\beta}} -\frac{n}{2} (\log 2 + \log \pi) - n \log \sigma + \sum_{i = 1}^{n} \left( -\frac{(y_i - \vec{x}_i\T \vec{\beta})^2}{2 \sigma^2} \right) \\
+& = \argmax_{\vec{\beta}} \sum_{i = 1}^{n} - (y_i - \vec{x}_i\T \vec{\beta})^2 \\
+&= \argmin_{\vec{\beta}} \sum_{i = 1}^{n} (y_i - \vec{x}_i\T \vec{\beta})^2 \\
+&= \hat{\vec{\beta}}_{\mathrm{OLS}}
 \end{aligned}
 $$
-Likewise the shrinkage prior can be represented as a normal distribution with mean 0 and scale $1 / \lambda$,
-since the $\beta$ that maximize the probability of that,
-minimize the $\ell_2$ norm of $\beta$,
+Likewise the shrinkage prior can be represented as a normal distribution with mean 0 and scale $\tau = (2 \lambda)^{-1/2}$,
+since the $\vec{\beta}$ that maximize the probability of that,
+minimize the $\ell_2$ norm of $\vec{\beta}$,
 $$
 \begin{aligned}
-\arg \max_{\beta} \dnorm(\beta | 0,  \tau) &= \arg \max_{\beta} {(2 \pi \tau^2)}^{-K / 2} \prod_{k = 1}^{K} \exp\left(- \frac{(0 - \beta_k)^2}{2 \tau^2} \right)
+\argmax_{\vec{\beta}} \dnorm(\vec{\beta} | 0,  \tau) &= \argmax_{\vec{\beta}} {(2 \pi \tau^2)}^{-p / 2} \prod_{j = 1}^{p} \exp\left(- \frac{(0 - \beta_j)^2}{2 \tau^2} \right)
 \\
-&= \arg \max_{\beta} \sum_{k = 1}^{K} \left(-\frac{\beta_k^2}{2 \tau^2}\right) \\
-&= \arg \min_{\beta} \frac{1}{2 \tau^2} \sum_{k = 1}^K \beta_k^2 ,
+&= \argmax_{\vec{\beta}} \sum_{j = 1}^{p} \left(-\frac{\beta_j^2}{2 \tau^2}\right) \\
+&= \argmin_{\vec{\beta}} \frac{1}{2 \tau^2} \sum_{j = 1}^{p} \beta_j^2 ,
 \end{aligned}
 $$
 where $\tau^2 = 1 / (2 \lambda)$.
@@ -248,20 +248,20 @@ where $\tau^2 = 1 / (2 \lambda)$.
 We can generalize the previous case and use Student-t distributions as a prior for the coefficients.
 The Cauchy distribution is a special case of the Student t distribution where the degrees of freedom is one.
 
-The prior distribution for each coefficient $\beta_k$ is a Student-t distribution with degrees of freedom $\nu$, location 0, and scale $\tau$,
+The prior distribution for each coefficient $\beta_j$ is a Student-t distribution with degrees of freedom $\nu$, location 0, and scale $\tau$,
 $$
-\beta_k | \tau \sim \dt(\nu, 0, \tau) .
+\beta_j | \tau \sim \dt(\nu, 0, \tau) .
 $$
 Like many priors that have been proposed and used for coefficient shrinkage, this can be represented as a local-global scale-mixture of normal distributions.
 $$
 \begin{aligned}
-\beta_k | \tau, \lambda &\sim \dnorm(0, \tau \lambda_k) \\
-\lambda_k^{-2} &\sim \dgamma(\nu/2, \nu/2)
+\beta_j | \tau, \lambda &\sim \dnorm(0, \tau \lambda_j) \\
+\lambda_j^{-2} &\sim \dgamma(\nu/2, \nu/2)
 \end{aligned}
 $$
 
 The degrees of freedom parameter $\nu$ can be fixed to a particular value or estimated.
-If fixed, then common values are 1 for a Cauchy distribution, 2 to ensure that there is a finite mean, 3 to ensure that there is a finite variance, and 4 to ensure that there is a finite kurtosis.
+If fixed, then common values are 1 for a Cauchy distribution, 2 to ensure that there is a finite mean, 3 to ensure that there is a finite variance, and 5 to ensure that there is a finite kurtosis.
 
 If the degrees of freedom is not specified, then use the prior,
 $$
@@ -291,16 +291,16 @@ tibble(x = seq(-5, 5, length.out = 100),
 Note that, the use of a Student $t$ distribution in the regression here is different than the use of the Student-t distribution for robustness.
 In the robustness case, $y_i$ is distributed Student-t,
 $$
-y_i \sim \dt(\nu_y, \alpha + x_i' \beta, \sigma),
+y_i \sim \dt(\nu_y, \alpha + \vec{x}_i\T \vec{\beta}, \sigma),
 $$
 or equivalently, the errors, $\epsilon_i$, are distributed Student-t,
 $$
-y_i = \alpha + x'_i \beta + \epsilon_i \\
-\epsilon_i \sim \dt(\nu, 0, \sigma)
+y_i = \alpha + \vec{x}_i\T \vec{\beta} + \epsilon_i \\
+\epsilon_i \sim \dt(\nu_y, 0, \sigma)
 $$
 
-In regularized regression with Student-t priors, the $\beta$ are distributed Student-t.
-These models could be combined, with a $\epsilon_i$ distributed Student-t and $\beta$ given Student-t priors, for a regularized robust regression.
+In regularized regression with Student-t priors, the $\vec{\beta}$ are distributed Student-t.
+These models could be combined, with a $\epsilon_i$ distributed Student-t and $\vec{\beta}$ given Student-t priors, for a regularized robust regression.
 
 ## Sparse Shrinkage
 
@@ -316,7 +316,7 @@ where $k$ is the true number of *non-zero* parameters, and $n$ is the number of 
 
 There are two main approaches to sparsity in Bayesian statistics [@CarvalhoPolsonScott2009a]:
 
--   discrete mixtures that place a point mass at $\beta_k = 0$ (Beauchamp 1988, George and McCulloch 1993). This is called a spike-and-slab prior.
+-   discrete mixtures that place a point mass at $\beta_j = 0$ (Beauchamp 1988, George and McCulloch 1993). This is called a spike-and-slab prior.
 -   shrinkage solution which uses an absolutely continuous prior that places a large mass of its density near zero. 
     The horseshoe prior is an example of this.
     Using Laplace (double exponential) priors,
@@ -324,15 +324,15 @@ There are two main approaches to sparsity in Bayesian statistics [@CarvalhoPolso
 
 ### Penalized Likelihood
 
-The lasso (Least Absolute Shrinkage and Selection Operator) uses an $\ell_1$ norm of $\beta$ as a penalty [@Tibshirani1996a],
+The lasso (Least Absolute Shrinkage and Selection Operator) uses an $\ell_1$ norm of $\vec{\beta}$ as a penalty [@Tibshirani1996a],
 $$
-\hat{\beta}_{\text{lasso}} = \arg\min_{\beta} \frac{1}{2 \sigma} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2 + \lambda \sum_{k} |\beta_k|
+\hat{\vec{\beta}}_{\mathrm{lasso}} = \argmin_{\vec{\beta}} \frac{1}{2 \sigma^2} \sum_{i = 1}^n (\vec{x}_i\T \vec{\beta} - y_i)^2 + \lambda \sum_{j} |\beta_j|
 $$
 where $\lambda \geq 0$  is a tuning or shrinkage parameter chosen by cross-validation or a plug-in statistic.
 
-The $\ell_1$ norm of $\beta$ is the sum of the absolute values of its elements, 
+The $\ell_1$ norm of $\vec{\beta}$ is the sum of the absolute values of its elements, 
 $$
-||\beta||_{1} = \sum_{k = 1}^K |\beta_k| .
+||\vec{\beta}||_{1} = \sum_{j = 1}^{p} |\beta_j| .
 $$
 
 Properties:
@@ -347,7 +347,7 @@ Properties:
     regression problem, which finds the number of nonzero entries in a vector.
 
 -   Unlike ridge regression, there is no closed-form solution.
-    Since $|\beta_k|$ does not have a derivative, it was a more difficult 
+    Since $|\beta_j|$ does not have a derivative, it was a more difficult 
     iterative problem than many other regression functions. However, now there
     are several algorithms to estimate it.
 
@@ -356,31 +356,31 @@ Properties:
 #### Mixture Models
 
 This is a "gold standard" for sparse Bayesian estimation.
-It directly represents sparsity with a point mass on $\beta_k$.
+It directly represents sparsity with a point mass on $\beta_j$.
 The prior is a two-component mixture of normal distributions
 $$
 \begin{aligned}[t]
-\beta_k | \lambda_k, c, \epsilon  &\sim \lambda_k N(0, c^2) + (1 - \lambda_k) N(0, \epsilon^2) \\
-\lambda_k &\sim \dbern(\pi), 
+\beta_j | \lambda_j, c, \epsilon  &\sim \lambda_j \dnorm(0, c) + (1 - \lambda_j) \dnorm(0, \epsilon) \\
+\lambda_j &\sim \dbernoulli(\pi), 
 \end{aligned}
 $$
-for $k = 1, \dots, K$, and $\epsilon << c$.
-The indicator variable $\lambda_{k} \in \{0, 1\}$ denotes whether $\beta_k$ is close to zero; $\lambda_k = 0$ means that the coefficient came from the spike, and $\lambda_k = 1$ means that the coefficient came from the slab.
+for $j = 1, \dots, p$, and $\epsilon << c$.
+The indicator variable $\lambda_{j} \in \{0, 1\}$ denotes whether $\beta_j$ is close to zero; $\lambda_j = 0$ means that the coefficient came from the spike, and $\lambda_j = 1$ means that the coefficient came from the slab.
 The value of $\epsilon$ can be either 0, implying a delta spike at 0, or $\epsilon > 0$, but small. 
 The values of $c$ and $\pi$ need to be chosen or assigned priors.
 
 If $\epsilon = 0$, then
 $$
 \begin{aligned}
-\beta_k | \lambda_k, c &\sim \dnorm(0, c^2 \lambda^2_k), \\
-\lambda_k &\sim \dbern(\pi)
+\beta_j | \lambda_j, c &\sim \dnorm(0, c \lambda_j), \\
+\lambda_j &\sim \dbernoulli(\pi)
 \end{aligned}
 $$
 The shrinkage parameter only takes two values,
 $$
 \kappa = \begin{cases} 
-1 & \lambda_k = 0 \\
-\frac{1}{1 + n \sigma^{-2} s^2_k c^2} & \lambda_k = 1
+1 & \lambda_j = 0 \\
+\frac{1}{1 + n \sigma^{-2} s^2_j c^2} & \lambda_j = 1
 \end{cases}
 $$
 As $c \to \infty$, then $\kappa = \{0, 1\}$,
@@ -391,7 +391,7 @@ spike-and-slab prior [@MitchellBeauchamp1988a, @GeorgeMcCulloch1993a, @IshwaranR
 which is a prior that is a discrete mixture of a point mass at 0 and a
 non-informative distribution.
 
-The posterior distribution of $w$ is the probability that $\beta_k \neq 0$, and the conditional posterior distribution $p(\beta_k | y, w = 1)$ is the distribution of $\beta_k$ given that $\beta_k \neq 0$.
+The posterior probability that $\lambda_j = 1$ is the probability that $\beta_j \neq 0$, and the conditional posterior distribution $p(\beta_j | \vec{y}, \lambda_j = 1)$ is the distribution of $\beta_j$ given that $\beta_j \neq 0$.
 
 See the R package **[spikeslab](https://cran.r-project.org/package=spikeslab)** and the accompanying article [@IshwaranKogalurRao2010a] for an implementation and review of spike-and-slab regressions.
 
@@ -399,23 +399,23 @@ See the R package **[spikeslab](https://cran.r-project.org/package=spikeslab)** 
 
 
 
-Similarly, the $\beta$ that minimize the $\ell_1$ norm also maximize the probability of random variables iid from the Laplace distribution, $\dlaplace(\beta_k | 0, 1 / \lambda)$.
+Similarly, the $\vec{\beta}$ that minimize the $\ell_1$ norm also maximize the probability of random variables iid from the Laplace distribution, $\dlaplace(\beta_j | 0, 1 / \lambda)$.
 $$
 \begin{aligned}
-\arg \max_{\beta} \dlaplace(\beta | 0, 1 / \lambda) &= \arg \max_{\beta} \left(\frac{\lambda}{2}\right)^{K} \prod_{k = 1}^{K} \exp\left(- \lambda |0 -
-\beta_k| \right) \\
-&= \arg \max_{\beta} \sum_{k = 1}^{K} - \lambda |\beta_k| \\
-&= \arg \min_{\beta} \lambda \sum_{k = 1}^K |\beta_k| .
+\argmax_{\vec{\beta}} \dlaplace(\vec{\beta} | 0, 1 / \lambda) &= \argmax_{\vec{\beta}} \left(\frac{\lambda}{2}\right)^{p} \prod_{j = 1}^{p} \exp\left(- \lambda |0 -
+\beta_j| \right) \\
+&= \argmax_{\vec{\beta}} \sum_{j = 1}^{p} - \lambda |\beta_j| \\
+&= \argmin_{\vec{\beta}} \lambda \sum_{j = 1}^{p} |\beta_j| .
 \end{aligned}
 $$
 Thus lasso regression can be thought of as a MAP estimator of the model,
 $$
 \begin{aligned}[t]
-y_i &\sim \dnorm(\alpha + x' \beta, \sigma) , \\
-\beta_k &\sim \dlaplace(0, 1 / \lambda) .
+y_i &\sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma) , \\
+\beta_j &\sim \dlaplace(0, 1 / \lambda) .
 \end{aligned}
 $$
-The only difference in the lasso is the penalty term, which uses an absolute value penalty for $\beta_k$.
+The only difference in the lasso is the penalty term, which uses an absolute value penalty for $\beta_j$.
 That term corresponds to a sum of log densities of i.i.d. double exponential (Laplace) distributions.
 The double exponential distribution density is similar to a normal distribution,
 $$
@@ -423,7 +423,7 @@ $$
 $$
 So the LASSO penalty is equivalent to the log density of a double exponential distribution with location $0$, and scale $1 / \lambda$.
 $$
-\beta_k \sim \dlaplace(0, \tau)
+\beta_j \sim \dlaplace(0, 1 / \lambda)
 $$
 
 #### Horseshoe Prior
@@ -431,19 +431,19 @@ $$
 The Horseshoe prior is defined solely in terms of a global-local mixture.
 $$
 \begin{aligned}
-\beta_k | \tau, \lambda &\sim \dnorm(0, \tau \lambda_k) \\
-\lambda_k &\sim \dhalfcauchy(0, 1) \\
+\beta_j | \tau, \lambda &\sim \dnorm(0, \tau \lambda_j) \\
+\lambda_j &\sim \dhalfcauchy(0, 1) \\
 \tau &\sim \dhalfcauchy(0, \tau_0)
 \end{aligned}
 $$
-The heavy-tailed Cauchy prior on $\lambda_k$ allows individual coefficients to offset the global shrinkage, $\tau$, and take large values with little shrinkage.
+The heavy-tailed Cauchy prior on $\lambda_j$ allows individual coefficients to offset the global shrinkage, $\tau$, and take large values with little shrinkage.
 However, the horseshoe prior has computational issues.
 The heavy-tails can produce a posterior which does not sufficiently identify large slope coefficients, making it hard to sample.
 In HMC-NUTS, these issues will reveal themselves as divergences and often require increasing the value of `adapt` or increasing the value of the `treedepth`.
 
-The hierarchical shrinkage prior replaces the half-Cauchy prior on $\lambda_k$ with a half-Student-t distribution with degrees of freedom $\nu$.
+The hierarchical shrinkage prior replaces the half-Cauchy prior on $\lambda_j$ with a half-Student-t distribution with degrees of freedom $\nu$.
 $$
-\lambda_k \sim \dhalft(\nu, 0, 1)
+\lambda_j \sim \dhalft(\nu, 0, 1)
 $$
 The $\nu$ parameter is generally not estimated and fixed to a low value, with $\nu = 4$ being suggested.
 The problem with estimating the horseshoe prior is that the wide tails of the Cauchy prior produced a posterior distribution with problematic geometry that was hard to sample.
@@ -454,39 +454,39 @@ horseshoe prior was designed to avoid.
 The regularized horseshoe prior (or Finnish horseshoe prior) is defined as
 $$
 \begin{aligned}
-\beta_k | \tau, \lambda &\sim \dnorm(0, \tau \tilde{\lambda}_k) \\
-\tilde{\lambda}_k &= \frac{c \lambda}{\sqrt{c^2 + \tau^2 \lambda^2}} \\
-\lambda_k &\sim \dhalfcauchy(1) \\
-c^2 &\sim \invgamma(d_{\text{slab}} / 2, d_{\text{slab}} s_{\text{slab}}^2 / 2) \\
-\tau &\sim \dhalfcauchy(0, \tau_0^2)
+\beta_j | \tau, \lambda &\sim \dnorm(0, \tau \tilde{\lambda}_j) \\
+\tilde{\lambda}_j &= \frac{c \lambda_j}{\sqrt{c^2 + \tau^2 \lambda_j^2}} \\
+\lambda_j &\sim \dhalfcauchy(0, 1) \\
+c^2 &\sim \dinvgamma(d_{\mathrm{slab}} / 2, d_{\mathrm{slab}} s_{\mathrm{slab}}^2 / 2) \\
+\tau &\sim \dhalfcauchy(0, \tau_0)
 \end{aligned}
 $$
-Where $d_{\text{slab}}$ is the degrees of freedom for the slab, and $s_{\text{slab}}$ is the scale of the slab.
-For defaults `rstanarm` uses $d_{\text{slab}} = 4$ and $s_{\text{slab}} = 2.5$.
+Where $d_{\mathrm{slab}}$ is the degrees of freedom for the slab, and $s_{\mathrm{slab}}$ is the scale of the slab.
+For defaults `rstanarm` uses $d_{\mathrm{slab}} = 4$ and $s_{\mathrm{slab}} = 2.5$.
 Like using a Student-t distribution, this regularizes the posterior distribution of a Horseshoe prior.
 However, it is less problematic than using the Student-t distribution because it shrinks large coefficients less.
 
 The value of $\tau$ and the choice of its hyper-parameter has a big influence on the sparsity of the coefficients.
 
 @PiironenVehtari2017a treat the prior on $\tau$ as the implied prior on the number of effective parameters.
-The shrinkage can be understood as its influence on the number of effective parameters, $m_{eff}$,
+The shrinkage can be understood as its influence on the number of effective parameters, $m_{\mathrm{eff}}$,
 $$
-m_{\text{eff}} = \sum_{j = 1}^K (1 - \kappa_j) .
+m_{\mathrm{eff}} = \sum_{j = 1}^p (1 - \kappa_j) .
 $$
 This is a measure of effective model size.
 
-@PiironenVehtari2017a show that for a given $n$ (data standard deviation), $\tau$, $\lambda_k$, and $\sigma$, the mean and variance of $m_{eff}$ 
+@PiironenVehtari2017a show that for a given $n$ (data standard deviation), $\tau$, $\lambda_j$, and $\sigma$, the mean and variance of $m_{\mathrm{eff}}$ 
 $$
 \begin{aligned}[t]
-\E[m_{eff} | \tau, \sigma] &= \frac{\sigma^{-1} \tau \sqrt{n}}{1 + \sigma^{-1} \tau \sqrt{n}} K , \\
-\Var[m_{eff} | \tau, \sigma] &= \frac{\sigma^{-1} \tau \sqrt{n}}{2 (1 + \sigma^{-1} \tau \sqrt{n})^2} K .
+\E[m_{\mathrm{eff}} | \tau, \sigma] &= \frac{\sigma^{-1} \tau \sqrt{n}}{1 + \sigma^{-1} \tau \sqrt{n}} p , \\
+\var[m_{\mathrm{eff}} | \tau, \sigma] &= \frac{\sigma^{-1} \tau \sqrt{n}}{2 (1 + \sigma^{-1} \tau \sqrt{n})^2} p .
 \end{aligned}
 $$
 
-Given a prior guess about the sparsity $\beta$, a prior should be chosen such that it places mass near that guess.
-Let $k_0 \in [0, K]$ be the expected number of non-zero elements of $\beta$, then choose $\tau_0$ such that
+Given a prior guess about the sparsity $\vec{\beta}$, a prior should be chosen such that it places mass near that guess.
+Let $k_0 \in [0, p]$ be the expected number of non-zero elements of $\vec{\beta}$, then choose $\tau_0$ such that
 $$
-\tau_0 = \frac{k_0}{K - k_0}\frac{\sigma}{\sqrt{n}}
+\tau_0 = \frac{k_0}{p - k_0}\frac{\sigma}{\sqrt{n}}
 $$
 
 This prior depends on the expected sparsity of the solution, which depends on the problem. 
@@ -519,31 +519,31 @@ Perhaps a simpler model, e.g. lasso could be used to estimate $k_0$.
 
 
 
-Suppose that $X$ is a $n \times K$ matrix of predictors,
-and $y$ is a $n \times 1$ vector of outcomes.
-The conditional posterior for $\beta$ given $(X, y)$ is
+Suppose that $\mat{X}$ is a $n \times p$ matrix of predictors,
+and $\vec{y}$ is a $n \times 1$ vector of outcomes.
+The conditional posterior for $\vec{\beta}$ given $(\mat{X}, \vec{y})$ is
 $$
 \begin{aligned}[t]
-p(\beta | \Lambda, \tau, \sigma^2, D) &= \dnorm(\beta | \bar{\beta}, \Sigma), \\
-\bar{\beta} &= \tau^2 \Lambda (\tau^2 \Lambda + \sigma^2 (X'X)^{-1})^{-1} \hat{\beta}, \\
-\Sigma &= (\tau^{-2} \Lambda^{-1} + \frac{1}{\sigma^{2}} X'X)^{-1}, \\
-\Lambda &= \diag(\lambda_1^{2}, \dots, \lambda^{2}_D), \\
-\hat{\beta} &= (X'X)^{-1} X'y .
+p(\vec{\beta} | \mat{\Lambda}, \tau, \sigma^2, \mat{X}, \vec{y}) &= \dmvnorm(\vec{\beta} | \bar{\vec{\beta}}, \mat{\Sigma}), \\
+\bar{\vec{\beta}} &= \tau^2 \mat{\Lambda} (\tau^2 \mat{\Lambda} + \sigma^2 (\mat{X}\T \mat{X})^{-1})^{-1} \hat{\vec{\beta}}, \\
+\mat{\Sigma} &= (\tau^{-2} \mat{\Lambda}^{-1} + \frac{1}{\sigma^{2}} \mat{X}\T \mat{X})^{-1}, \\
+\mat{\Lambda} &= \diag(\lambda_1^{2}, \dots, \lambda^{2}_p), \\
+\hat{\vec{\beta}} &= (\mat{X}\T \mat{X})^{-1} \mat{X}\T \vec{y} .
 \end{aligned}
 $$
-If the predictors are uncorrelated with zero mean and variances $\Var(x_k) = s_k^2$, then
+If the predictors are uncorrelated with zero mean and variances $\var[x_j] = s_j^2$, then
 $$
-X'X \approx n \diag(s_1^2, \dots, s^2_K) ,
+\mat{X}\T \mat{X} \approx n \diag(s_1^2, \dots, s^2_p) ,
 $$
 and we can use the approximations,
 $$
-\bar{\beta}_k = (1 - \kappa_k) \hat{\beta}_k,  \\
-\kappa_k = \frac{1}{1 + n \sigma^{-2} \tau^2 s_k^2 \lambda_k^2} .
+\bar{\beta}_j = (1 - \kappa_j) \hat{\beta}_j,  \\
+\kappa_j = \frac{1}{1 + n \sigma^{-2} \tau^2 s_j^2 \lambda_j^2} .
 $$
-The value $\kappa_k$ is called the *shrinkage factor* for coefficient $\beta_k$.
-When $\kappa_k = 0$, then there is no shrinkage and the posterior coefficient is the same as the MLE solution, $\bar{\beta} = \hat{\beta}$.
-When $\kappa_k = 1$, then there is complete shrinkage and the posterior coefficient is zero, $\bar{\beta} = 0$.
-It also follows that $\bar{\beta} \to 0$ as $\tau \to 0$, and $\bar{\beta} \to \hat{\beta}$ as $\tau \to \infty$.
+The value $\kappa_j$ is called the *shrinkage factor* for coefficient $\beta_j$.
+When $\kappa_j = 0$, then there is no shrinkage and the posterior coefficient is the same as the MLE solution, $\bar{\vec{\beta}} = \hat{\vec{\beta}}$.
+When $\kappa_j = 1$, then there is complete shrinkage and the posterior coefficient is zero, $\bar{\vec{\beta}} = 0$.
+It also follows that $\bar{\vec{\beta}} \to 0$ as $\tau \to 0$, and $\bar{\vec{\beta}} \to \hat{\vec{\beta}}$ as $\tau \to \infty$.
 
 
 ``` r
@@ -557,35 +557,35 @@ shrinkage_factor <- function(n, sigma = 1, tau = 1, sd_x = 1, lambda = 1) {
 The value of $\tau$ and the choice of its hyper-parameter has a big influence on the sparsity of the coefficients.
 However, there are varying suggestions for how to set this. [@CarvalhoPolsonScott2009a,  @PolsonScott2011a, @PasKleijnVaart2014a].
 
-Shrinkage can be understood as its influence on the number of effective parameters, $m_{eff}$ [@PiironenVehtari2016a],
+Shrinkage can be understood as its influence on the number of effective parameters, $m_{\mathrm{eff}}$ [@PiironenVehtari2016a],
 $$
-m_{\text{eff}} = \sum_{j = 1}^K (1 - \kappa_j) .
+m_{\mathrm{eff}} = \sum_{j = 1}^p (1 - \kappa_j) .
 $$
 
 -  This is a measure of model complexity or model size
 
--  The values of $\kappa_i$ can be used for thresholding. Carvalho et al suggest
-   a decision rule of selecting variables where $\kappa_k < 1 / 2$.
+-  The values of $\kappa_j$ can be used for thresholding. Carvalho et al suggest
+   a decision rule of selecting variables where $\kappa_j < 1 / 2$.
 
 If the prior can be represented as a scale mixture of normal distributions,
-then the mean and variance of $m_{eff}$ are
+then the mean and variance of $m_{\mathrm{eff}}$ are
 $$
 \begin{aligned}[t]
-\E[m_{\text{eff}} | \tau, \sigma] &= \sum_{k = 1}^{K} \frac{a_k}{1 + a_k} , \\
-\Var[m_{\text{eff}} | \tau, \sigma] &= \sum_{k = 1}^{K} \frac{a_k}{2 \left(1 + a_k \right)^2} .
+\E[m_{\mathrm{eff}} | \tau, \sigma] &= \sum_{j = 1}^{p} \frac{a_j}{1 + a_j} , \\
+\var[m_{\mathrm{eff}} | \tau, \sigma] &= \sum_{j = 1}^{p} \frac{a_j}{2 \left(1 + a_j \right)^2} .
 \end{aligned}
 $$
-where $a_k = \sigma^{-1} \tau \sqrt{n} s_k$ [@PiironenVehtari2017a].
+where $a_j = \sigma^{-1} \tau \sqrt{n} s_j$ [@PiironenVehtari2017a].
 
 The prior should be chosen so that the prior mass is located near 
 $$
-\tau_0 = \frac{k_0}{K - k_0}\frac{\sigma}{\sqrt{n}} .
+\tau_0 = \frac{k_0}{p - k_0}\frac{\sigma}{\sqrt{n}} .
 $$
 where $k_0$ is a guess as to the number of non-zero coefficients.
 Note that the choice of $\tau$ must scale with the observation noise $\sigma$ and the number of observations $n$.
 
-Calculate the shrinkage factor $\kappa_k$ given $n$, $\sigma$, $\tau$, 
-$sd_x$, and $\lambda_k$.
+Calculate the shrinkage factor $\kappa_j$ given $n$, $\sigma$, $\tau$, 
+$sd_x$, and $\lambda_j$.
 
 ``` r
 shrinkage_factor <- function(n, lambda = 1, tau = 1, sigma = 1, sd_x = 1) {
@@ -739,7 +739,7 @@ get_glmnet_coef <- function(x) {
 ```
 
 OLS, lasso, and ridge point estimates.
-Coefficients are ordered in descending value of $|\hat{\beta}_{OLS}|$.
+Coefficients are ordered in descending value of $|\hat{\vec{\beta}}_{\mathrm{OLS}}|$.
 
 ``` r
 bind_rows(
@@ -963,6 +963,6 @@ However, we can calculate the posterior distribution and then use a second step 
 
 -   HPD: select the combination of coefficients with the highest posterior density (BMA, spike-and-slab).
 -   MPD: select any variables where the median of the probability of inclusion is greater than 0.5 (BMA, spike-and-slab).
--   Ad hoc-rule for horseshoe prior: select if $\kappa_k < 0.5$ (Datta and Ghosh). This is the equivalent of the MPD rule.
+-   Ad hoc-rule for horseshoe prior: select if $\kappa_j < 0.5$ (Datta and Ghosh). This is the equivalent of the MPD rule.
 -   Decision problem: e.g. projpred, and Hahn and Carvalho.
 

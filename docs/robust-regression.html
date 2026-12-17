@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="robust-regression" class="section level1 hasAnchor" number="15">
 <h1><span class="header-section-number">15</span> Robust Regression<a href="robust-regression.html#robust-regression" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -657,7 +661,7 @@ The regression line would need to move less to incorporate those observations si
 <h2><span class="header-section-number">15.2</span> Student-t distribution<a href="robust-regression.html#student-t-distribution" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>The most commonly used Bayesian model for robust regression is a linear regression with independent Student-<span class="math inline">\(t\)</span> errors <span class="citation">(Geweke 1993; Gelman, Carlin, et al. 2013, Ch. 17)</span>:
 <span class="math display">\[y_i \sim \dt\left(\nu, \mu_i, \sigma \right)\]</span>
-where <span class="math inline">\(\nu \in \R^{+}\)</span> is a degrees of freedom parameter, <span class="math inline">\(\mu_i \in \R\)</span> are observation specific locations often modeled with a regression, and <span class="math inline">\(\sigma \in R^{+}\)</span> is
+where <span class="math inline">\(\nu \in \RealPos\)</span> is a degrees of freedom parameter, <span class="math inline">\(\mu_i \in \R\)</span> are observation specific locations often modeled with a regression, and <span class="math inline">\(\sigma \in \RealPos\)</span> is
 the scale parameter.</p>
 <p>Note that as <span class="math inline">\(\nu \to \infty\)</span>, this model approaches an independent normal model, since
 the Student-t distribution asymptotically approaches the normal distribution as the degrees of freedom increases.
@@ -735,8 +739,8 @@ generated quantities {
 scale-mixture of normal distributions, where the inverse-variances (precisions) follow
 a Gamma distribution,
 <span class="math display">\[\begin{aligned}[t]
-y_i &amp;\sim \dnorm\left(\mu_i, \omega^2 \lambda_i^2 \right) \\
-\lambda^{-2} &amp;\sim \dgamma\left(\nu / 2, \nu / 2\right)
+y_i &amp;\sim \dnorm\left(\mu_i, \omega \lambda_i \right) \\
+\lambda_i^{-2} &amp;\sim \dgamma\left(\nu / 2, \nu / 2\right)
 \end{aligned}\]</span>
 The scale mixture distribution of normal parameterization of the Student t distribution is useful for computational reasons.
 A Stan model that implements this scale mixture of normal distribution representation of the Student-t distribution is <code>lm_student_t_2.stan</code>:</p>
@@ -810,7 +814,7 @@ generated quantities {
 </pre>
 <p>The variance of the Student-t distribution is a function of the scale and the degree-of-freedom parameters.
 Suppose <span class="math inline">\(X \sim \dt(\nu, \mu, \sigma)\)</span>, then
-<span class="math display">\[\Var(X) = \frac{\nu}{\nu - 2} \sigma^2.\]</span>
+<span class="math display">\[\var[X] = \frac{\nu}{\nu - 2} \sigma^2.\]</span>
 So variance of data can be fit better by <em>either</em> increasing <span class="math inline">\(\nu\)</span> or increasing the scale <span class="math inline">\(\sigma\)</span>.
 This will create posterior correlations between the parameters, and make it more difficult to sample the posterior distribution.
 We can reparameterize the model to make <span class="math inline">\(\sigma\)</span> and <span class="math inline">\(\nu\)</span> less correlated by multiplying the scale by a function of the degrees of freedom.
@@ -818,7 +822,7 @@ We can reparameterize the model to make <span class="math inline">\(\sigma\)</sp
 y_i \sim \dt\left(\nu, \mu_i, \sigma \sqrt{\frac{\nu - 2}{\nu}} \right)
 \end{aligned}\]</span>
 In this model, changing the value of <span class="math inline">\(\nu\)</span> has no effect on the variance of <span class="math inline">\(y\)</span>, since
-<span class="math display">\[\Var(y_i) = \frac{\nu}{\nu - 2} \sigma^2 \frac{\nu - 2}{\nu} = \sigma^2 .\]</span></p>
+<span class="math display">\[\var[y_i] = \frac{\nu}{\nu - 2} \sigma^2 \frac{\nu - 2}{\nu} = \sigma^2 .\]</span></p>
 <div id="examples-2" class="section level3 hasAnchor" number="15.2.1">
 <h3><span class="header-section-number">15.2.1</span> Examples<a href="robust-regression.html#examples-2" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>The data examples <code>income_ineq</code>, <code>unionization</code>, and <code>econ_growth</code> in the
@@ -928,8 +932,8 @@ associated <strong>jrnold.bayes.notes</strong> package have known outliers.</p>
 For the link-function the robit uses the CDF of the Student-t distribution with <span class="math inline">\(\nu\)</span> degrees of freedom.
 <span class="math display">\[\begin{aligned}[t]
 y_i &amp;\sim \dBinom \left(n_i, \pi_i \right) \\
-\pi_i &amp;= \int_{-\infty}^{\eta_i} \mathsf{StudentT}(x | \nu, 0, \sqrt{(\nu - 2)/ \nu}) dx \\
-\eta_i &amp;= \alpha + X \beta
+\pi_i &amp;= \int_{-\infty}^{\eta_i} \dt(x | \nu, 0, \sqrt{(\nu - 2)/ \nu}) \, \dd x \\
+\eta_i &amp;= \alpha + \vec{x}_i\T \vec{\beta}
 \end{aligned}\]</span>
 Since the variance of a random variable distributed Student-<span class="math inline">\(t\)</span> is <span class="math inline">\(\nu / (\nu - 2)\)</span>, the scale fixes the variance of the distribution at 1.
 Fixing the variance of the Student-<span class="math inline">\(t\)</span> distribution is not necessary if <span class="math inline">\(\nu\)</span> is fixed, but is necessary if <span class="math inline">\(\nu\)</span> were modeled as a parameter.
@@ -939,19 +943,19 @@ The degrees of freedom <span class="math inline">\(\nu\)</span> is either fixed 
 <h2><span class="header-section-number">15.4</span> Quantile regression<a href="robust-regression.html#quantile-regression" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>A different form of robust regression and one that often serves a different purpose is quantile regression.</p>
 <p><a href="https://en.wikipedia.org/wiki/Least_absolute_deviations">Least absolute deviation</a> (LAD) regression minimizes the following objective function,
-<span class="math display">\[\hat{\beta}_{LAD} = \arg \min_{\beta} \sum | y_i - \alpha - X \beta | .\]</span>
+<span class="math display">\[\hat{\vec{\beta}}_{\mathrm{LAD}} = \argmin_{\vec{\beta}} \sum_{i = 1}^{n} | y_i - \alpha - \vec{x}_i\T \vec{\beta} | .\]</span>
 The Bayesian analog is the <a href="https://en.wikipedia.org/wiki/Laplace_distribution">Laplace distribution</a>,
 <span class="math display">\[\dlaplace(x | \mu, \sigma) = \frac{1}{2 \sigma} \exp \left( - \frac{|x - \mu|}{\sigma} \right) .\]</span>
 The Laplace distribution is analogous to least absolute deviations because the kernel of the distribution is <span class="math inline">\(|x - \mu|\)</span>, so maximizing the likelihood will also minimize the least absolute distances.</p>
 <p>Thus, a linear regression with Laplace errors is analogous to a median regression.
 <span class="math display">\[\begin{aligned}[t]
-y_i &amp;\sim \dlaplace\left( \alpha + X \beta, \sigma \right)
+y_i &amp;\sim \dlaplace\left( \alpha + \vec{x}_i\T \vec{\beta}, \sigma \right)
 \end{aligned}\]</span>
 This can be generalized to other quantiles using the asymmetric Laplace distribution <span class="citation">Yu and Zhang (2005)</span>.</p>
 <div id="questions-3" class="section level3 hasAnchor" number="15.4.1">
 <h3><span class="header-section-number">15.4.1</span> Questions<a href="robust-regression.html#questions-3" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <ol style="list-style-type: decimal">
-<li><p>OLS is a model of the conditional mean <span class="math inline">\(E(y | x)\)</span>. A linear model with
+<li><p>OLS is a model of the conditional mean <span class="math inline">\(\E[y \mid x]\)</span>. A linear model with
 normal errors is a model of the outcomes <span class="math inline">\(p(y | x)\)</span>. How would you estimate
 the conditional mean, median, and quantile functions from the linear-normal
 model? What role would quantile regression play? Hint: See <span class="citation">Benoit and Poel (2017, sec. 3.4)</span>.</p></li>

@@ -73,7 +73,7 @@ The most commonly used Bayesian model for robust regression is a linear regressi
 $$
 y_i \sim \dt\left(\nu, \mu_i, \sigma \right)
 $$
-where $\nu \in \R^{+}$ is a degrees of freedom parameter, $\mu_i \in \R$ are observation specific locations often modeled with a regression, and $\sigma \in R^{+}$ is
+where $\nu \in \RealPos$ is a degrees of freedom parameter, $\mu_i \in \R$ are observation specific locations often modeled with a regression, and $\sigma \in \RealPos$ is
 the scale parameter.
 
 Note that as $\nu \to \infty$, this model approaches an independent normal model, since
@@ -109,8 +109,8 @@ scale-mixture of normal distributions, where the inverse-variances (precisions) 
 a Gamma distribution,
 $$
 \begin{aligned}[t]
-y_i &\sim \dnorm\left(\mu_i, \omega^2 \lambda_i^2 \right) \\
-\lambda^{-2} &\sim \dgamma\left(\nu / 2, \nu / 2\right)
+y_i &\sim \dnorm\left(\mu_i, \omega \lambda_i \right) \\
+\lambda_i^{-2} &\sim \dgamma\left(\nu / 2, \nu / 2\right)
 \end{aligned}
 $$
 The scale mixture distribution of normal parameterization of the Student t distribution is useful for computational reasons.
@@ -122,7 +122,7 @@ print_stanmodel("stan/lm_student_t_2.stan")
 The variance of the Student-t distribution is a function of the scale and the degree-of-freedom parameters. 
 Suppose $X \sim \dt(\nu, \mu, \sigma)$, then
 $$
-\Var(X) = \frac{\nu}{\nu - 2} \sigma^2.
+\var[X] = \frac{\nu}{\nu - 2} \sigma^2.
 $$
 So variance of data can be fit better by *either* increasing $\nu$ or increasing the scale $\sigma$.
 This will create posterior correlations between the parameters, and make it more difficult to sample the posterior distribution.
@@ -134,7 +134,7 @@ y_i \sim \dt\left(\nu, \mu_i, \sigma \sqrt{\frac{\nu - 2}{\nu}} \right)
 $$
 In this model, changing the value of $\nu$ has no effect on the variance of $y$, since
 $$
-\Var(y_i) = \frac{\nu}{\nu - 2} \sigma^2 \frac{\nu - 2}{\nu} = \sigma^2 .
+\var[y_i] = \frac{\nu}{\nu - 2} \sigma^2 \frac{\nu - 2}{\nu} = \sigma^2 .
 $$
 
 ### Examples
@@ -278,8 +278,8 @@ For the link-function the robit uses the CDF of the Student-t distribution with 
 $$
 \begin{aligned}[t]
 y_i &\sim \dBinom \left(n_i, \pi_i \right) \\
-\pi_i &= \int_{-\infty}^{\eta_i} \mathsf{StudentT}(x | \nu, 0, \sqrt{(\nu - 2)/ \nu}) dx \\
-\eta_i &= \alpha + X \beta
+\pi_i &= \int_{-\infty}^{\eta_i} \dt(x | \nu, 0, \sqrt{(\nu - 2)/ \nu}) \, \dd x \\
+\eta_i &= \alpha + \vec{x}_i\T \vec{\beta}
 \end{aligned}
 $$
 Since the variance of a random variable distributed Student-$t$ is $\nu / (\nu - 2)$, the scale fixes the variance of the distribution at 1.
@@ -292,7 +292,7 @@ A different form of robust regression and one that often serves a different purp
 
 [Least absolute deviation](https://en.wikipedia.org/wiki/Least_absolute_deviations) (LAD) regression minimizes the following objective function,
 $$
-\hat{\beta}_{LAD} = \arg \min_{\beta} \sum | y_i - \alpha - X \beta | .
+\hat{\vec{\beta}}_{\mathrm{LAD}} = \argmin_{\vec{\beta}} \sum_{i = 1}^{n} | y_i - \alpha - \vec{x}_i\T \vec{\beta} | .
 $$
 The Bayesian analog is the [Laplace distribution](https://en.wikipedia.org/wiki/Laplace_distribution),
 $$
@@ -303,14 +303,14 @@ The Laplace distribution is analogous to least absolute deviations because the k
 Thus, a linear regression with Laplace errors is analogous to a median regression.
 $$
 \begin{aligned}[t]
-y_i &\sim \dlaplace\left( \alpha + X \beta, \sigma \right)
+y_i &\sim \dlaplace\left( \alpha + \vec{x}_i\T \vec{\beta}, \sigma \right)
 \end{aligned}
 $$
 This can be generalized to other quantiles using the asymmetric Laplace distribution [@BenoitPoel2017a, @YuZhang2005a].
 
 ### Questions
 
-1.  OLS is a model of the conditional mean $E(y | x)$. A linear model with
+1.  OLS is a model of the conditional mean $\E[y \mid x]$. A linear model with
     normal errors is a model of the outcomes $p(y | x)$. How would you estimate
     the conditional mean, median, and quantile functions from the linear-normal
     model? What role would quantile regression play? Hint: See @BenoitPoel2017a [Sec. 3.4].

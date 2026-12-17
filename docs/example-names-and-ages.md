@@ -15,7 +15,7 @@ Suppose I know your sex and name, can I guess your age?
 
 The probability of an age given a name and sex,
 $$
-P(\text{age} | \text{name}, \text{sex}) \propto P(\text{name} | \text{age}, \text{sex}) P(\text{age} | \text{sex})
+p(\text{age} \mid \text{name}, \text{sex}) \propto p(\text{name} \mid \text{age}, \text{sex}) p(\text{age} \mid \text{sex})
 $$
 
 ## Data Wrangling
@@ -173,7 +173,7 @@ glimpse(babynames)
 #> $ prop <dbl> 0.07238, 0.02668, 0.02052, 0.01987, 0.01789, 0.01617, 0.01508, 0.…
 ```
 
-The column `prop` is the proportion of people of that gender with that name born in each year, $P(\text{name} | \text{age}, \text{sex})$.
+The column `prop` is the proportion of people of that gender with that name born in each year, $p(\text{name} \mid \text{age}, \text{sex})$.
 
 
 ``` r
@@ -210,8 +210,8 @@ baby_names <- bind_rows(baby_names, babynames_other)
 Consider someone with the name of "Emma" and sex is "female".
 What is the posterior distribution of their age,
 $$
-p(\text{age} | \text{name} = \text{"Emma"}, \text{sex} = \text{"F"}) \propto
-p(\text{name} = \text{"Emma"} | \text{age}, \text{sex} = \text{"F"}) p(\text{age} | \text{sex} = \text{"F"}) .
+p(\text{age} \mid \text{name} = \text{"Emma"}, \text{sex} = \text{"F"}) \propto
+p(\text{name} = \text{"Emma"} \mid \text{age}, \text{sex} = \text{"F"}) p(\text{age} \mid \text{sex} = \text{"F"}) .
 $$
 
 
@@ -257,7 +257,7 @@ posterior <-
          post = post / sum(post))
 ```
 
-Let's plot the prior ($P(age)$), likelihood ($P(name | age)$),  and posterior ($P(age | name)$).
+Let's plot the prior ($p(\text{age})$), likelihood ($p(\text{name} \mid \text{age})$),  and posterior ($p(\text{age} \mid \text{name})$).
 
 
 ``` r
@@ -277,10 +277,10 @@ posterior %>%
 
 <img src="example-names-and-ages_files/figure-html/plot_posterior-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
-Alternatively, instead of calculating $p(age | name, sex)$ from Bayes' Theorem,
+Alternatively, instead of calculating $p(\text{age} \mid \text{name}, \text{sex})$ from Bayes' Theorem,
 we can calculate it directly from the joint distribution of name, age, and sex.
 $$
-p(age | name, sex) = p(age, name, sex) / p(name, sex)
+p(\text{age} \mid \text{name}, \text{sex}) = p(\text{age}, \text{name}, \text{sex}) / p(\text{name}, \text{sex})
 $$
 
 
@@ -297,7 +297,7 @@ baby_names_joint <- baby_names %>%
   mutate(prop = n_alive / sum(n_alive))
 ```
 
-Calculate $p(name, sex)$ by summing the probabilities of all
+Calculate $p(\text{name}, \text{sex})$ by summing the probabilities of all
 values of age.
 
 
@@ -315,7 +315,7 @@ p_name_sex <- baby_names_joint %>%
 
 Calculate,
 $$
-p(\text{age} | \text{name}, \text{sex}) = \frac{p(\text{age}, \text{name}, \text{sex})}{p(\text{name}, \text{sex})}
+p(\text{age} \mid \text{name}, \text{sex}) = \frac{p(\text{age}, \text{name}, \text{sex})}{p(\text{name}, \text{sex})}
 $$
 
 
@@ -354,7 +354,7 @@ inner_join(baby_names_joint,
     #> 1 Shyah     1
     ```
 
-1.  How would you calculate $p(age | name)$ if you don't know the sex of the individual?
+1.  How would you calculate $p(\text{age} \mid \text{name})$ if you don't know the sex of the individual?
 
 ### References
 

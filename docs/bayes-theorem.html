@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="bayes-theorem" class="section level1 hasAnchor" number="2">
 <h1><span class="header-section-number">2</span> Bayes Theorem<a href="bayes-theorem.html#bayes-theorem" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -633,14 +637,14 @@ div.csl-indent {
 <div id="introduction-to-bayes-theorem" class="section level2 hasAnchor" number="2.1">
 <h2><span class="header-section-number">2.1</span> Introduction to Bayes’ Theorem<a href="bayes-theorem.html#introduction-to-bayes-theorem" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>For events, <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>,
-<span class="math display">\[\underbrace{\Pr(A | B)}_{\text{posterior}} = \frac{\overbrace{\Pr(B | A)}^{\text{likelihood}} \overbrace{\Pr(A)}^{\text{prior}}}{\underbrace{\Pr(B)}_{\text{marginal likelihood}}},\]</span>
-where <span class="math inline">\(\Pr(B) \neq 0\)</span>.</p>
+<span class="math display">\[\underbrace{\Pr[A \mid B]}_{\text{posterior}} = \frac{\overbrace{\Pr[B \mid A]}^{\text{likelihood}} \overbrace{\Pr[A]}^{\text{prior}}}{\underbrace{\Pr[B]}_{\text{marginal likelihood}}},\]</span>
+where <span class="math inline">\(\Pr[B] \neq 0\)</span>.</p>
 <p>For discrete random variables <span class="math inline">\(X\)</span> which takes values in the set <span class="math inline">\(\mathcal{X}\)</span> and <span class="math inline">\(Y\)</span> which takes values in the set <span class="math inline">\(\mathcal{Y}\)</span>,
 Bayes’ Theorem can be written as,
 <span class="math display">\[p_{X|Y}(X = x|Y = y) = \frac{p_{Y|X}(Y = y|X = x) p_X(X = x)}{p_Y(Y = y)} = \frac{p_{Y|X}(Y = y|X = x) p_X(X = x)}{\sum_{x \in \mathcal{X}} p_{Y|X}(Y = y|X = x) p_X(X = x)}\]</span></p>
 <p>For continuous random variables <span class="math inline">\(X\)</span> with support <span class="math inline">\(\mathcal{X}\)</span> and <span class="math inline">\(Y\)</span> with support <span class="math inline">\(\mathcal{Y}\)</span>,
 Bayes’ Theorem can be written as,
-<span class="math display">\[p_{X|Y}(x|Y = y) = \frac{p_{Y|X = x}(y) p_X(x)}{p_Y(y)} = \frac{p_{Y|X = x}(y) p_X(x)}{\int_{x \in \mathcal{X}} p_{Y|X = x}(y) p_X(x) dx}\]</span>
+<span class="math display">\[p_{X|Y}(x|Y = y) = \frac{p_{Y|X = x}(y) p_X(x)}{p_Y(y)} = \frac{p_{Y|X = x}(y) p_X(x)}{\int_{x \in \mathcal{X}} p_{Y|X = x}(y) p_X(x) \, \dd x}\]</span>
 Though there are deeper differences between discrete and continuous probability theory, the primary difference in the equations for Bayes’ Theorem with discrete or continuous random variables is whether summation or integration is used to calculate the marginal likelihood.</p>
 </div>
 <div id="examples" class="section level2 hasAnchor" number="2.2">
@@ -661,22 +665,22 @@ What is the probability that the cab is blue?</p>
 </blockquote>
 <p>Let <span class="math inline">\(H_B\)</span> (<span class="math inline">\(H_G\)</span>) be the event that a blue (green) cab committed the hit and run.
 Let <span class="math inline">\(W_B\)</span> (<span class="math inline">\(W_G\)</span>) be the event that the witness reported that a blue (green) cab committed the hit and run.</p>
-<p>We are interested in <span class="math inline">\(\Pr(H_B | W_B)\)</span>, the probability that a blue cab committed the hit and run given that the witness reported a blue cab committing the hit and run.
-<span class="math display">\[\Pr(H_B | W_B) = \frac{\Pr(W_B | H_B) \Pr(H_B)}{\Pr(W_B)} = \frac{\Pr(W_B | H_B) \Pr(H_B)}{\Pr(W_B | H_B) \Pr(H_B) + \Pr(W_B | H_G) \Pr(H_G)}.\]</span></p>
+<p>We are interested in <span class="math inline">\(\Pr[H_B \mid W_B]\)</span>, the probability that a blue cab committed the hit and run given that the witness reported a blue cab committing the hit and run.
+<span class="math display">\[\Pr[H_B \mid W_B] = \frac{\Pr[W_B \mid H_B] \Pr[H_B]}{\Pr[W_B]} = \frac{\Pr[W_B \mid H_B] \Pr[H_B]}{\Pr[W_B \mid H_B] \Pr[H_B] + \Pr[W_B \mid H_G] \Pr[H_G]}.\]</span></p>
 <p>The prior probabilities of the color of the cab are the proportions of cabs in the city,
 <span class="math display">\[\begin{aligned}
-\Pr(H_B) &amp;= 0.15 ,\\
-\Pr(H_G) &amp;= 0.85 .
+\Pr[H_B] &amp;= 0.15 ,\\
+\Pr[H_G] &amp;= 0.85 .
 \end{aligned}\]</span></p>
 <p>The conditional probabilities are,
 <span class="math display">\[\begin{aligned}[t]
-p(W_B | H_B) &amp;= 0.8 , \\
-p(W_B | H_G) &amp;= 0.2 .
+\Pr[W_B \mid H_B] &amp;= 0.8 , \\
+\Pr[W_B \mid H_G] &amp;= 0.2 .
 \end{aligned}\]</span></p>
 <p>The marginal likelihood (model evidence) is the overall probability that a cab is reported to be blue.
 This considers both the probabilities that a witness reports that the cab is blue when it is blue and reports that it is blue when it is green.
 <span class="math display">\[\begin{aligned}[t]
-\Pr(W_B) = \Pr(W_B | H_B) \Pr(H_B) + \Pr(W_B | H_G) \Pr(H_G)
+\Pr[W_B] = \Pr[W_B \mid H_B] \Pr[H_B] + \Pr[W_B \mid H_G] \Pr[H_G]
 \end{aligned}\]</span></p>
 <p>To calculate the posterior distribution, put the prior and likelihoods into a table.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="bayes-theorem.html#cb2-1" tabindex="-1"></a>cabs <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
@@ -699,17 +703,17 @@ This considers both the probabilities that a witness reports that the cab is blu
 <li><p>Suppose that you know that all cabs in the city are blue or green, but you don’t know the proportions of them.
 You use the <a href="https://en.wikipedia.org/wiki/Principle_of_indifference">principle of indifference</a> to assign prior probabilities of,
 <span class="math display">\[\begin{aligned}[t]
-p(H_B) = p(H_G) = 0.5 .
+\Pr[H_B] = \Pr[H_G] = 0.5 .
 \end{aligned}\]</span>
 Suppose the witness reports that a blue cab hit the citizen, what is the probability that the cab committing the hit and run was blue?</p></li>
 <li><p>A common answer to this question is “blue”. This mistake is often due to
-ignoring the prior probability of an event, and interpreting <span class="math inline">\(P(H_B | W_B) = P(W_B | H_B)\)</span>. This is called the <a href="https://en.wikipedia.org/wiki/Base_rate_fallacy">base-rate fallacy</a>.
+ignoring the prior probability of an event, and interpreting <span class="math inline">\(\Pr[H_B \mid W_B] = \Pr[W_B \mid H_B]\)</span>. This is called the <a href="https://en.wikipedia.org/wiki/Base_rate_fallacy">base-rate fallacy</a>.
 What prior does the base-rate fallacy correspond to?
-In other words, what prior is needed such that <span class="math inline">\(\Pr(H_B | W_B) = \Pr(W_B | H_B)\)</span>.</p></li>
-<li><p>Suppose that there was perfectly reliable video evidence of the hit and run, such that <span class="math inline">\(\Pr(W_B | H_B) = 1\)</span> and <span class="math inline">\(\Pr(W_B | H_G) = 0\)</span>.
+In other words, what prior is needed such that <span class="math inline">\(\Pr[H_B \mid W_B] = \Pr[W_B \mid H_B]\)</span>.</p></li>
+<li><p>Suppose that there was perfectly reliable video evidence of the hit and run, such that <span class="math inline">\(\Pr[W_B \mid H_B] = 1\)</span> and <span class="math inline">\(\Pr[W_B \mid H_G] = 0\)</span>.
 What is the probability that the cab committing the hit and run was blue?</p></li>
 <li><p>Suppose that the witness reports that the cab was “yellow”.
-You know that there are no yellow cabs in the city, thus <span class="math inline">\(\Pr(H_Y) = 0\)</span>.
+You know that there are no yellow cabs in the city, thus <span class="math inline">\(\Pr[H_Y] = 0\)</span>.
 What is the probability that the cab committing the hit and run was
 yellow, given that the witness reports it being yellow?
 What level of accuracy would you require from the witness such that
@@ -733,21 +737,21 @@ Let <span class="math inline">\(H\)</span> (<span class="math inline">\(\lnot H\
 Let <span class="math inline">\(D\)</span> (<span class="math inline">\(\lnot D\)</span>) be the result of a hypothesis test of <span class="math inline">\(H\)</span>.<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a></p>
 <p>Suppose that the test uses statistical significance level of <span class="math inline">\(\alpha = 0.05\)</span>.
 Since statistical significance controls the presence of type I error,
-<span class="math display">\[P(D | \lnot H) = \alpha = 0.05\]</span></p>
+<span class="math display">\[\Pr[D \mid \lnot H] = \alpha = 0.05\]</span></p>
 <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="bayes-theorem.html#cb4-1" tabindex="-1"></a>alpha <span class="ot">&lt;-</span> <span class="fl">0.05</span></span></code></pre></div>
 <p>Suppose that the test uses a power level of <span class="math inline">\(\beta = 0.8\)</span>.
-Since power is <span class="math inline">\(1 - \Pr(\text{Type II error})\)</span>,
-<span class="math display">\[\Pr(D | H) = \beta = 0.8\]</span></p>
+Since power is <span class="math inline">\(1 - \Pr[\text{Type II error}]\)</span>,
+<span class="math display">\[\Pr[D \mid H] = \beta = 0.8\]</span></p>
 <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="bayes-theorem.html#cb5-1" tabindex="-1"></a>beta <span class="ot">&lt;-</span> <span class="fl">0.8</span></span></code></pre></div>
-<p>Given that information, suppose that you observe <span class="math inline">\(D\)</span>. Can you calculate <span class="math inline">\(\Pr(H | D)\)</span>?</p>
+<p>Given that information, suppose that you observe <span class="math inline">\(D\)</span>. Can you calculate <span class="math inline">\(\Pr[H \mid D]\)</span>?</p>
 <p>No. By Bayes’ Theorem,
-<span class="math display">\[\Pr(H | D) = \frac{\Pr(D | H) \Pr(H)}{\Pr(D)}\]</span>
-We cannot calculate this because we do not know <span class="math inline">\(\Pr(H)\)</span>.</p>
+<span class="math display">\[\Pr[H \mid D] = \frac{\Pr[D \mid H] \Pr[H]}{\Pr[D]}\]</span>
+We cannot calculate this because we do not know <span class="math inline">\(\Pr[H]\)</span>.</p>
 <p>Suppose that a priori, many hypotheses are false.
-We will set <span class="math inline">\(\Pr(H)\)</span> to the following value, but will explore how the posterior changes with respect to different values of it.
-<span class="math display">\[\Pr(H) = 0.1 .\]</span></p>
+We will set <span class="math inline">\(\Pr[H]\)</span> to the following value, but will explore how the posterior changes with respect to different values of it.
+<span class="math display">\[\Pr[H] = 0.1 .\]</span></p>
 <p>With this information we can calculate
-<span class="math display">\[\Pr(H | D) = \frac{\Pr(D | H) \Pr(H)}{\Pr(D | H) \Pr(H) + \Pr(D | \lnot H) \Pr(\lnot H)}\]</span></p>
+<span class="math display">\[\Pr[H \mid D] = \frac{\Pr[D \mid H] \Pr[H]}{\Pr[D \mid H] \Pr[H] + \Pr[D \mid \lnot H] \Pr[\lnot H]}\]</span></p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="bayes-theorem.html#cb6-1" tabindex="-1"></a>p_theta <span class="ot">&lt;-</span> <span class="fl">0.1</span></span>
 <span id="cb6-2"><a href="bayes-theorem.html#cb6-2" tabindex="-1"></a>science <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
 <span id="cb6-3"><a href="bayes-theorem.html#cb6-3" tabindex="-1"></a>  <span class="sc">~</span> theta,     <span class="sc">~</span> x,       <span class="sc">~</span> prior, <span class="sc">~</span> likelihood,</span>
@@ -777,12 +781,12 @@ for the different cases of <code>x</code>:</p>
 <li><p><span class="math inline">\(p\)</span>-value hacking is a process by which a researcher ensures that their test has a statistically significant result. What term does this affect?</p></li>
 <li><p>Suppose a paper finds support for a novel and counter-intuitive theory. What parameter would that affect? Would it result in a higher or lower posterior probability?</p></li>
 <li><p>Suppose a paper conducts a test of a well-established theory. What parameter would that affect? Would it result in a higher or lower posterior probability?</p></li>
-<li><p>There are <a href="https://osf.io/preprints/psyarxiv/mky9j">some arguments</a> that the <span class="math inline">\(p\)</span>-value threshold should be reduced to <span class="math inline">\(\alpha = 0.005\)</span>. What is the posterior probability of <span class="math inline">\(\Pr(H | D)\)</span> in that case?</p></li>
-<li><p>Given the other parameters, what value of <span class="math inline">\(\alpha\)</span> would you need so that <span class="math inline">\(\Pr(H | D) \geq 0.95\)</span> ?</p></li>
-<li><p>Many studies are under-powered. For example, <a href="https://www.nature.com/articles/nrn3475">this paper</a> finds that empirically, many neuroscience experiments have powers of 8% to 31%. Suppose that the experiment has a power of 20%. What is the posterior probability <span class="math inline">\(\Pr(H | D)\)</span>?</p></li>
-<li><p>Given the other parameters, what value of <span class="math inline">\(\beta\)</span> would you need so that <span class="math inline">\(\Pr(H | D) \geq 0.95\)</span> ?</p></li>
-<li><p>Given the original parameters, how many times would you have to replicate a study to get <span class="math inline">\(P(H | D_1, \dots, D_k) \geq 0.95\)</span>?</p></li>
-<li><p>Suppose you run a study twice. Does <span class="math inline">\(P(H | D_1, \lnot D_2) = P(H | \lnot D_1, D_2)\)</span>? In other words, does the order in which evidence is received matter?</p></li>
+<li><p>There are <a href="https://osf.io/preprints/psyarxiv/mky9j">some arguments</a> that the <span class="math inline">\(p\)</span>-value threshold should be reduced to <span class="math inline">\(\alpha = 0.005\)</span>. What is the posterior probability of <span class="math inline">\(\Pr[H \mid D]\)</span> in that case?</p></li>
+<li><p>Given the other parameters, what value of <span class="math inline">\(\alpha\)</span> would you need so that <span class="math inline">\(\Pr[H \mid D] \geq 0.95\)</span> ?</p></li>
+<li><p>Many studies are under-powered. For example, <a href="https://www.nature.com/articles/nrn3475">this paper</a> finds that empirically, many neuroscience experiments have powers of 8% to 31%. Suppose that the experiment has a power of 20%. What is the posterior probability <span class="math inline">\(\Pr[H \mid D]\)</span>?</p></li>
+<li><p>Given the other parameters, what value of <span class="math inline">\(\beta\)</span> would you need so that <span class="math inline">\(\Pr[H \mid D] \geq 0.95\)</span> ?</p></li>
+<li><p>Given the original parameters, how many times would you have to replicate a study to get <span class="math inline">\(\Pr[H \mid D_1, \dots, D_k] \geq 0.95\)</span>?</p></li>
+<li><p>Suppose you run a study twice. Does <span class="math inline">\(\Pr[H \mid D_1, \lnot D_2] = \Pr[H \mid \lnot D_1, D_2]\)</span>? In other words, does the order in which evidence is received matter?</p></li>
 <li><p>A study produces a statistically significant result, with a <span class="math inline">\(p\)</span>-value of 0.01. The PI explains the results to the press saying that there is only a 1% chance that the findings are false. Is that interpretation of the p-value correct? If not, why not?</p></li>
 </ol>
 </div>

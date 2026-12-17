@@ -14,7 +14,7 @@
 
 In a few cases, the posterior distribution,
 $$
-p(\theta | y) = \frac{p(y | \theta) p(\theta)}{\int p(y | \theta') p(\theta') d\theta'},
+p(\theta | y) = \frac{p(y | \theta) p(\theta)}{\int p(y | \theta') p(\theta') \, \dd \theta'},
 $$
 has a [closed-form solution](https://en.wikipedia.org/wiki/Closed-form_expression) and can be calculated exactly.
 In those cases, the posterior distribution is calculated exactly, and more costly numerical approximation methods do not need to be used.
@@ -44,10 +44,10 @@ Also see [Distributions] for more information about probability distributions.
 
 ### Binomial-Beta
 
-Binomial distribution: If $N \in \Nats$ (number of trials), $\theta \in (0, 1)$ (success probability in each trial),
-then for $n \in \{0, \dots, N\}$,
+Binomial distribution: If $n \in \Nats$ (number of trials), $\theta \in (0, 1)$ (success probability in each trial),
+then for $y \in \{0, \dots, n\}$,
 $$
-\dBinom(n | N, \theta) = \binom{N}{n} \theta^{n} (1 - \theta)^{N - n} .
+\dBinom(y | n, \theta) = \binom{n}{y} \theta^{y} (1 - \theta)^{n - y} .
 $$
 
 Beta distribution: If $\alpha \in \RealPos$ (shape) and $\beta \in \RealPos$ (shape), then for $\theta \in (0, 1)$,
@@ -71,16 +71,16 @@ $$
 ### Categorical-Dirichlet
 
 The Dirichlet distribution is a multivariate generalization of the Beta,
-If $K \in \N$ and $\alpha \in (\R^{+})^{K}$, then for the $\theta \in K-\text{simplex}$ and $\theta_k > 0$ for all $k$,
+If $K \in \N$ and $\vec{\alpha} \in (\RealPos)^{K}$, then for the $\vec{\theta} \in K-\text{simplex}$ and $\theta_k > 0$ for all $k$,
 $$
-\ddirichlet(\theta | \alpha) = \frac{\Gamma(\sum_{k = 1}^K \alpha_k)}{\prod_{k = 1}^K \Gamma(\alpha_k)} \prod_{k = 1}^K \theta_{k}^{\alpha_k - 1}
+\ddirichlet(\vec{\theta} | \vec{\alpha}) = \frac{\Gamma(\sum_{k = 1}^K \alpha_k)}{\prod_{k = 1}^K \Gamma(\alpha_k)} \prod_{k = 1}^K \theta_{k}^{\alpha_k - 1}
 $$
 
 The multinomial distribution is a generalization of the binomial distribution with $K$ categories instead of 2.
 
-If $K \in \N$, $N \in \N$, and $\theta \in K-\text{simplex}$, then for $y \in \N^{K}$ such that $\sum_{k = 1}^K y_k = N$,
+If $K \in \N$, $n \in \N$, and $\vec{\theta} \in K-\text{simplex}$, then for $\vec{y} \in \N^{K}$ such that $\sum_{k = 1}^K y_k = n$,
 $$
-\dmultinom(y | \theta) = \binom{N}{y_1, \dots, y_K} \prod_{k = 1}^{K} \theta_k^{y_k},
+\dmultinom(\vec{y} | \vec{\theta}) = \binom{N}{y_1, \dots, y_K} \prod_{k = 1}^{K} \theta_k^{y_k},
 $$
 where the multinomial coefficient is defined as,
 $$
@@ -89,9 +89,9 @@ $$
 
 $$
 \begin{aligned}[t]
-p(\theta | \alpha) &= \ddirichlet(\theta | \alpha) && \text{Dirichlet prior} \\
-p(y | \theta) &= \dmultinom(y | n, \theta)  && \text{Multinomial likelihood} \\
-p(\theta | y, \alpha) &= \ddirichlet(\theta | \alpha + y) && \text{Dirichlet posterior}
+p(\vec{\theta} | \vec{\alpha}) &= \ddirichlet(\vec{\theta} | \vec{\alpha}) && \text{Dirichlet prior} \\
+p(\vec{y} | \vec{\theta}) &= \dmultinom(\vec{y} | \vec{\theta})  && \text{Multinomial likelihood} \\
+p(\vec{\theta} | \vec{y}, \vec{\alpha}) &= \ddirichlet(\vec{\theta} | \vec{\alpha} + \vec{y}) && \text{Dirichlet posterior}
 \end{aligned}
 $$
 
@@ -99,11 +99,11 @@ $$
 
 Let $\lambda$ be the rate parameter of the Poisson distribution.
 
-If $\lambda \in \R^+$ (rate parameter), then for $n \in \N$,
+If $\lambda \in \RealPos$ (rate parameter), then for $y \in \N$,
 $$
-\dpois(n|\lambda) = \frac{1}{n!} \lambda^n \exp(-\lambda)
+\dpois(y|\lambda) = \frac{1}{y!} \lambda^y \exp(-\lambda)
 $$
-If $\alpha \in \R^{+}$ (shape parameter), $\beta \in \R^{+}$ (inverse scale parameter), then for $y \in \R^{+}$,
+If $\alpha \in \RealPos$ (shape parameter), $\beta \in \RealPos$ (inverse scale parameter), then for $y \in \RealPos$,
 $$
 \dgamma(y | \alpha, \beta) = \frac{\beta^{\alpha}}{\Gamma(\alpha)} y^{\alpha - 1} \exp(- \beta y)
 $$
@@ -121,9 +121,9 @@ $$
 
 $$
 \begin{aligned}[t]
-p(\mu | \mu_0, \sigma_0) &= \dnorm(\mu | \mu_0, \sigma_0^2) && \text{Normal prior} \\
-p(y | \mu) &= \dnorm(y | \mu, \sigma^2)  && \text{Normal likelihood} \\
-p(\mu | y, \mu, \sigma^2, \mu_0, \sigma_0^2) &= \dnorm(\mu | \tilde{\mu}, \tilde{\sigma}^2) && \text{Normal posterior} \\
+p(\mu | \mu_0, \sigma_0) &= \dnorm(\mu | \mu_0, \sigma_0) && \text{Normal prior} \\
+p(y | \mu) &= \dnorm(y | \mu, \sigma)  && \text{Normal likelihood} \\
+p(\mu | y, \sigma, \mu_0, \sigma_0) &= \dnorm(\mu | \tilde{\mu}, \tilde{\sigma}) && \text{Normal posterior} \\
 \tilde{\mu} &= \tilde{\sigma}^{2} \left(\frac{\mu_0}{\sigma_0^2} + \frac{y}{\sigma^2} \right) \\
 \tilde{\sigma}^2 &= \left(\frac{1}{\sigma_0^2} +\frac{1}{\sigma^2}\right)^{-1} \\
 \end{aligned}
@@ -186,7 +186,7 @@ There are cases in which the normal approximation is incorrect.
 
 A prior distribution $p(\theta)$ is improper when it is not a probability distribution, meaning
 $$
-\int p(\theta) \,d\theta = \infty .
+\int p(\theta) \, \dd \theta = \infty .
 $$
 Perhaps the most common improper distribution is an unbounded uniform distribution,
 $$
@@ -203,24 +203,24 @@ Improper priors can be used, because in some cases, the posterior distribution c
 
 One common case of this is a linear regression model with improper priors.
 $$
-p(\beta, \sigma | y, X) =
+p(\vec{\beta}, \sigma | \vec{y}, \mat{X}) =
 \begin{cases}
-y &\sim \dnorm(X \beta, \sigma^{2} I)
+\vec{y} &\sim \dmvnorm(\mat{X} \vec{\beta}, \sigma^{2} \mat{I})
 \end{cases}
 $$
-If the number of observations (rows of $X$) is less than the number of
-independent columns in $X$ (variables plus the constant), then the MLE of
-$\beta$ is undefined, and also the posterior distribution is improper.
+If the number of observations (rows of $\mat{X}$) is less than the number of
+independent columns in $\mat{X}$ (variables plus the constant), then the MLE of
+$\vec{\beta}$ is undefined, and also the posterior distribution is improper.
 But if we alter that model to include a proper prior,
 $$
-p(\beta, \sigma | y, X) =
+p(\vec{\beta}, \sigma | \vec{y}, \mat{X}) =
 \begin{cases}
-y &\sim \dnorm(X \beta, \sigma^{2} I) \\
-\beta & \sim \dnorm(\mu_\beta, \Sigma_\beta) \\
+\vec{y} &\sim \dmvnorm(\mat{X} \vec{\beta}, \sigma^{2} \mat{I}) \\
+\vec{\beta} & \sim \dmvnorm(\vec{\mu}_\beta, \mat{\Sigma}_\beta) \\
 \sigma &\sim p(\sigma)
 \end{cases}
 $$
-then we can estimate $p(\beta, \sigma | y, X)$ even if the number of
+then we can estimate $p(\vec{\beta}, \sigma | \vec{y}, \mat{X})$ even if the number of
 observations is less than the number of variables. Consider the case if we
 observe *no* data; then the posterior distribution is equal to the prior, and
 since the prior is a proper distribution, so is the posterior.
@@ -251,27 +251,27 @@ A hyperparameter is a parameter in a prior.
 Consider the case of a binomial likelihood with a beta prior on the proportion parameter $\theta$.
 $$
 \begin{aligned}[t]
-p(n | \theta) &\sim \dBinom(N, \theta) && \text{likelihood for } n \\
-p(\theta) &\sim \dbeta(a, b)  && \text{prior on } \theta \\
+y &\sim \dBinom(n, \theta) && \text{likelihood for } y \\
+\theta &\sim \dbeta(a, b)  && \text{prior on } \theta \\
 \end{aligned}
 $$
 This is a model of the posterior distribution of $\theta$ given the data,
-where the data consists of the $n$ successes, the total number of trials $N$, *and* $a$ and $b$, the assumed shape parameters of the beta prior on $\theta$.
+where the data consists of the $y$ successes, the total number of trials $n$, *and* $a$ and $b$, the assumed shape parameters of the beta prior on $\theta$.
 Thus our posterior distribution is,
 $$
-p(\theta | n, N, a, b) .
+p(\theta | y, n, a, b) .
 $$
 
 However, suppose we decided that since we did not have a good reason to choose any particular values of $a$ and $b$ for the prior distribution, we would treat the shape parameters of the beta distribution as parameters and assign them their own prior distributions,
 $$
 \begin{aligned}[t]
-p(n | \theta) &\sim \dBinom(N, \theta) && \text{likelihood for } n \\
-p(\theta) &\sim \dbeta(\alpha, \beta)  && \text{prior on } \theta \\
-p(\alpha) &\sim \dexp(a^*)  && \text{hyperprior} \\
-p(\beta) &\sim \dexp(b^*)  && \text{hyperprior}
+y &\sim \dBinom(n, \theta) && \text{likelihood for } y \\
+\theta &\sim \dbeta(\alpha, \beta)  && \text{prior on } \theta \\
+\alpha &\sim \dexp(a^*)  && \text{hyperprior} \\
+\beta &\sim \dexp(b^*)  && \text{hyperprior}
 \end{aligned}
 $$
-Now the parameters of the model are $\theta$, $\alpha$, and $\beta$, and the data are $n$, $N$, $a^{*}$, and $b^{*}$.
+Now the parameters of the model are $\theta$, $\alpha$, and $\beta$, and the data are $y$, $n$, $a^{*}$, and $b^{*}$.
 Since one parameter in the model ($\theta$) is a function of other parameters, $\alpha$ and $\beta$, we call $\alpha$ and $\beta$ hyperparameters.
 
 ## References

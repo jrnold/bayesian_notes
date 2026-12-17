@@ -32,8 +32,8 @@ where $B(\alpha, \beta) = \Gamma(\alpha) \Gamma(\beta) / \Gamma(\alpha + \beta)$
 
 $$
 \begin{aligned}[t]
-\mu = \E(X) &= \frac{\alpha}{\alpha + \beta} \\
-\sigma^2 = \Var(X) &= \frac{\alpha\beta}{(\alpha + \beta)^2 (\alpha + \beta + 1)}
+\mu = \E[X] &= \frac{\alpha}{\alpha + \beta} \\
+\sigma^2 = \var[X] &= \frac{\alpha\beta}{(\alpha + \beta)^2 (\alpha + \beta + 1)}
 \end{aligned}
 $$
 
@@ -76,7 +76,7 @@ with
 $$
 \begin{aligned}[t]
 \mu = \E[X] &= k \theta \\
-\sigma^2 = \Var[X] &= k \theta^2
+\sigma^2 = \var[X] &= k \theta^2
 \end{aligned}
 $$
 This can be reparameterized as,
@@ -95,7 +95,7 @@ with
 $$
 \begin{aligned}[t]
 \mu = \E[X] &= \frac{\alpha}{\beta} \\
-\sigma^2 = \Var[X] &= \frac{\alpha}{\beta^2}
+\sigma^2 = \var[X] &= \frac{\alpha}{\beta^2}
 \end{aligned}
 $$
 This can be reparameterized as,

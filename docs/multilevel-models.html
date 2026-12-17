@@ -173,7 +173,10 @@ div.csl-indent {
 <li><strong><a href="./">Bayesian Notes</a></strong></li>
 
 <li class="divider"></li>
-<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a>
+<ul>
+<li class="chapter" data-level="" data-path="index.html"><a href="index.html#notation"><i class="fa fa-check"></i>Notation</a></li>
+</ul></li>
 <li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
 <ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
@@ -554,73 +557,74 @@ div.csl-indent {
 
             <section class="normal" id="section-">
 \[
-\DeclareMathOperator{\E}{E}
-\DeclareMathOperator{\mean}{mean}
-\DeclareMathOperator{\Var}{Var}
-\DeclareMathOperator{\Cov}{Cov}
-\DeclareMathOperator{\Cor}{Cor}
-\DeclareMathOperator{\Bias}{Bias}
-\DeclareMathOperator{\MSE}{MSE}
-\DeclareMathOperator{\RMSE}{RMSE}
-\DeclareMathOperator{\sd}{sd}
-\DeclareMathOperator{\se}{se}
-\DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\median}{median}
-\DeclareMathOperator{\rank}{rank}
-\DeclareMathOperator*{\argmin}{arg\,min}
-\DeclareMathOperator*{\argmax}{arg\,max}
-\DeclareMathOperator{\logistic}{Logistic}
-\DeclareMathOperator{\logit}{Logit}
-
+\newcommand{\E}{\operatorname{E}}
+\newcommand{\var}{\operatorname{var}}
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\se}{\operatorname{se}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mean}{\operatorname{mean}}
+\newcommand{\median}{\operatorname{median}}
+\newcommand{\Bias}{\operatorname{bias}}
+\newcommand{\MSE}{\operatorname{MSE}}
+\newcommand{\RMSE}{\operatorname{RMSE}}
+\newcommand{\logit}{\operatorname{logit}}
+\newcommand{\logistic}{\operatorname{logistic}}
+\newcommand{\invlogit}{\operatorname{logit}^{-1}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\newcommand{\plim}{\operatorname*{plim}}
 \newcommand{\mat}[1]{\boldsymbol{#1}}
 \newcommand{\vec}[1]{\boldsymbol{#1}}
-\newcommand{\T}{'}
-
-% This follows BDA
-\newcommand{\dunif}{\mathsf{Uniform}}
-\newcommand{\dnorm}{\mathsf{Normal}}
-\newcommand{\dhalfnorm}{\mathrm{HalfNormal}}
-\newcommand{\dlnorm}{\mathsf{LogNormal}}
-\newcommand{\dmvnorm}{\mathsf{Normal}}
-\newcommand{\dgamma}{\mathsf{Gamma}}
-\newcommand{\dinvgamma}{\mathsf{InvGamma}}
-\newcommand{\dchisq}{\mathsf{ChiSquared}}
-\newcommand{\dinvchisq}{\mathsf{InvChiSquared}}
-\newcommand{\dexp}{\mathsf{Exponential}}
-\newcommand{\dlaplace}{\mathsf{Laplace}}
-\newcommand{\dweibull}{\mathsf{Weibull}}
-\newcommand{\dwishart}{\mathsf{Wishart}}
-\newcommand{\dinvwishart}{\mathsf{InvWishart}}
-\newcommand{\dlkj}{\mathsf{LkjCorr}}
-\newcommand{\dt}{\mathsf{StudentT}}
-\newcommand{\dhalft}{\mathsf{HalfStudentT}}
-\newcommand{\dbeta}{\mathsf{Beta}}
-\newcommand{\ddirichlet}{\mathsf{Dirichlet}}
-\newcommand{\dlogistic}{\mathsf{Logistic}}
-\newcommand{\dllogistic}{\mathsf{LogLogistic}}
-\newcommand{\dpois}{\mathsf{Poisson}}
-\newcommand{\dBinom}{\mathsf{Binomial}}
-\newcommand{\dmultinom}{\mathsf{Multinom}}
-\newcommand{\dnbinom}{\mathsf{NegativeBinomial}}
-\newcommand{\dnbinomalt}{\mathsf{NegativeBinomial2}}
-\newcommand{\dbetabinom}{\mathsf{BetaBinomial}}
-\newcommand{\dcauchy}{\mathsf{Cauchy}}
-\newcommand{\dhalfcauchy}{\mathsf{HalfCauchy}}
-\newcommand{\dbernoulli}{\mathsf{Bernoulli}}
-
+\newcommand{\T}{^{\mathrm{T}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\ind}{\mathbb{1}}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\newcommand{\cia}{\indep}
+\newcommand{\iid}{\overset{\text{iid}}{\sim}}
+\newcommand{\rep}{\mathrm{rep}}
+\newcommand{\new}{\mathrm{new}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Reals}{\R}
 \newcommand{\RealPos}{\R^{+}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\Nats}{\N}
-
-\newcommand{\cia}{\perp\!\!\!\perp}
-\DeclareMathOperator*{\plim}{plim}
-
-\DeclareMathOperator{\invlogit}{Inv-Logit}
-\DeclareMathOperator{\logit}{Logit}
-\DeclareMathOperator{\diag}{diag}
-
+\newcommand{\dunif}{\operatorname{Uniform}}
+\newcommand{\dnorm}{\operatorname{Normal}}
+\newcommand{\dhalfnorm}{\operatorname{HalfNormal}}
+\newcommand{\dlnorm}{\operatorname{LogNormal}}
+\newcommand{\dmvnorm}{\operatorname{Normal}}
+\newcommand{\dgamma}{\operatorname{Gamma}}
+\newcommand{\dinvgamma}{\operatorname{InvGamma}}
+\newcommand{\dchisq}{\operatorname{ChiSquare}}
+\newcommand{\dinvchisq}{\operatorname{InvChiSquare}}
+\newcommand{\dexp}{\operatorname{Exponential}}
+\newcommand{\dlaplace}{\operatorname{Laplace}}
+\newcommand{\dweibull}{\operatorname{Weibull}}
+\newcommand{\dwishart}{\operatorname{Wishart}}
+\newcommand{\dinvwishart}{\operatorname{InvWishart}}
+\newcommand{\dlkj}{\operatorname{LKJCorr}}
+\newcommand{\dt}{\operatorname{StudentT}}
+\newcommand{\dhalft}{\operatorname{HalfStudentT}}
+\newcommand{\dbeta}{\operatorname{Beta}}
+\newcommand{\ddirichlet}{\operatorname{Dirichlet}}
+\newcommand{\dlogistic}{\operatorname{Logistic}}
+\newcommand{\dllogistic}{\operatorname{LogLogistic}}
+\newcommand{\dpois}{\operatorname{Poisson}}
+\newcommand{\dBinom}{\operatorname{Binomial}}
+\newcommand{\dmultinom}{\operatorname{Multinomial}}
+\newcommand{\dnbinom}{\operatorname{NegBinomial}}
+\newcommand{\dnbinomalt}{\operatorname{NegBinomial2}}
+\newcommand{\dbetabinom}{\operatorname{BetaBinomial}}
+\newcommand{\dcauchy}{\operatorname{Cauchy}}
+\newcommand{\dhalfcauchy}{\operatorname{HalfCauchy}}
+\newcommand{\dbernoulli}{\operatorname{Bernoulli}}
+\newcommand{\dcategorical}{\operatorname{Categorical}}
 \]
 <div id="multilevel-models" class="section level1 hasAnchor" number="20">
 <h1><span class="header-section-number">20</span> Multilevel Models<a href="multilevel-models.html#multilevel-models" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -654,13 +658,13 @@ standard econometric approach.</li>
 <p>Notation:</p>
 <ul>
 <li>Units: <span class="math inline">\(i = 1, \dots, n\)</span>.</li>
-<li>Outcomes: <span class="math inline">\(y = (y_1, \dots, y_n)\)</span></li>
-<li>Predictors: <span class="math inline">\(X\)</span> is a <span class="math inline">\(n \times p\)</span> matrix; <span class="math inline">\(x_i\)</span> is the <span class="math inline">\(p \times 1\)</span>
+<li>Outcomes: <span class="math inline">\(\vec{y} = (y_1, \dots, y_n)\)</span></li>
+<li>Predictors: <span class="math inline">\(\mat{X}\)</span> is a <span class="math inline">\(n \times p\)</span> matrix; <span class="math inline">\(\vec{x}_i\)</span> is the <span class="math inline">\(p \times 1\)</span>
 column vector of individual <span class="math inline">\(i\)</span>’s predictors.</li>
 <li>Groups: <span class="math inline">\(j = 1, \dots, m\)</span>. Each observation is in a group.
 Let <span class="math inline">\(j[i]\)</span> indicate the group that observation <span class="math inline">\(i\)</span> is in.</li>
 </ul>
-<p>Suppose we want to estimate a regression for these data, where the data generating process is <span class="math inline">\(y_i = \alpha_i + X_i \beta_i\)</span> with normal errors.</p>
+<p>Suppose we want to estimate a regression for these data, where the data generating process is <span class="math inline">\(y_i = \alpha_{j[i]} + \vec{x}_i\T \vec{\beta}_{j[i]}\)</span> with normal errors.</p>
 <p>Depending on how we model differences between groups we can approach this in
 three ways</p>
 <ol style="list-style-type: decimal">
@@ -671,14 +675,14 @@ three ways</p>
 <p>In the <em>pooled model</em> we ignore differences between groups and use common
 coefficients.
 <span class="math display">\[\begin{aligned}[t]
-y_i &amp;\sim \dnorm(\alpha + x_i&#39; \beta, \sigma) \\
+y_i &amp;\sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma) \\
 \end{aligned}\]</span>
 The pooled model estimates one model, with three parameters: <span class="math inline">\(\alpha\)</span>, <span class="math inline">\(\beta\)</span>,
 and <span class="math inline">\(\sigma\)</span>.</p>
 <p>In an <em>individual</em> or <em>non-pooled model</em>, a separate model is estimated for each group.
 For each <span class="math inline">\(j&#39; \in 1, \dots, m\)</span>, estimate the model
 <span class="math display">\[\begin{aligned}[t]
-y_i &amp;\sim \dnorm(\alpha_{j[i]} + x_i&#39; \beta_{j[i]}, \sigma_{j[i]}) &amp; \text{ where } j[i] = j&#39; .
+y_i &amp;\sim \dnorm(\alpha_{j[i]} + \vec{x}_i\T \vec{\beta}_{j[i]}, \sigma_{j[i]}) &amp; \text{ where } j[i] = j&#39; .
 \end{aligned}\]</span>
 The non-pooled model estimates <span class="math inline">\(m\)</span> separate models with <span class="math inline">\(m \times 3\)</span> parameters, one <span class="math inline">\(\alpha\)</span>, <span class="math inline">\(\beta\)</span>, and <span class="math inline">\(\sigma\)</span> for each group.
 Note that in this model, no information is shared between groups.
@@ -696,20 +700,20 @@ y_i &amp;\sim \dnorm(\alpha_{j[i]} + \beta_{j[i]} x_i, \sigma_{j[i]}) \\
   \beta_j
   \end{bmatrix}
 &amp; \sim
-\dnorm
+\dmvnorm
 \left(
   \begin{bmatrix}
   \mu_\alpha \\
   \mu_\beta
   \end{bmatrix},
-\Omega
+\mat{\Omega}
 \right) \\
 \sigma_{j[i]} &amp;\sim p(.)
 \end{aligned} .\]</span>
-The important feature of this model, is that the priors for the parameters <span class="math inline">\(\alpha_j\)</span>, <span class="math inline">\(\beta_j\)</span> are functions of other parameters, often called <em>hyperparameters</em>, <span class="math inline">\(\mu_{\alpha}\)</span>, <span class="math inline">\(\mu_{\beta}\)</span>, and <span class="math inline">\(\Omega\)</span>.
+The important feature of this model, is that the priors for the parameters <span class="math inline">\(\alpha_j\)</span>, <span class="math inline">\(\beta_j\)</span> are functions of other parameters, often called <em>hyperparameters</em>, <span class="math inline">\(\mu_{\alpha}\)</span>, <span class="math inline">\(\mu_{\beta}\)</span>, and <span class="math inline">\(\mat{\Omega}\)</span>.
 This allows for sharing information between groups.
 The observations from one group help to estimate <span class="math inline">\(\mu_{\alpha}\)</span>, <span class="math inline">\(\mu_{\beta}\)</span>,
-and <span class="math inline">\(\Omega\)</span>, which in turn help to estimate the <span class="math inline">\(\alpha_j\)</span> and <span class="math inline">\(\beta_j\)</span> in another group.
+and <span class="math inline">\(\mat{\Omega}\)</span>, which in turn help to estimate the <span class="math inline">\(\alpha_j\)</span> and <span class="math inline">\(\beta_j\)</span> in another group.
 If the parameters of the prior distribution of <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> were fixed (data) and not themselves parameters, this sharing of information would not occur.</p>
 <pre><code>#&gt; Warning: The `x` argument of `as_tibble.matrix()` must have unique column names if
 #&gt; `.name_repair` is omitted as of tibble 2.0.0.
@@ -726,7 +730,7 @@ Figure 8.1: Visual representation of hierarchical models
 <p>We can also allow some parameters to vary between groups, but pool other parameters.</p>
 <p><em>Group-heteroskedastic</em>: Assume that the intercept (<span class="math inline">\(\alpha\)</span>) and slope (<span class="math inline">\(\beta\)</span>) are the same across groups, but allow the scale of the regression error to vary between groups.
 <span class="math display">\[\begin{aligned}[t]
-y_i &amp;\sim \dnorm(\alpha + x&#39;_i \beta, \sigma_{j[i]}) \\
+y_i &amp;\sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma_{j[i]}) \\
 \log \sigma_j &amp;\sim \dnorm(\tau, \psi)
 \end{aligned}\]</span>
 The prior on the <span class="math inline">\(\log \sigma_j\)</span> has two parameters, <span class="math inline">\(\tau\)</span> (the average log-standard deviation of the errors) and <span class="math inline">\(\psi\)</span>, which determines the level of heteroskedasticity.</p>
@@ -737,7 +741,7 @@ y_i &amp;\sim \dnorm(\alpha_{j[i]} + \beta x_i, \sigma) \\
 \end{aligned}\]</span></p>
 <p>In a <em>varying-slope model</em>, the groups share a common intercept, <span class="math inline">\(\alpha\)</span>, but the slope coefficient (<span class="math inline">\(\beta\)</span>), varies between groups.</p>
 <p><span class="math display">\[\begin{aligned}[t]
-y_i &amp;\sim \dnorm(\alpha + \beta_{j[i]} x_i, \sigma^2) \\
+y_i &amp;\sim \dnorm(\alpha + \beta_{j[i]} x_i, \sigma) \\
 \beta_{j} &amp; \sim \dnorm(\mu_{\beta}, \omega_{\beta})
 \end{aligned}\]</span>
 This is less common since it is hard to think of cases when it is appropriate.
@@ -745,19 +749,19 @@ More often, if the slope coefficient is allowed to vary between groups,
 the intercepts should as well.
 This is the more-general <em>varying-slope varying-intercept</em> model,
 <span class="math display">\[\begin{aligned}[t]
-y_i &amp;\sim \dnorm(\alpha + \beta_{j[i]} x_i, \sigma^2) \\
+y_i &amp;\sim \dnorm(\alpha_{j[i]} + \beta_{j[i]} x_i, \sigma) \\
   \begin{bmatrix}
   \alpha_j \\
   \beta_j
   \end{bmatrix}
 &amp; \sim
-\dnorm
+\dmvnorm
 \left(
   \begin{bmatrix}
   \mu_\alpha \\
   \mu_\beta
   \end{bmatrix},
-\Omega
+\mat{\Omega}
 \right)
 \end{aligned}\]</span></p>
 </div>
@@ -839,14 +843,13 @@ Like the previous model, each county has its own mean value.
 However, now these county-means share a prior which has its own parameters.
 <span class="math display">\[\begin{aligned}[t]
 y_i &amp;\sim \dnorm(\alpha_{j[i]}, \sigma) &amp; \text{for } i \in 1, \dots, n \\
-\alpha_j &amp;\sim \dnorm(\mu, \tau) &amp; \text{for } j \in 1, \dots, m
+\alpha_j &amp;\sim \dnorm(\gamma, \tau) &amp; \text{for } j \in 1, \dots, m
 \end{aligned}\]</span>
-We could also write the model with the county-level average in the
-mean equation for <span class="math inline">\(y\)</span>, and the <span class="math inline">\(\alpha_j\)</span> values distributed around the county
-level average, <span class="math inline">\(\gamma\)</span>.
+We could also write the model with the county-level average, <span class="math inline">\(\gamma\)</span>, in the
+mean equation for <span class="math inline">\(y\)</span>, and the <span class="math inline">\(\alpha_j\)</span> values as county deviations from that average.
 <span class="math display">\[\begin{aligned}[t]
-y_i &amp;\sim \dnorm(\alpha_{j[i]}, \sigma) &amp; \text{for } i \in 1, \dots, n \\
-\alpha_j &amp;\sim \dnorm(\gamma, \tau) &amp; \text{for } j \in 1, \dots, m \\
+y_i &amp;\sim \dnorm(\gamma + \alpha_{j[i]}, \sigma) &amp; \text{for } i \in 1, \dots, n \\
+\alpha_j &amp;\sim \dnorm(0, \tau) &amp; \text{for } j \in 1, \dots, m \\
 \tau &amp;\sim \dexp(1)
 \end{aligned}\]</span></p>
 <p>Hierarchical/multi-level generalized linear models can be estimated with
@@ -895,7 +898,7 @@ extracting the random intercepts.</p>
 <h2><span class="header-section-number">20.4</span> With Individual Covariates<a href="multilevel-models.html#with-individual-covariates" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Individual covariates can also be added.
 <span class="math display">\[\begin{aligned}
-y_i &amp;\sim  N(\mu_i, \sigma^2) \\
+y_i &amp;\sim  \dnorm(\mu_i, \sigma) \\
 \mu_i &amp;= \alpha_{j[i]} + \beta~\mathtt{floor}_i  \\
 \alpha_j &amp;\sim \dnorm(\gamma, \tau) &amp; \text{for } j \in 1, \dots, m \\
 \beta &amp;\sim \dnorm(0, 2.5)\\
@@ -911,19 +914,19 @@ Note that the prior on <span class="math inline">\(\beta\)</span> assumes that <
 <span id="cb185-3"><a href="multilevel-models.html#cb185-3" tabindex="-1"></a>                          <span class="at">refresh =</span> <span class="sc">-</span><span class="dv">1</span>)</span></code></pre></div>
 <p>We could also allow the parameter of <span class="math inline">\(\beta\)</span> to vary between counties and give it a prior distribution.
 <span class="math display">\[\begin{aligned}
-y_i &amp;\sim  N(\mu_i, \sigma^2) \\
+y_i &amp;\sim  \dnorm(\mu_i, \sigma) \\
 \mu_i &amp;= \alpha_{j[i]} + \beta_{j[i]}~\mathtt{floor}_i
 \end{aligned}\]</span>
 Both <span class="math inline">\(\alpha_j\)</span> and <span class="math inline">\(\beta_j\)</span> need to be given hierarchical priors.
 Since there are features common to each group, it is common to specify a prior
 that allows these parameters to be correlated, such as a multivariate normal
-distribution with mean <span class="math inline">\(\gamma\)</span> and covariance <span class="math inline">\(\Sigma\)</span>,
+distribution with mean <span class="math inline">\(\gamma\)</span> and covariance <span class="math inline">\(\mat{\Sigma}\)</span>,
 <span class="math display">\[\begin{aligned}[t]
 \begin{bmatrix}
 \alpha_j \\
 \beta_j
 \end{bmatrix} &amp;\sim
-\dnorm\left(\begin{bmatrix}\gamma_{\alpha} \\ \gamma_{\beta} \end{bmatrix}, \Sigma\right) \\
+\dmvnorm\left(\begin{bmatrix}\gamma_{\alpha} \\ \gamma_{\beta} \end{bmatrix}, \mat{\Sigma}\right) \\
 \end{aligned}\]</span>
 The vector of locations of <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> can be given weakly informative
 priors, which can be the same as the pooled parameters would be given,
@@ -935,7 +938,7 @@ The prior distribution for the covariance matrix is more complicated.
 See the section <a href="multilevel-models.html#covariance-priors">Priors for Covariances</a> for a discussion of appropriate prior
 distributions.</p>
 <p>If instead, <span class="math inline">\(\alpha_j\)</span> and <span class="math inline">\(\beta_j\)</span> were given improper priors, or
-alternatively, <span class="math inline">\(\Sigma \to \tau I\)</span> where <span class="math inline">\(\tau \to \infty\)</span>, then this model
+alternatively, <span class="math inline">\(\mat{\Sigma} \to \tau \mat{I}\)</span> where <span class="math inline">\(\tau \to \infty\)</span>, then this model
 would be equivalent to an MLE model with county fixed effects, and with
 <code>county</code> interacted with <code>floor</code>, e.g. <code>log_radon ~ county * floor</code>.</p>
 <p>This model is often called a <em>(varying-intercept) varying-slope</em> model, or
@@ -951,7 +954,7 @@ It can be estimated as:</p>
 <h2><span class="header-section-number">20.5</span> With Group-Level Covariates<a href="multilevel-models.html#with-group-level-covariates" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Group-level covariates could also be added as predictors.
 <span class="math display">\[\begin{aligned}
-y_i &amp;\sim  N(\mu_i, \sigma^2) \\
+y_i &amp;\sim  \dnorm(\mu_i, \sigma) \\
 \mu_i &amp;= \alpha_{j[i]} + \beta~\mathtt{log\_uranium}_{j[i]}  \\
 \alpha_j &amp;\sim \dnorm(\gamma, \tau) &amp; \text{for } j \in 1, \dots, m \\
 \beta &amp;\sim \dnorm(0, 2.5)\\
@@ -960,7 +963,7 @@ y_i &amp;\sim  N(\mu_i, \sigma^2) \\
 \end{aligned}\]</span></p>
 <p>We could also write that model with group-level predictors included in the prior for the group level intercepts as
 <span class="math display">\[\begin{aligned}
-y_i &amp;\sim  N(\mu_i, \sigma^2) \\
+y_i &amp;\sim  \dnorm(\mu_i, \sigma) \\
 \mu_i &amp;= \alpha_{j[i]} \\
 \alpha_j &amp;\sim \dnorm(\gamma +  \beta~\mathtt{log\_uranium}_j, \tau) &amp; \text{for } j \in 1, \dots, m \\
 \end{aligned}\]</span>
@@ -977,11 +980,11 @@ Generally, in estimation, the first form in which the group-level predictors are
 <p>What does partial pooling do?<br />
 This is easiest to understand in a simple mean-model with normal errors.
 <span class="math display">\[\begin{aligned}[t]
-y &amp;\sim \dnorm(\mu_{j[i]}, \sigma) \\
+y_i &amp;\sim \dnorm(\mu_{j[i]}, \sigma) \\
 \mu_{j} &amp;\sim \dnorm(\gamma, \tau) .
 \end{aligned}\]</span>
 If the hyperparameters were known, the posterior of <span class="math inline">\(\mu_j\)</span> is
-<span class="math display">\[\mu_j | y, \gamma, \sigma, \tau \sim \dnorm(\hat{\mu}_j, V_j)\]</span>
+<span class="math display">\[\mu_j \mid \vec{y}, \gamma, \sigma, \tau \sim \dnorm(\hat{\mu}_j, \sqrt{V_j})\]</span>
 where
 <span class="math display">\[\begin{aligned}[t]
 \hat{\mu}_j &amp;= \frac{\frac{n_j}{\sigma^2} \bar{y}_j + \frac{1}{\tau^2} \gamma}{\frac{n_j}{\sigma^2} + \frac{1}{\tau^2}} \\
@@ -1029,14 +1032,14 @@ We even have posterior estimates of groups and observations from groups we have 
 If there is enough data it will converge to the no-pooling case, but if there is not it will degrade to the full-pooling case.</p>
 <p>If instead the group means <span class="math inline">\(\mu_j\)</span> were known, we can calculate some crude estimates.
 The <em>data variance</em>, <span class="math inline">\(\sigma^2\)</span>, is the residual variance,
-<span class="math display">\[\E(\sigma^2 | y, \mu)  = \frac{1}{n} \sum_{i = 1}^n (y_i - \mu_{j[i]})^2 .\]</span>
+<span class="math display">\[\E[\sigma^2 \mid \vec{y}, \vec{\mu}]  = \frac{1}{n} \sum_{i = 1}^n (y_i - \mu_{j[i]})^2 .\]</span>
 The global mean is approximately the average of the group-level means,
 <span class="math display">\[\begin{aligned}[t]
-\E(\gamma | y, \mu) &amp;= \frac{1}{J} \sum_{j = 1}^J \mu_j \\
-\Var(\gamma | y, \mu) &amp;= \frac{1}{J} \tau^2
+\E[\gamma \mid \vec{y}, \vec{\mu}] &amp;= \frac{1}{J} \sum_{j = 1}^J \mu_j \\
+\var[\gamma \mid \vec{y}, \vec{\mu}] &amp;= \frac{1}{J} \tau^2
 \end{aligned}\]</span>
 The group level variance <span class="math inline">\(\tau^2\)</span> is,
-<span class="math display">\[\E(\tau^2 | y, \mu) = \frac{1}{J} \sum_{j = 1}^J (\mu_j - \gamma)^2\]</span></p>
+<span class="math display">\[\E[\tau^2 \mid \vec{y}, \vec{\mu}] = \frac{1}{J} \sum_{j = 1}^J (\mu_j - \gamma)^2\]</span></p>
 </div>
 <div id="lme4" class="section level2 hasAnchor" number="20.7">
 <h2><span class="header-section-number">20.7</span> lme4<a href="multilevel-models.html#lme4" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -1072,9 +1075,9 @@ With complete pooling,</p>
 <p>Traditionally the Wishart and inverse Wishart distributions have been used for modeling covariance distributions. This was largely because they were in some cases conjugate
 distributions. However, they have several poor properties.
 See <a href="https://github.com/pymc-devs/pymc3/issues/538#issuecomment-94153586" class="uri">https://github.com/pymc-devs/pymc3/issues/538#issuecomment-94153586</a></p>
-<p>A preferred approach is to first decompose the covariance matrix (<span class="math inline">\(\Sigma\)</span>) into
-a vector of standard deviations (<span class="math inline">\(\omega\)</span>) and a correlation matrix (<span class="math inline">\(R\)</span>),
-<span class="math display">\[\Sigma = \diag(\omega) R \diag(\omega) ,\]</span>
+<p>A preferred approach is to first decompose the covariance matrix (<span class="math inline">\(\mat{\Sigma}\)</span>) into
+a vector of standard deviations (<span class="math inline">\(\vec{\omega}\)</span>) and a correlation matrix (<span class="math inline">\(\mat{R}\)</span>),
+<span class="math display">\[\mat{\Sigma} = \diag(\vec{\omega}) \mat{R} \diag(\vec{\omega}) ,\]</span>
 and then place priors on each of those.</p>
 <p>The preferred distribution for a correlation distribution is
 the LKJ distribution.
@@ -1084,25 +1087,25 @@ It can be interpreted similarly to the shape parameter of a symmetric Beta distr
 When <span class="math inline">\(\eta = 1\)</span>, then there is a uniform distribution over all correlation matrices.
 As <span class="math inline">\(\eta \to \infty\)</span>, the correlation matrix approaches the identity matrix.
 As <span class="math inline">\(\eta \to 0\)</span>, the density has a trough at the identity matrix.
-<span class="math display">\[\mathsf{LKJ}(R | \eta) \propto |R|^{\eta - 1}\]</span></p>
-<p>There are a few ways to assign prior distributions to the standard deviation vector, <span class="math inline">\(\omega\)</span>.</p>
+<span class="math display">\[\dlkj(\mat{R} \mid \eta) \propto |\mat{R}|^{\eta - 1}\]</span></p>
+<p>There are a few ways to assign prior distributions to the standard deviation vector, <span class="math inline">\(\vec{\omega}\)</span>.</p>
 <p>The <code>lkj()</code> prior used by <code>stan_mvmer()</code> and <code>stan_jm()</code> assigns independent Half Student-t priors, with degrees of freedom <span class="math inline">\(d\)</span>, and scale, <span class="math inline">\(s_j\)</span>,
-<span class="math display">\[\omega_j \sim \HalfStudentT(d, 0, s_j) .\]</span></p>
+<span class="math display">\[\omega_j \sim \dhalft(d, 0, s_j) .\]</span></p>
 <p>The <code>decov()</code> prior used by <code>stan_glmer</code> decomposes the standard deviation vector further.
 It notes that the trace of a covariance matrix is equal to the sum of the variances.
-This suggests decomposing the variance vector (<span class="math inline">\(\omega^2\)</span>) into the product of the
-trace (<span class="math inline">\(\psi^2\)</span>) and a simplex (<span class="math inline">\(\pi\)</span>) which allocates how much of the total variance
+This suggests decomposing the variance vector (<span class="math inline">\(\vec{\omega}^2\)</span>) into the product of the
+trace (<span class="math inline">\(\psi^2\)</span>) and a simplex (<span class="math inline">\(\vec{\pi}\)</span>) which allocates how much of the total variance
 is associated with each element.
 <span class="math display">\[\begin{aligned}
-\omega &amp;= \psi \sqrt{\pi}
+\vec{\omega} &amp;= \psi \sqrt{\vec{\pi}}
 \end{aligned}\]</span>
 The simplex is given a symmetric Dirichlet prior with concentration parameter <span class="math inline">\(k\)</span>,
-<span class="math display">\[\pi \sim \ddirchlet(k, 1 / p).\]</span>
+<span class="math display">\[\vec{\pi} \sim \ddirichlet(k, 1 / p).\]</span>
 The default for <code>decov()</code> is 1, for a uniform distribution over the space of simplex vectors of that size.</p>
 <p>The square root of the trace (<span class="math inline">\(\psi\)</span>) is given a gamma prior with shape parameter <span class="math inline">\(a\)</span>
 and scale parameter <span class="math inline">\(b\)</span>,
 <span class="math display">\[\psi \sim \dgamma(a, b) .\]</span>
-The default for <code>decov()</code> is <span class="math inline">\(a = 1\)</span> and <span class="math inline">\(b = 1\)</span>, which is equal to <span class="math inline">\(\dexp(\psi | 1)\)</span>.</p>
+The default for <code>decov()</code> is <span class="math inline">\(a = 1\)</span> and <span class="math inline">\(b = 1\)</span>, which is equal to <span class="math inline">\(\dexp(\psi \mid 1)\)</span>.</p>
 </div>
 <div id="centered-and-non-centered-parameterizations" class="section level2 hasAnchor" number="20.9">
 <h2><span class="header-section-number">20.9</span> Centered and Non-centered Parameterizations<a href="multilevel-models.html#centered-and-non-centered-parameterizations" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -1118,7 +1121,7 @@ to sample due to the changes in the posterior curvature.</p>
 <p>The non-centered parameterization centers and scales the distribution of the intercepts.
 <span class="math display">\[\begin{aligned}[t]
 y_i &amp;\sim \dnorm(\alpha_{j[i]}, \sigma) \\
-\alpha_{j} &amp;= \mu_{\alpha} + \omega_{\alpha} \alpha^* \\
+\alpha_{j} &amp;= \mu_{\alpha} + \omega_{\alpha} \alpha^*_j \\
 \alpha^*_{j} &amp;\sim \dnorm(0, 1)
 \end{aligned}\]</span></p>
 <p>These are two ways of writing the <em>same</em> model.

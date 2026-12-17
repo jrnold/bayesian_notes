@@ -56,7 +56,7 @@ Some examples of continuous model expansion:
 
 -   The normal distribution can be expanded to the Student-t distribution since
     $$
-    \dnorm(\mu, \sigma^2) = \dt(\nu = \infty, \mu, \sigma) .
+    \dnorm(\mu, \sigma) = \dt(\nu = \infty, \mu, \sigma) .
     $$
     Let $\nu$ be a parameter to be estimated instead of imposing $\nu = \infty$
     as in the normal distribution.
@@ -73,30 +73,30 @@ Some examples of continuous model expansion:
 -   Linear regression can be thought of as a case of model expansion, where 
     a model where all observations have the same mean,
     $$
-    y_i \sim \dnorm(\mu, \sigma^2) ,
+    y_i \sim \dnorm(\mu, \sigma) ,
     $$
     is replaced by one in which each observation has a different mean,
     $$
-    y_i \sim \dnorm(\mu_i, \sigma^2)
+    y_i \sim \dnorm(\mu_i, \sigma)
     $$
     with a particular model,
     $$
-    \mu_i = x_i \beta .
+    \mu_i = \vec{x}_i\T \vec{\beta} .
     $$
     
--   Given a regression where observation $i$ is a group $k \in \{1, \dots, K \}$,
+-   Given a regression where observation $i$ is in a group $j \in \{1, \dots, J \}$,
     a regression where the slope and intercept coefficients are assumed to be
     the same across groups,
     $$
-    y_{i,k} \sim \dnorm(\alpha + x_i \beta, \sigma^2) ,
+    y_i \sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma) ,
     $$
     can be generalized to a model in which the intercepts and slopes vary across groups,
     $$
-    y_{i,k} \sim \dnorm(\alpha_k + x_i \beta_k, \sigma^2) .
+    y_i \sim \dnorm(\alpha_{j[i]} + \vec{x}_i\T \vec{\beta}_{j[i]}, \sigma) .
     $$
 -   A linear regression with heteroskedastic errors,
     $$
-    y_i \sim \dnorm(\alpha + x_i \beta, \sigma_i^2)
+    y_i \sim \dnorm(\alpha + \vec{x}_i\T \vec{\beta}, \sigma_i)
     $$
     is a continuous model expansion of a homoskedastic regression model which 
     assumes $\sigma_i = \sigma$ for all $i$.
@@ -104,11 +104,11 @@ Some examples of continuous model expansion:
 -   The regression model which adds a variable(s) is a continuous model expansion.
     For example, the regression,
     $$
-    y_i \sim \dnorm(\alpha + x_1 \beta_1, \sigma_i^2), 
+    y_i \sim \dnorm(\alpha + x_1 \beta_1, \sigma_i), 
     $$
     is a special case of the larger regression model,
     $$
-    y_i \sim \dnorm(\alpha + x_1 \beta_1 + x_2 \beta_2, \sigma_i^2) ,
+    y_i \sim \dnorm(\alpha + x_1 \beta_1 + x_2 \beta_2, \sigma_i) ,
     $$
     where $\beta_2 = 0$.
     Adding a variable to a regression is estimating the coefficient of that 
@@ -134,18 +134,18 @@ There are several issues with continuous model expansion:
 
 Suppose that you are considering $\mathcal{M} = \{M_1, \dots, M_K\}$ models, estimate a model that is a weighted average of those models.
 $$
-p(\theta | y) = \sum_{k = 1}^K \pi_k p(\theta_k | y), 
+p(\theta | y) = \sum_{k = 1}^K w_k p(\theta_k | y), 
 $$
-where $\pi_k \geq 0$ and $\sum \pi_k = 1$.
+where $w_k \geq 0$ and $\sum w_k = 1$.
 Like continuous model expansion this embeds models in a larger meta-model.
 However, whereas the continuous model expansion generally involves models being special cases of a continuous parameter value in the meta-model, the discrete model expansion is a brute-force approach that treats models as discrete and independent, and averages them.
 There are two general approaches to this,
 
-1.   Mixture models estimate $\pi_k$ simultaneously with $p(\theta_k | y)$.
+1.   Mixture models estimate $w_k$ simultaneously with $p(\theta_k | y)$.
 1.   Bayesian model averaging is a two step process.
 
      1.  Estimate each $p(\theta_k | y)$ 
-     1.  Define weights $\pi_k$ and average the models.
+     1.  Define weights $w_k$ and average the models.
 
 
 ## Out-of-sample predictive accuracy 
@@ -155,64 +155,64 @@ Thus the likelihood can be decomposed into a product of pointwise likelihoods,
 $$
 p(y | \theta) = \prod_{i = 1}^n p(y_i | \theta) .
 $$
-Suppose a prior distribution $p(\theta)$ and a posterior predictive distribution for new data $\tilde{y}$,
+Suppose a prior distribution $p(\theta)$ and a posterior predictive distribution for new data $y^{\new}$,
 $$
-p(\tilde{y} | y) = \int p(\tilde{y}_i | \theta) p(\theta | y)\,d\theta .
+p(y^{\new} | y) = \int p(y^{\new} | \theta) p(\theta | y)\, \dd \theta .
 $$
 The expected log-predictive accuracy for a new point is,
 $$
 \begin{aligned}[t]
 \text{elpd} &= \text{expected log pointwise predictive density for a new dataset} \\
-&= \sum_{i = 1}^n \int p_t(\tilde{y}_i) \log p(\tilde{y}_i | y)\,d\tilde{y}_i ,
+&= \sum_{i = 1}^n \int p_t(y_i^{\new}) \log p(y_i^{\new} | y)\, \dd y_i^{\new} ,
 \end{aligned}
 $$
-where $p_t(\tilde{y}_i)$ is the distribution of the true DGP for $\tilde{y}_i$.
+where $p_t(y_i^{\new})$ is the distribution of the true DGP for $y_i^{\new}$.
 Since the true DGP is unknown, it will be needed to be approximated.
-The most common way to approximate $p_t(\tilde{y}_i)$ is via either cross-validation or information criteria.
+The most common way to approximate $p_t(y_i^{\new})$ is via either cross-validation or information criteria.
 
 $$
 \begin{aligned}[t]
 \text{lpd} &= \text{log pointwise predictive density} \\
 &= \sum_{i = 1}^n \log p(y_i | y) \\
-&= \sum_{i = 1}^n \log \int p(y_i | \theta) p(\theta | y) \,d\theta .
+&= \sum_{i = 1}^n \log \int p(y_i | \theta) p(\theta | y) \, \dd \theta .
 \end{aligned}
 $$
 The lpd of observed data is overly optimistic for future data.
-To compute the lpd from $S$ draws from a posterior distribution $p_{post}(\theta)$,
+To compute the lpd from $S$ draws from a posterior distribution $p_{\mathrm{post}}(\theta)$,
 $$
 \begin{aligned}[t]
 \widehat{\text{lpd}} &= \text{computed log pointwise predictive density} \\
 &= \sum_{i = 1}^n \log \left( \frac{1}{S} \sum_{s = 1}^S p(y_i | 
-\theta^s) \right) .
+\theta^{(s)}) \right) .
 \end{aligned}
 $$
 
 The Bayesian LOO-CV estimate of elpd is,
 $$
-\text{elpd}_{\text{loo}} = \sum_{i = 1}^n \log p(y_i | y_{-i}) ,
+\text{elpd}_{\mathrm{loo}} = \sum_{i = 1}^n \log p(y_i | y_{-i}) ,
 $$
 where
 $$
-p(y_i | y_{-i}) = \int p(y_i | \theta) p(\theta | y_{-i})\,d\theta .
+p(y_i | y_{-i}) = \int p(y_i | \theta) p(\theta | y_{-i})\, \dd \theta .
 $$
 
-The value of $\text{elpd}_{\text{loo}}$ can be calculated by cross-validation (running the model $n$ times) or by an approximation of LOO-CV using importance sampling, with PSIS-LOO being the best implementation of this approach.
+The value of $\text{elpd}_{\mathrm{loo}}$ can be calculated by cross-validation (running the model $n$ times) or by an approximation of LOO-CV using importance sampling, with PSIS-LOO being the best implementation of this approach.
 
 ## Stacking
 
 Stacking is a method for averaging (point) estimates from models.
 It proceeds in two steps.
 
-1.  Fit $K$ models, where $\hat{y}_i$ is the predicted value of $y_i$ from a model trained on data not including $y_i$ (e.g. LOO-CV).
+1.  Fit $K$ models, where $\hat{y}_{ik} = f_k(x_i \mid \hat{\theta}_k, y_{-i})$ is the predicted value of $y_i$ from model $k$ trained on data not including $y_i$ (e.g. LOO-CV).
 
 1.  Calculate a weight for each model by minimizing the LOO-mean squared error,
     $$
-    \hat{w} = \arg \min_{w} \sum_{i = 1}^n \left( y_i - \sum_{k} w_k \hat{y}_i \right)^2
+    \hat{w} = \argmin_{w} \sum_{i = 1}^n \left( y_i - \sum_{k} w_k \hat{y}_{ik} \right)^2
     $$
 
 1.  The point prediction for a new point is,
     $$
-    \hat{\tilde{y}} = \sum_{k = 1}^K \hat{w}_k f_k\left(\tilde{x} | \tilde{\theta}_k, y_{1:n} \right)
+    \hat{y}^{\new} = \sum_{k = 1}^K \hat{w}_k f_k\left(x^{\new} \mid \hat{\theta}_k, y_{1:n} \right)
     $$
 
 Whereas stacking is typically used with point estimates, @YaoVehtariSimpsonEtAl2018a generalize stacking to use proper scoring rules.
@@ -227,7 +227,7 @@ Most of these notes summarize the more complete treatment in @GelmanHwangVehtari
 
 Models can be compared using their *expected predictive accuracy* on new data. Ways to evaluate predictive accuracy:
 
--   log posterior predictive density: $\log p_{post}(\tilde{y})$.
+-   log posterior predictive density: $\log p_{\mathrm{post}}(y^{\new})$.
 -   [scoring rules](https://en.wikipedia.org/wiki/Scoring_rule) or [loss functions](https://en.wikipedia.org/wiki/Loss_function) specific to the problem/research question
 
 Several methods to estimate expected log posterior predictive density (elpd)
@@ -267,19 +267,19 @@ What should you use?
 
 ### Expected Log Predictive Density
 
-Let $f$ be the true model, $y$ be the observed data, and $\tilde{y}$ be future data or alternative data not used in fitting the model.
+Let $f$ be the true model, $y$ be the observed data, and $y^{\new}$ be future data or alternative data not used in fitting the model.
 The out-of-sample predictive fit for new data is
 $$
-\log p_{post}(\tilde{y}_i) = \log \E_{post}(p(\tilde{y}_i)) = \log \int p(\tilde{y}_i | \theta) p_{post}(\theta) d\,\theta
+\log p_{\mathrm{post}}(y_i^{\new}) = \log \E_{\mathrm{post}}[p(y_i^{\new})] = \log \int p(y_i^{\new} | \theta) p_{\mathrm{post}}(\theta)\, \dd \theta
 $$ 
-where $p_{post}(\tilde{y}_i)$ is the predictive density for $\tilde{y}_i$ from $p_{post}(\theta)$. $\E_{post}$ is an expectation that averages over the posterior distribution of $\theta$.
+where $p_{\mathrm{post}}(y_i^{\new})$ is the predictive density for $y_i^{\new}$ from $p_{\mathrm{post}}(\theta)$. $\E_{\mathrm{post}}$ is an expectation that averages over the posterior distribution of $\theta$.
 
-Since the future data $\tilde{y}_i$ are unknown, the **expected out-of-sample log predictive density** (elpd) is,
+Since the future data $y_i^{\new}$ are unknown, the **expected out-of-sample log predictive density** (elpd) is,
 $$
 \begin{aligned}[t]
 \mathrm{elpd} &= \text{expected log predictive density for a new data point} \\
-&= E_f(\log p_{post}(\tilde{y}_i)) \\
-&= \int (\log p_{post}(\tilde{y}_i)) f(\tilde{y}_i) \,d\tilde{y}_i
+&= \E_f[\log p_{\mathrm{post}}(y_i^{\new})] \\
+&= \int (\log p_{\mathrm{post}}(y_i^{\new})) f(y_i^{\new}) \, \dd y_i^{\new}
 \end{aligned}
 $$
 
@@ -291,7 +291,7 @@ p(M | D) \propto p(D | M) p(M).
 $$
 The predictions from Bayesian Model Averaging (BMA) are
 $$
-p(\tilde{y} | D) = \sum_{k = 1}^{K} p(\tilde{y} | D, M_k) p(M_k | D)
+p(y^{\new} | D) = \sum_{k = 1}^{K} p(y^{\new} | D, M_k) p(M_k | D)
 $$
 In BMA each model is weighted by its marginal likelihood,
 $$
@@ -299,7 +299,7 @@ p(M_k | y) = \frac{p(y | M_k) p(M_k)}{\sum_{k = 1}^K p(y | M_k) p(M_k)},
 $$
 where
 $$
-p(y | M) = \int p(y | \theta_k, M_k) p(\theta_k| M_k) \,d\theta_k.
+p(y | M) = \int p(y | \theta_k, M_k) p(\theta_k| M_k) \, \dd \theta_k.
 $$
 
 -   In the $\mathcal{M}$-closed case, BMA will asymptotically select the correct model.
@@ -321,9 +321,9 @@ The use of the predictive distribution rather than the marginal likelihood makes
 
 @YaoVehtariSimpsonEtAl2018a propose using the expected log-pointwise predictive density (elpd) PSIS-LOO weights to weight each model.
 $$
-w_k = \frac{\exp\left( \widehat{\text{elpd}}_{\text{loo}}^k \right)}{ \sum_{k = 1}^K \exp \left( \widehat{\text{elpd}}_{\text{loo}}^k \right)}
+w_k = \frac{\exp\left( \widehat{\text{elpd}}_{\mathrm{loo}}^k \right)}{ \sum_{k = 1}^K \exp \left( \widehat{\text{elpd}}_{\mathrm{loo}}^k \right)}
 $$
-where $\widehat{\text{elpd}}_{\text{loo}}^k$ is estimated using PSIS-LOO.
+where $\widehat{\text{elpd}}_{\mathrm{loo}}^k$ is estimated using PSIS-LOO.
 
 These point-estimates of the elpd are adjusted by estimates of the uncertainty calculated via a log-normal approximation or Bayesian bootstrap [@YaoVehtariSimpsonEtAl2018a].
 The effect of adjusting for uncertainty is to regularize weights by adjusting them towards equal weighting for each model, and away from weights of 0 or 1.
@@ -335,7 +335,7 @@ This is implemented in the **loo** package.
 Leave-one-out cross validation (LOO-CV) is costly because it requires re-estimating the model $n$ times.
 The LOO predictive density is,
 $$
-p(y_{i} | y_{-i})  = \int p(y_i | \theta) p(\theta | y_{-i})\,d\theta .
+p(y_{i} | y_{-i})  = \int p(y_i | \theta) p(\theta | y_{-i})\, \dd \theta .
 $$
 
 However, if the model was computed for $y_{1:n}$ it seems wasteful to ignore it when calculating LOO posterior distributions since $p(\theta | y_{1:n}) \approx p(\theta | y_{-i})$.
@@ -343,13 +343,13 @@ Importance sampling can be used to sample from the LOO predictive density using 
 
 Suppose that there are $S$ simulation draws from the full-posterior $p(\theta | y)$, the importance sampling weights are
 $$
-r^{s}_i = \frac{1}{p(y_i | \theta^s)} \propto \frac{p(\theta^s | y_{-i})}{p(\theta^{s} | y)}
+r_i^{(s)} = \frac{1}{p(y_i | \theta^{(s)})} \propto \frac{p(\theta^{(s)} | y_{-i})}{p(\theta^{(s)} | y)}
 $$
 The LOO predictive distribution is approximated by,
 $$
 \begin{aligned}[t]
-p(y_i | y_{-i}) &= \int p(y_i | \theta) \frac{p(\theta|y_{-i})}{p(\theta |y)} p(\theta | y)\,d \theta \\
-&\approx \frac{\sum_{s = 1}^S r^s_i p(y_i | \theta^{s})}{\sum_{s = 1}^S r_i^s
+p(y_i | y_{-i}) &= \int p(y_i | \theta) \frac{p(\theta|y_{-i})}{p(\theta |y)} p(\theta | y)\, \dd \theta \\
+&\approx \frac{\sum_{s = 1}^S r_i^{(s)} p(y_i | \theta^{(s)})}{\sum_{s = 1}^S r_i^{(s)}
 } .
 \end{aligned}
 $$
