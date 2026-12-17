@@ -14,11 +14,11 @@
 */
 data {
   int N;
-  int y[N];
-  int k[N];
+  array[N] int y;
+  array[N] int k;
   // new data
-  int y_new[N];
-  int k_new[N];
+  array[N] int y_new;
+  array[N] int k_new;
 }
 parameters {
   vector[N] eta;
@@ -32,7 +32,7 @@ model {
   y ~ binomial_logit(k, eta);
 }
 generated quantities {
-  int y_rep[N];
+  array[N] int y_rep;
   vector[N] log_lik;
   vector[N] log_lik_new;
   vector<lower = 0., upper = 1.>[N] mu;

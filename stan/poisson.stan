@@ -5,7 +5,7 @@ data {
   // response
   // vectors are only real numbers
   // need to use an array
-  int<lower = 0> y[N];
+  array[N] int<lower = 0> y;
   // number of columns in the design matrix X
   int<lower=0> K;
   // design matrix X

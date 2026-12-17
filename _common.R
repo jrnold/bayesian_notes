@@ -37,7 +37,7 @@ rdoc_url <- function(pkg, fun) {
 }
 
 rdoc <- function(pkg, fun, full_name = FALSE) {
-  text <- if (full_name) stringr::str_c(pkg, "::", fun) else pkg
+  text <- if (full_name) stringr::str_c(pkg, "::", fun) else fun
   stringr::str_c("[", text, "](", rdoc_url(pkg, fun), ")")
 }
 

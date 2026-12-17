@@ -5,7 +5,7 @@ data {
   // response
   // vectors are only real numbers
   // need to use an array
-  int<lower = 0, upper = 1> y[N];
+  array[N] int<lower = 0, upper = 1> y;
   // need to pass mean of y since it is hard to cast integer to real types
   // in stan
   real y_mean;

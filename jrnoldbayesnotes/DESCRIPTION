@@ -18,7 +18,6 @@ Imports:
     bayesplot,
     bayz,
     ggmcmc,
-    interactionTest,
     glmnet,
     here,
     loo,
