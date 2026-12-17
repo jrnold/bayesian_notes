@@ -12,7 +12,7 @@ editor_options:
 library("rstan")
 library("rstanarm")
 # rstanarm automatically sets the theme
-theme_set(theme_gray())
+ggplot2::theme_set(ggplot2::theme_gray())
 library("bayz")
 library("tidyverse")
 library("broom")
@@ -46,7 +46,6 @@ thought of as the how.
 
 A particularly important case of shrinkage is sparse shrinkage.
 Sparse shrinkage estimators produce solutions that can be sparse, containing zeros.
-In the optimization case, shrinkage 
 The most well known of these is the lasso.
 
 For all of these examples we will be considering a linear regression with normal errors,
@@ -269,7 +268,7 @@ Additionally, it may be useful to truncate the values of $\nu$ to be greater
 than 2 to ensure a finite variance of the Student t distribution.
 
 The following figure plots the probability density functions for normal, Cauchy, and Student-t ($df = 4$) distributions.
-Relative to a normal distribution, Student-t distributions will place more prior probability mass closer to zero, and also more mass that the  distribution can be far large.
+Relative to a normal distribution, Student-t distributions will place more prior probability mass closer to zero.
 ```{r}
 tibble(x = seq(-5, 5, length.out = 100),
        `Normal` = dnorm(x),
@@ -308,8 +307,6 @@ $$
 n \to \infty \Rightarrow k / n \to 0 ,
 $$
 where $k$ is the true number of *non-zero* parameters, and $n$ is the number of observations.
-
-Of sparse shrinkage estimators for regression coefficients, the most popular optimization MAPS
 
 There are two main approaches to sparsity in Bayesian statistics [@CarvalhoPolsonScott2009a]:
 
@@ -465,8 +462,6 @@ However, it is less problematic than using the Student-t distribution because it
 
 The value of $\tau$ and the choice of its hyper-parameter has a big influence on the sparsity of the coefficients.
 
-## 
-
 @PiironenVehtari2017a treat the prior on $\tau$ as the implied prior on the number of effective parameters.
 The shrinkage can be understood as its influence on the number of effective parameters, $m_{eff}$,
 $$
@@ -596,7 +591,7 @@ It also follows that $\bar{\beta} \to 0$ as $\tau \to 0$, and $\bar{\beta} \to \
 
 ```{r}
 shrinkage_factor <- function(n, sigma = 1, tau = 1, sd_x = 1, lambda = 1) {
-  1 / 1 + n * tau ^ 2 * sd_x ^ 2 * lambda ^ 2 / sigma ^ 2
+  1 / (1 + n * tau ^ 2 * sd_x ^ 2 * lambda ^ 2 / sigma ^ 2)
 }
 ```
 
@@ -612,19 +607,8 @@ $$
 
 -  This is a measure of model complexity or model size
 
--  However, the interpretation as the "number of non-zero parameters" is less meaningful when the 
-
 -  The values of $\kappa_i$ can be used for thresholding. Carvalho et al suggest
    a decision rule of selecting variables where $\kappa_k < 1 / 2$.
-   
-I have not seen it described elsewhere, but the level of sparsification can be 
-summarized by comparing the variance of $\kappa_k$ given $m_eff$ to the case where all 
-$\kappa_k \in \{0, 1\}$. If all $\kappa_k$ are zero or one, then
-$$
-s_{\text{eff}} = \frac{\sum(\kappa_k - m_{\text{eff}} / K)^2}{(m_{\text{eff}} / K) (1 - m_{\text{eff}} / K)}
-$$
-If $s_{eff} = 1$, then all $\kappa_{k}$ are one or zero; if $s_{eff} = 0$, then all 
-$\kappa_{k} = m_{eff} / K$ (uniform shrinkage as with a normal prior).
 
 If the prior can be represented as a scale mixture of normal distributions,
 then the mean and variance of $m_{eff}$ are
@@ -651,7 +635,6 @@ shrinkage_factor <- function(n, lambda = 1, tau = 1, sigma = 1, sd_x = 1) {
 }
 ```
 
-Choose $
 ```{r}
 optimal_tau <- function(k0, K, n, sigma = 1) {
   k0 / (K - k0) * sigma / sqrt(n)
@@ -699,8 +682,8 @@ Before turning to full Bayesian estimation, we can produce MAP estimates for the
 
 ```{r}
 diabetes_map_lm <- lm(y ~ x, data = diabetes)
-diabetes_map_ridge <- glmnet(diabetes$x, diabetes$y, alpha = 1)
-diabetes_map_lasso <- glmnet(diabetes$x, diabetes$y, alpha = 0)
+diabetes_map_ridge <- glmnet(diabetes$x, diabetes$y, alpha = 0)
+diabetes_map_lasso <- glmnet(diabetes$x, diabetes$y, alpha = 1)
 ```
 Note that even though `x` was a matrix, we can use it on the right-hand-side of the formula, and the formula object knows to use the columns of it.
 
@@ -723,7 +706,7 @@ diabetes_coefpaths %>%
   labs(x = expression(-log(lambda)), y = expression(beta))
 ```
 Note that the $\lambda$ penalties are on different scales in the Lasso and ridge regression.
-Nevertheless we see that the ridge regression coefficients smoothly converge towards zero as $- \log(\lambda) \to 0$, while the lasso coefficients eventually hit zero and then are set to zero.
+Nevertheless we see that the ridge regression coefficients smoothly converge towards zero as $\lambda \to \infty$, while the lasso coefficients eventually hit zero.
 
 To put them on the same scale, instead of plotting the coefficient paths vs. $\lambda$ 
 we could instead plot it against the percent of deviance explained.
@@ -930,18 +913,6 @@ fit_diabetes[["lasso"]] <- stan_glm(y ~ x,
                      data = diabetes)
 ```
 
-### Example 
-
-Some fake sparse data[^sparse-fake]
-```{r}
-n <- 100
-p <- 100 # number of variables
-s <- 3 # number of variables with non-zero coefficients
-X <- matrix(rnorm(n * p), ncol = p)
-beta <- c(rep(5, s), rep(0, p - s))
-Y <- X %*% beta + rnorm(n)
-```
-
 ## Shrinkage with Correlated Variables
 
 Up until now, the various approaches modeled regression coefficients hierarchically, 
@@ -951,15 +922,13 @@ In many cases, theoretical results for them rely upon assuming uncorrelated pred
 In the MAP case:
 
 -  ridge regression will shrink both correlated variables
--  lasso will arbitrarily shrink one regression
+-  lasso will arbitrarily shrink one coefficient
 
 In full Bayes, highly correlated variables can produce posteriors that are harder
 to sample from. For example, producing divergences.
 
 Some alternative models for correlated variables.
 
--  using the PCA transformation of $X$ and using the previous 
--  `rstanarm::stan_lm` will shrink the regression QR decomposition by a
 -  Zellner's g-prior
 
 ## Variable Selection
@@ -984,4 +953,3 @@ However, we can calculate the posterior distribution and then use a second step 
 -   Ad hoc-rule for horseshoe prior: select if $\kappa_k < 0.5$ (Datta and Ghosh). This is the equivalent of the MPD rule.
 -   Decision problem: e.g. projpred, and Hahn and Carvalho.
 
-[^sparse-fake]: Data generating process used in <https://arxiv.org/pdf/1608.00354.pdf>.

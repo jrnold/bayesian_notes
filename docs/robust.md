@@ -1,4 +1,3 @@
-
 ---
 output: html_document
 editor_options:
@@ -9,14 +8,17 @@ editor_options:
 ## Prerequisites {-}
 
 
-```r
+``` r
 library("rstan")
+#> Warning: package 'rstan' was built under R version 4.6.2
+#> Warning: package 'StanHeaders' was built under R version 4.6.2
 library("tidyverse")
 library("rstanarm")
 library("bayz")
 library("loo")
 library("jrnold.bayes.notes")
 library("recipes")
+library("broom.mixed")
 ```
 
 ## Wide Tailed Distributions
@@ -24,19 +26,19 @@ library("recipes")
 Like OLS, Bayesian linear regression with normally distributed errors is
 sensitive to outliers.
 This is because the normal distribution has narrow tail probabilities,
-with approximately 99.8% of the probability within three standard deviations.
+with approximately 99.7% of the probability within three standard deviations.
 
 [Robust regression](https://en.wikipedia.org/wiki/Robust_regression) refers to regression methods which are less sensitive to outliers.
 Bayesian robust regression uses distributions with wider tails than the normal instead of the normal.
 This plots the normal, Double Exponential (Laplace), and Student-t ($df = 4$)
 distributions all with mean 0 and scale 1, and the surprise ($- log(p)$) at each point.
-Both the Student-$t$ and Double Exponential distributions have surprise values well below the normal in the ranges (-6, 6). [^tailareas]
-This means that outliers will have less of an affect on the log-posterior of models using these distributions.
-The regression line would need to move less  incorporate those observations since the error distribution will not consider them as unusual.
+Both the Student-$t$ and Double Exponential distributions have surprise values well below the normal in the range (-6, 6). [^tailareas]
+This means that outliers will have less of an effect on the log-posterior of models using these distributions.
+The regression line would need to move less to incorporate those observations since the error distribution will not consider them as unusual.
 
-<img src="robust_files/figure-html/unnamed-chunk-2-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="robust_files/figure-html/unnamed-chunk-1-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
-<img src="robust_files/figure-html/unnamed-chunk-3-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="robust_files/figure-html/unnamed-chunk-2-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
 ## Student-t distribution
 
@@ -44,28 +46,30 @@ The most commonly used Bayesian model for robust regression is a linear regressi
 $$
 y_i \sim \dt\left(\nu, \mu_i, \sigma \right)
 $$
-where $\nu \in \R^{+}$ is a degrees of freedom parameter, $\mu_i \in \R$ are observation specific locations often modeled with a regression, and and $\sigma \in R^{+}$ is a
+where $\nu \in \R^{+}$ is a degrees of freedom parameter, $\mu_i \in \R$ are observation specific locations often modeled with a regression, and $\sigma \in R^{+}$ is
 the scale parameter.
 
 Note that as $\nu \to \infty$, this model approaches an independent normal model, since
 the Student-t distribution asymptotically approaches the normal distribution as the degrees of freedom increases.
 For the value of $\nu$, either a low degrees of freedom $\nu \in (4, 6)$ can be used, or
 it can be given a prior distribution.
-For the Student-t distribution, the existence of various moments depends on the value of $\nu$: the mean exists for $\nu > 1$, variance for $\nu > 2$, and kurtosis for $\nu > 3$.
-As such, it is often useful to restrict the support of $\nu$ to at least 1 or 2 (or even higher) ensure the existence of a mean or variance.
+For the Student-t distribution, the existence of various moments depends on the value of $\nu$: the mean exists for $\nu > 1$, variance for $\nu > 2$, and kurtosis for $\nu > 4$.
+As such, it is often useful to restrict the support of $\nu$ to at least 1 or 2 (or even higher) to ensure the existence of a mean or variance.
 
 A reasonable prior distribution for the degrees of freedom parameter is a Gamma
 distribution with shape parameter 2, and an inverse-scale (rate) parameter of 0.1 [@JuarezSteel2010a,@Stan-prior-choices],
 $$
 \nu \sim \dgamma(2, 0.1) .
 $$
-<img src="robust_files/figure-html/unnamed-chunk-4-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="robust_files/figure-html/unnamed-chunk-3-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 This density places the majority of the prior mass for values $\nu < 50$, in which 
 the Student-$t$ distribution is substantively different from the Normal distribution,
 and also allows for all prior moments to exist.
 
 The Stan model that estimates this is `lm_student_t_1.stan`:
-<!--html_preserve--><pre class="stan">
+
+```{=html}
+<pre class="stan">
 <code>// lm_student_t_1.stan
 // Linear Model with Student-t Errors
 data {
@@ -122,7 +126,9 @@ generated quantities {
     log_lik[i] = student_t_lpdf(y[i] | nu, mu[i], sigma);
   }
 }</code>
-</pre><!--/html_preserve-->
+</pre>
+```
+
 
 As noted in [Heteroskedasticity], the Student-t distribution can be represented as a 
 scale-mixture of normal distributions, where the inverse-variances (precisions) follow 
@@ -135,7 +141,9 @@ y_i &\sim \dnorm\left(\mu_i, \omega^2 \lambda_i^2 \right) \\
 $$
 The scale mixture distribution of normal parameterization of the Student t distribution is useful for computational reasons.
 A Stan model that implements this scale mixture of normal distribution representation of the Student-t distribution is `lm_student_t_2.stan`:
-<!--html_preserve--><pre class="stan">
+
+```{=html}
+<pre class="stan">
 <code>// lm_student_t_2.stan
 // Linear Model with Student-t Errors
 data {
@@ -171,7 +179,7 @@ parameters {
 transformed parameters {
   vector[N] mu;
   vector[N] omega;
-  // observation variances
+  // observation scales
   for (n in 1:N) {
     omega[n] = sigma / sqrt(inv_lambda2[n]);
   }
@@ -188,7 +196,7 @@ model {
   half_nu = 0.5 * nu;
   inv_lambda2 ~ gamma(half_nu, half_nu);
   // likelihood with obs specific scales
-  y ~ normal(mu, sigma);
+  y ~ normal(mu, omega);
 }
 generated quantities {
   // simulate data from the posterior
@@ -196,15 +204,16 @@ generated quantities {
   // log-likelihood posterior
   vector[N * use_log_lik] log_lik;
   for (n in 1:num_elements(y_rep)) {
-    y_rep[n] = student_t_rng(nu, mu[n], omega[n]);
+    y_rep[n] = student_t_rng(nu, mu[n], sigma);
   }
   for (n in 1:num_elements(log_lik)) {
-    log_lik[n] = student_t_lpdf(y[n] | nu, mu[n], omega[n]);
+    log_lik[n] = student_t_lpdf(y[n] | nu, mu[n], sigma);
   }
 }</code>
-</pre><!--/html_preserve-->
+</pre>
+```
 
-Another reparameterization of these models that is useful computationally is 
+
 The variance of the Student-t distribution is a function of the scale and the degree-of-freedom parameters. 
 Suppose $X \sim \dt(\nu, \mu, \sigma)$, then
 $$
@@ -212,7 +221,7 @@ $$
 $$
 So variance of data can be fit better by *either* increasing $\nu$ or increasing the scale $\sigma$.
 This will create posterior correlations between the parameters, and make it more difficult to sample the posterior distribution.
-We can reparameterize the model to make $\sigma$ and $\nu$ less correlated by multiplying the scale by the degrees of freedom. 
+We can reparameterize the model to make $\sigma$ and $\nu$ less correlated by multiplying the scale by a function of the degrees of freedom.
 $$
 \begin{aligned}
 y_i \sim \dt\left(\nu, \mu_i, \sigma \sqrt{\frac{\nu - 2}{\nu}} \right)
@@ -225,17 +234,16 @@ $$
 
 ### Examples
 
-Estimate some examples with known outliers and compare to using a normal
-See the data examples `income_ineq`, `unionization`, and `econ_growth` in the
-associated **jrnold.bayes.notes** package.
+The data examples `income_ineq`, `unionization`, and `econ_growth` in the
+associated **jrnold.bayes.notes** package have known outliers.
 
 
-```r
+``` r
 data("econ_growth", package = "jrnold.bayes.notes")
 ```
 
 
-```r
+``` r
 rec_union <-
   recipe(union_density ~ left_government + labor_force_size + econ_conc,
        data = unionization) %>%
@@ -244,7 +252,7 @@ rec_union <-
   prep(retain = TRUE)
 ```
 
-```r
+``` r
 union_data <- lst(
   X = juice(rec_union, all_predictors(), composition = "matrix"),
   y = drop(juice(rec_union, all_outcomes(), composition = "matrix")),
@@ -253,14 +261,16 @@ union_data <- lst(
   scale_alpha = 10,
   scale_beta =rep(2.5, K),
   loc_sigma = 1,
+  rate_sigma = 1,
   use_y_rep = 1,
   use_log_lik = 1,
   d = 4
 )
+
 ```
 
 
-```r
+``` r
 rec_econ_growth <-
   recipe(econ_growth ~ labor_org + social_dem,
        data = econ_growth) %>%
@@ -270,7 +280,7 @@ rec_econ_growth <-
   prep(retain = TRUE)
 ```
 
-```r
+``` r
 econ_growth_data <- lst(
   X = juice(rec_econ_growth, all_predictors(), composition = "matrix"),
   y = drop(juice(rec_econ_growth, all_outcomes(), composition = "matrix")),
@@ -279,224 +289,67 @@ econ_growth_data <- lst(
   scale_alpha = 10,
   scale_beta =rep(2.5, K),
   loc_sigma = 1,
+  rate_sigma = 1,
   use_y_rep = 1,
   use_log_lik = 1,
   d = 4
 )
+
 ```
 
 
-```r
+``` r
 models <- list()
 models[["lm_normal_1"]] <- stan_model("stan/lm_normal_1.stan")
 ```
 
 
-```r
+``` r
 fits <- list()
 fits[["econ_normal"]] <- sampling(models[["lm_normal_1"]], data = econ_growth_data)
 ```
 
 
-```r
+``` r
 models[["lm_student_t_0"]] <- stan_model("stan/lm_student_t_0.stan")
 ```
 
 
-```r
+``` r
 fits[["econ_t0"]] <- sampling(models[["lm_student_t_0"]], data = econ_growth_data, refresh = -1)
 ```
 
 
-```r
+``` r
 models[["lm_student_t_1"]] <- stan_model("stan/lm_student_t_1.stan")
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core.hpp:14:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core/matrix_vari.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat/fun/Eigen_NumTraits.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/Eigen.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Dense:1:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Core:531:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core.hpp:14:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core/matrix_vari.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat/fun/Eigen_NumTraits.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/Eigen.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Dense:2:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/LU:47:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core.hpp:14:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core/matrix_vari.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat/fun/Eigen_NumTraits.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/Eigen.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Dense:3:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Cholesky:12:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Jacobi:29:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core.hpp:14:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core/matrix_vari.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat/fun/Eigen_NumTraits.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/Eigen.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Dense:3:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Cholesky:43:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core.hpp:14:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core/matrix_vari.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat/fun/Eigen_NumTraits.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/Eigen.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Dense:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/QR:17:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Householder:27:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core.hpp:14:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core/matrix_vari.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat/fun/Eigen_NumTraits.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/Eigen.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Dense:5:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/SVD:48:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core.hpp:14:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core/matrix_vari.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat/fun/Eigen_NumTraits.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/Eigen.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Dense:6:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Geometry:58:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core.hpp:14:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/core/matrix_vari.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat/fun/Eigen_NumTraits.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/Eigen.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Dense:7:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Eigenvalues:58:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:12:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat.hpp:83:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/csr_extract_u.hpp:6:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Sparse:26:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/SparseCore:66:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:12:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat.hpp:83:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/csr_extract_u.hpp:6:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Sparse:27:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/OrderingMethods:71:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:12:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat.hpp:83:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/csr_extract_u.hpp:6:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Sparse:29:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/SparseCholesky:43:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:12:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat.hpp:83:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/csr_extract_u.hpp:6:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Sparse:32:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/SparseQR:35:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> In file included from file199a4ffb80c1.cpp:8:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/src/stan/model/model_header.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math.hpp:4:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/rev/mat.hpp:12:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat.hpp:83:
-#> In file included from /Users/jrnold/Library/R/3.5/library/StanHeaders/include/stan/math/prim/mat/fun/csr_extract_u.hpp:6:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/Sparse:33:
-#> In file included from /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/IterativeLinearSolvers:46:
-#> /Users/jrnold/Library/R/3.5/library/RcppEigen/include/Eigen/src/Core/util/ReenableStupidWarnings.h:10:30: warning: pragma diagnostic pop could not pop, no matching push [-Wunknown-pragmas]
-#>     #pragma clang diagnostic pop
-#>                              ^
-#> 13 warnings generated.
-#> ld: warning: directory not found for option '-L/usr/local/opt/llvm/lib/clang/5.0.0/lib/darwin/'
 ```
 
 
-```r
+``` r
 fits[["mod_student_t_1"]]
 #> NULL
 fit_econ_t1 <- sampling(models[["lm_student_t_1"]], data = econ_growth_data, refresh = -1)
 ```
 
 
-```r
+``` r
 models[["lm_student_t_2"]] <- stan_model("stan/lm_student_t_2.stan")
 ```
 
 
-```r
+``` r
 fits[["econ_t2"]] <- sampling(models[["lm_student_t_2"]], data = econ_growth_data, refresh = -1)
-#> Warning: There were 1 chains where the estimated Bayesian Fraction of Missing Information was low. See
-#> http://mc-stan.org/misc/warnings.html#bfmi-low
+#> Warning: There were 18 divergent transitions after warmup. See
+#> https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+#> to find out why this is a problem and how to eliminate them.
 #> Warning: Examine the pairs() plot to diagnose sampling problems
+#> Warning: Bulk Effective Samples Size (ESS) is too low, indicating posterior means and medians may be unreliable.
+#> Running the chains for more iterations may help. See
+#> https://mc-stan.org/misc/warnings.html#bulk-ess
 ```
 
 
-```r
+``` r
 calc_loo <- function(x) {
   ll <- extract_log_lik(x, "log_lik", 
                         merge_chains = FALSE)
@@ -506,29 +359,27 @@ calc_loo <- function(x) {
 
 model_loo <- map(fits, calc_loo)
 #> Warning: Some Pareto k diagnostic values are too high. See help('pareto-k-diagnostic') for details.
-
 #> Warning: Some Pareto k diagnostic values are too high. See help('pareto-k-diagnostic') for details.
-#> Warning: Some Pareto k diagnostic values are slightly high. See help('pareto-k-diagnostic') for details.
 
 map(model_loo, ~ .x[["estimates"]]["elpd_loo", "Estimate"])
 #> $econ_normal
-#> [1] -22.7
+#> [1] -22.2
 #> 
 #> $econ_t0
-#> [1] -22.8
+#> [1] -22.4
 #> 
 #> $econ_t2
-#> [1] -22.2
+#> [1] -22.6
 ```
 
 
-```r
+``` r
 pars <- imap_dfr(fits, ~ mutate(tidyMCMC(.x, conf.int = TRUE), model = .y))
   
 ```
 
 
-```r
+``` r
 ggplot() +
   geom_pointrange(data = filter(pars, str_detect(term, "^y_rep")) %>%
                     mutate(id = as.integer(str_extract(term, "\\d+"))),
@@ -540,10 +391,10 @@ ggplot() +
   coord_flip()
 ```
 
-<img src="robust_files/figure-html/unnamed-chunk-14-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="robust_files/figure-html/unnamed-chunk-13-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
 
-```r
+``` r
 ggplot() +
   geom_pointrange(data = filter(pars, str_detect(term, "^beta")),
                 mapping = aes(x = term, y = estimate, ymin = conf.low, ymax = conf.high, colour = model),
@@ -551,22 +402,22 @@ ggplot() +
   coord_flip()
 ```
 
-<img src="robust_files/figure-html/unnamed-chunk-15-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="robust_files/figure-html/unnamed-chunk-14-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
 ## Robit
 
-The "robit" is a "robust" bivariate model.[@GelmanHill2007a, p. 125; @Liu2005a]
-For the link-function the robit uses the CDF of the Student-t distribution with $d$ degrees of freedom.
+The "robit" is a "robust" binary model.[@GelmanHill2007a, p. 125; @Liu2005a]
+For the link-function the robit uses the CDF of the Student-t distribution with $\nu$ degrees of freedom.
 $$
 \begin{aligned}[t]
 y_i &\sim \dBinom \left(n_i, \pi_i \right) \\
-\pi_i &= \int_{-\infty}^{\eta_i} \mathsf{StudentT}(x | \nu, 0, (\nu - 2)/ \nu) dx \\
+\pi_i &= \int_{-\infty}^{\eta_i} \mathsf{StudentT}(x | \nu, 0, \sqrt{(\nu - 2)/ \nu}) dx \\
 \eta_i &= \alpha + X \beta
 \end{aligned}
 $$
-Since the variance of a random variable distributed Student-$t$ is $d / d - 2$, the scale fixes the variance of the distribution at 1.
-Fixing the variance of the Student-$t$ distribution is not necessary if $d$ is fixed, but is necessary if $d$ were modeled as a parameter.
-Where $\nu$ is given a low degrees of freedom $\nu \in [3, 7]$, or a prior distribution.
+Since the variance of a random variable distributed Student-$t$ is $\nu / (\nu - 2)$, the scale fixes the variance of the distribution at 1.
+Fixing the variance of the Student-$t$ distribution is not necessary if $\nu$ is fixed, but is necessary if $\nu$ were modeled as a parameter.
+The degrees of freedom $\nu$ is either fixed at a low value, $\nu \in [3, 7]$, or given a prior distribution.
 
 ## Quantile regression
 
@@ -578,9 +429,9 @@ $$
 $$
 The Bayesian analog is the [Laplace distribution](https://en.wikipedia.org/wiki/Laplace_distribution),
 $$
-\dlaplace(x | \mu, \sigma) = \frac{1}{2 \sigma} \left( - \frac{|x - \mu|}{\sigma} \right) .
+\dlaplace(x | \mu, \sigma) = \frac{1}{2 \sigma} \exp \left( - \frac{|x - \mu|}{\sigma} \right) .
 $$
-The Laplace distribution is analogous to least absolute deviations because the kernel of the distribution is $|x - \mu|$, so minimizing the likelihood will also minimize the least absolute distances.
+The Laplace distribution is analogous to least absolute deviations because the kernel of the distribution is $|x - \mu|$, so maximizing the likelihood will also minimize the least absolute distances.
 
 Thus, a linear regression with Laplace errors is analogous to a median regression.
 $$

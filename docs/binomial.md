@@ -1,4 +1,3 @@
-
 ---
 output: html_document
 editor_options:
@@ -9,8 +8,10 @@ editor_options:
 ## Prerequisites {-}
 
 
-```r
+``` r
 library("rstan")
+#> Warning: package 'rstan' was built under R version 4.6.2
+#> Warning: package 'StanHeaders' was built under R version 4.6.2
 library("rstanarm")
 library("tidyverse")
 library("recipes")
@@ -19,7 +20,7 @@ library("bayz")
 
 ## Introduction
 
-Binomial models are used to an outcome that is a bounded integer,
+Binomial models are used to model an outcome that is a bounded integer,
 $$
 y_i \in 0, 1, 2, \dots, n .
 $$
@@ -43,9 +44,9 @@ $$
 
 Depending on the [link function](#link-functions), these are  logit and probit models that appear in the literature.
 
-## Link Functions {link-function}
+## Link Functions {#link-functions}
 
-The parameter $\pi \in (0, 1)$ is often modeled with a link function is and a linear predictor.
+The parameter $\pi \in (0, 1)$ is often modeled with a link function and a linear predictor.
 $$
 \pi_i = g^{-1}(\vec{x}_i \vec{\beta})
 $$
@@ -56,7 +57,7 @@ There are several common link functions, but they all have to map $R \to (0, 1)$
     $$
     \pi_i = \logistic(x_i\T \beta) = \frac{1}{1 + \exp(- x_i\T\beta)} .
     $$
-    Stan function `softmax`.
+    Stan function `inv_logit`.
 
 -   **Probit:** The CDF of the normal distribution.
     $$
@@ -66,7 +67,7 @@ There are several common link functions, but they all have to map $R \to (0, 1)$
 
 -   **cauchit**: The CDF of the Cauchy distribution. Stan function `cauchy_cdf`.
 
--   **cloglog**: The inverse of the conditional log-log function (cloglog) is
+-   **cloglog**: The inverse of the complementary log-log function (cloglog) is
     $$
     \pi_i = 1 - \exp(-\exp(x_i\T \beta)) .
     $$
@@ -78,7 +79,7 @@ Of these link functions, the probit has the narrowest tails (sensitivity to outl
 The [cloglog](https://en.wikipedia.org/wiki/Generalized_linear_model) function is different in that it is asymmetric.[^cloglog]
 At zero its value is above 0.5, whereas the cauchit, logit, and probit links all equal 0.5 at 0,
 
-```r
+``` r
 make.link("cloglog")$linkinv(0)
 #> [1] 0.632
 ```
@@ -86,7 +87,7 @@ make.link("cloglog")$linkinv(0)
 [^cloglog]: @BeckKatzTucker1998a show that the cloglog link function can be derived from a grouped duration model with binary response variables.
 
 
-```r
+``` r
 map(c("logit", "probit", "cauchit", "cloglog"),  make.link) %>%
 map_df(
   function(link) {
@@ -99,7 +100,10 @@ map_df(
   geom_line()
 ```
 
-<img src="binomial_files/figure-html/unnamed-chunk-3-1.png" width="70%" style="display: block; margin: auto;" />
+<div class="figure" style="text-align: center">
+<img src="binomial_files/figure-html/unnamed-chunk-2-1.png" alt="Plot of common binomial link functions" width="70%" />
+<p class="caption">(\#fig:unnamed-chunk-2)Plot of common binomial link functions</p>
+</div>
 
 Notes:
 
@@ -112,11 +116,11 @@ In Stan, the Binomial distribution has two implementations:
 -   `binomial_lpdf`
 -   `binomial_logit_lpdf`.
 
-The later implementation is for numeric stability.
+The latter implementation is for numeric stability.
 Taking an exponential of a value can be numerically unstable, and `binomial_logit_lpdf` input is on the logit scale:
 Whereas,
 $$
-y_i \sim \mathsf{binomial}(1 / (1 + \exp(x_i \beta)))
+y_i \sim \mathsf{binomial}(1 / (1 + \exp(- x_i \beta)))
 $$
 the following is true,
 $$
@@ -125,19 +129,19 @@ $$
 
 ### Example: Vote Turnout
 
-Estimate a model of vote turnout in the 1992 from the American National Election Survey (ANES) as a function of race, age, and education.
-The data and example is from the Zelig library [Zelig](https://www.rdocumentation.org/packages/Zelig/topics/turnout).[^ex-logit]
+Estimate a model of vote turnout in 1992 from the American National Election Survey (ANES) as a function of race, age, and education.
+The data and example is from the Zelig library [turnout](https://www.rdocumentation.org/packages/Zelig/topics/turnout).[^ex-logit]
 You can load it with
 
-```r
+``` r
 data("turnout", package = "ZeligData")
 ```
 
-### Stan
-
 A general Stan model for estimating logit models is:
 
-<!--html_preserve--><pre class="stan">
+
+```{=html}
+<pre class="stan">
 <code>// bernoulli_logit_1.stan
 data {
   // number of observations
@@ -145,7 +149,7 @@ data {
   // response
   // vectors are only real numbers
   // need to use an array
-  int<lower = 0, upper = 1> y[N];
+  array[N] int<lower = 0, upper = 1> y;
   // number of columns in the design matrix X
   int<lower=0> K;
   // design matrix X
@@ -187,10 +191,12 @@ generated quantities {
     log_lik[i] = bernoulli_logit_lpmf(y[i] | eta[i]);
   }
 }</code>
-</pre><!--/html_preserve-->
+</pre>
+```
 
 
-```r
+
+``` r
 data("turnout", package = "ZeligData")
 ```
 
@@ -199,19 +205,20 @@ Vote choice (`vote`) is modeled as a function of age, age-squared, income, and r
 Preprocess the data to create the design matrix, `X`, and the response `y` using the **recipes** package.
 We will need to center and scale the design matrix.
 
-```r
+``` r
 turnout <- mutate(turnout, white = as.numeric(race == "white"))
 rec_turnout <- recipe(vote ~ income + age + white,
                       data = turnout) %>%
   step_poly(age, options = list(degree = 2)) %>%
   prep(data = turnout, retain = TRUE)
+#> The `degree` argument is now a main argument instead of being within `options`.
 X <- juice(rec_turnout, all_predictors(), composition = "matrix")
 y <- juice(rec_turnout, all_outcomes(), composition = "matrix") %>%
   drop()
 ```
 
 
-```r
+``` r
 mod1_data <- list(
   X = X,
   N = nrow(X),
@@ -231,7 +238,7 @@ mod1_data <- list(
 The **rstanarm** package can estimate binomial models using the function `stan_glm`:
 
 
-```r
+``` r
 fit2 <- stan_glm(vote ~ income + age + white, data = turnout)
 ```
 

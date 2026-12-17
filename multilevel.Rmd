@@ -7,7 +7,7 @@ editor_options:
 
 ```{r include=FALSE}
 library("rstanarm")
-ggplot2::theme_set(theme_minimal())
+ggplot2::theme_set(ggplot2::theme_minimal())
 ```
 
 ```{r message=FALSE}
@@ -15,6 +15,7 @@ library("rstan")
 library("rstanarm")
 library("tidyverse")
 library("broom")
+library("broom.mixed")
 ```
 
 Multilevel models are a commonly used hierarchical model.
@@ -206,7 +207,7 @@ This is partly derived from a [Stan Case Study](http://mc-stan.org/documentation
 
 ### Data
 
-The `r rdoc("radon", "rstanarm")` data is included in the `r rpkg("rstanarm")` package.
+The `r rdoc("rstanarm", "radon")` data is included in the `r rpkg("rstanarm")` package.
 ```{r}
 data("radon", package = "rstanarm")
 glimpse(radon)
@@ -257,8 +258,6 @@ ggplot(radon_county, aes(y = log_radon_mean,
   geom_point()
 ```
 Much of this can be explained simply by sampling error.
-
-## Radon Example
 
 In this example we want to model the amount of radon (log scale) in a home.
 Let $y_i$ be the *centered* and *scaled* log amount of radon in home $i$.
@@ -553,11 +552,11 @@ library("lme4")
 
 Complete pooling
 ```{r}
-fit_pooled <- lm(log_radon ~ county + floor, data = radon)
+fit_pooled <- lm(log_radon ~ floor, data = radon)
 ```
 County-varying intercepts with no-pooling
 ```{r}
-fit_intercept_nopool <- lm(log_radon ~ floor, data = radon)
+fit_intercept_nopool <- lm(log_radon ~ county + floor, data = radon)
 ```
 County-varying intercepts with partial-pooling
 ```{r}
@@ -573,18 +572,18 @@ fit_slope_partial <- lmer(log_radon ~ (1 + floor | county), data = radon)
 ```
 
 We can also include a county-level variable (`log_uranium`) in various models:
-With no-pooling,
+With complete pooling,
 ```{r}
-fit_slope_partial <- lm(log_radon ~ floor + log_uranium, data = radon)
+fit_uranium_pooled <- lm(log_radon ~ floor + log_uranium, data = radon)
 ```
 With varying-intercepts
 ```{r}
-fit_slope_partial <- lmer(log_radon ~ (1 | county) + floor + log_uranium,
-                          data = radon)
+fit_uranium_intercept <- lmer(log_radon ~ (1 | county) + floor + log_uranium,
+                              data = radon)
 ```
 With varying-intercepts and slopes,
 ```{r}
-fit_slope_partial <- lmer(log_radon ~ (1 + floor | county) +  log_uranium,
+fit_uranium_slope <- lmer(log_radon ~ (1 + floor | county) + log_uranium,
                           data = radon)
 ```
 
@@ -688,22 +687,6 @@ See also
 -   <http://twiecki.github.io/blog/2017/02/08/bayesian-hierchical-non-centered/>
 -   <https://arxiv.org/pdf/1312.0906.pdf>
 -   <https://www.youtube.com/watch?v=pHsuIaPbNbY&t=8s>
-
-## Extensions
-
--   Including group-level covariates
-
--   Prior distributions for hierarchical scale
-
--   Prediction. Hierarchical models can be use
-
-    -   new obs in existing groups
-    -   new group
-    -   new obs in new group
-
--   Modeling correlation between intercept and slopes
-
--   Non-nested models
 
 ## Miscellaneous
 

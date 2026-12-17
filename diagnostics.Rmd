@@ -13,7 +13,7 @@ There are two parts of checking a Bayesian model:
 
 This chapter covers the former.
 
-Also see the `r rpkg("bayesplot")` vignette [Visual MCMC diagnostics using the bayesplot package](https://cran.r-project.org/web/packages/bayesplot/vignettes/MCMC-diagnostics.html), which though specific to the provides, provides a good overview of these diagnostics.
+Also see the `r rpkg("bayesplot")` vignette [Visual MCMC diagnostics using the bayesplot package](https://cran.r-project.org/web/packages/bayesplot/vignettes/MCMC-diagnostics.html), which provides a good overview of these diagnostics.
 
 ## Prerequisites {-}
 
@@ -48,8 +48,6 @@ Additionally, the split $\hat{R}$ tests for convergence by splitting the chain i
 
 See @Stan2016a [Sec 28.2] for the equations to calculate these.
 
-**TODO:** Examples of passing and non-passing $\hat{R}$ chains using fake data generated from known functions with a given autocorrelation.
-
 **Rule of Thumb:** The rule of thumb is that R-hat values for all parameters are less than 1.1 [source](https://cran.r-project.org/web/packages/rstanarm/vignettes/rstanarm.html).
 Note that **all** parameters must show convergence.
 This is a necessary but not sufficient condition for convergence.
@@ -73,7 +71,6 @@ Suppose that the $\rho_t$ is the ACF function of a sample of size $N$, the effec
 $$
 N_{eff} = \frac{N}{\sum_{t = -\infty}^\infty \rho_t} = \frac{N}{1 + 2 \sum_{t = 1}^\infty \rho_t}.
 $$
-**TODO** show that if $\rho_t = 1$ for all $t$ then $N_{eff} = 1$, and if $\rho_t = 0$ for all $t$ then $N_{eff} = N$
 
 Computing the effective sample size requires calculating an autocorrelation.
 A multi-chain estimate of the autocorrelation is found by computing the *variogram* with the correlations for all lags,
@@ -123,7 +120,7 @@ sims <- map_df(c(0, 0.5, 0.75, 0.99),
 )
 ```
 
-```{r fig.caption = sprintf("Effective sample size for time series of %d and varying autocorrelation", n)}
+```{r fig.cap = sprintf("Effective sample size for time series of length %d and varying autocorrelation", n)}
 ggplot(sims, aes(x = x, y = y)) +
   geom_line() +
   facet_wrap(~ label, scales = "free_y") +
@@ -217,7 +214,7 @@ See @FlegalHaranJones2008a and the `r rpkg("mcmcse")` for methods to calculate M
 
 @FlegalHaranJones2008a argues for using ESS as a stopping rule and convergence diagnostic for Bayesian inference.
 
-The estimation of standard errors for quantiles, as would be used in is more complicated. See the package `r rpkg("mcmcse")` for Monte Carlo standard errors of quantiles (though calculated in a different method than **rstan**).
+The estimation of standard errors for quantiles is more complicated. See the package `r rpkg("mcmcse")` for Monte Carlo standard errors of quantiles (though calculated in a different method than **rstan**).
 
 -   @BDA3 [Sec. 10.5]
 -   @FlegalHaranJones2008a
@@ -244,7 +241,7 @@ The other alternative is to reparameterize the models.
 
 ### Divergent transitions
 
-The details of the HMC are technical and can be found **TODO**. The gist of the problem is that Stan is using a discrete approximation of a continuous function when integrating.
+The details of HMC are technical; see @Betancourt2017c. The gist of the problem is that Stan is using a discrete approximation of a continuous function when integrating.
 If the step sizes are too large, the discrete approximation does not work.
 Helpfully, when the approximation is poor it does not fail without any indication but will produce "divergent transitions".
 
@@ -271,7 +268,7 @@ This is rather technical. See @Betancourt2016a.
 
 ## Debugging Bayesian Computing
 
-See @BDA3 [p. 270], ...
+See @BDA3 [p. 270].
 
 1.  Pick a reasonable value for the "true" parameter vector $\theta^* \sim p(\theta)$. This should be a random draw from the prior, but if $\theta$ is uninformative, then any reasonable value of $\theta$ should work.
 1.  Draw all other parameters that are conditional on $\theta^*$.

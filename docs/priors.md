@@ -1,11 +1,8 @@
-
 # Priors
 
 > Yeah, well, you know, that’s just, like, your opinion, man. — The Dude (*The Big Lebowski*)
 
 ## Levels of Priors
-
-The levels of 
 
 1.  Flat prior
 1.  Vague but proper prior, e.g. $\dnorm(. | 0, 1e6)$
@@ -28,14 +25,21 @@ In the case of a conjugate prior, the posterior distribution is in the same fami
 
 Here is a diagram of a few common conjugate priors.[^conjugate]
 
-<!--html_preserve--><div id="htmlwidget-7b9c6fa48fa4c8fa33d4" style="width:70%;height:355.968px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-7b9c6fa48fa4c8fa33d4">{"x":{"diagram":"digraph conjugate_gamma {\n  node[shape = box, fontname = Helvetica]\n  gamma[label = Gamma]\n  normal[label = Normal]\n  poisson[label = Poisson]\n  lognormal[label = lognormal]\n  exp[label = Exponential]\n\n  gamma -> gamma [label = \"β\"]\n  normal -> normal [label = \"μ\"]\n  normal -> gamma [label = \"τ\"]\n  lognormal -> gamma [label = \"τ\"]\n  lognormal -> normal [label = \"μ\"]\n  exp -> gamma [label = \"μ\"]\n  poisson -> gamma [label = \"𝛌\"]\n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script><!--/html_preserve--><!--html_preserve--><div id="htmlwidget-6b0c92872b7b9e9b3dd4" style="width:70%;height:355.968px;" class="grViz html-widget"></div>
-<script type="application/json" data-for="htmlwidget-6b0c92872b7b9e9b3dd4">{"x":{"diagram":"digraph conjugate_beta {\n  node[shape = box, fontname = Helvetica]\n  geometric[label = Geometric]\n  beta[label = Beta]\n  binomial[label = Binomial]\n  bernoulli[label = Bernoulli]\n  negbin[label = \"Negative Binomial\"]\n\n  geometric -> beta [label = \"p\"]\n  binomial -> beta [label = \"p\"]\n  negbin -> beta [label = \"p\"]\n  bernoulli -> beta [label = \"p\"]\n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script><!--/html_preserve-->
+
+```{=html}
+<div class="grViz html-widget html-fill-item" id="htmlwidget-067e0842a7474a17cbfa" style="width:70%;height:415.296px;"></div>
+<script type="application/json" data-for="htmlwidget-067e0842a7474a17cbfa">{"x":{"diagram":"digraph conjugate_gamma {\n  node[shape = box, fontname = Helvetica]\n  gamma[label = Gamma]\n  normal[label = Normal]\n  poisson[label = Poisson]\n  lognormal[label = lognormal]\n  exp[label = Exponential]\n\n  gamma -> gamma [label = \"β\"]\n  normal -> normal [label = \"μ\"]\n  normal -> gamma [label = \"τ\"]\n  lognormal -> gamma [label = \"τ\"]\n  lognormal -> normal [label = \"μ\"]\n  exp -> gamma [label = \"μ\"]\n  poisson -> gamma [label = \"𝛌\"]\n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+```
+
+```{=html}
+<div class="grViz html-widget html-fill-item" id="htmlwidget-6970d865b84bce2cea21" style="width:70%;height:415.296px;"></div>
+<script type="application/json" data-for="htmlwidget-6970d865b84bce2cea21">{"x":{"diagram":"digraph conjugate_beta {\n  node[shape = box, fontname = Helvetica]\n  geometric[label = Geometric]\n  beta[label = Beta]\n  binomial[label = Binomial]\n  bernoulli[label = Bernoulli]\n  negbin[label = \"Negative Binomial\"]\n\n  geometric -> beta [label = \"p\"]\n  binomial -> beta [label = \"p\"]\n  negbin -> beta [label = \"p\"]\n  bernoulli -> beta [label = \"p\"]\n}","config":{"engine":"dot","options":null}},"evals":[],"jsHooks":[]}</script>
+```
+
 
 [^conjugate]: Based on John Cook's a [Diagram of Conjugate Prior distributions](https://www.johndcook.com/blog/conjugate_prior_diagram/).
 
 The table in the Wikipedia page for [Conjugate priors](https://en.wikipedia.org/wiki/Conjugate_prior#cite_note-beta-interp-4) is as complete as any out there.
-@Fink1997a for a compendium of references.
 Also see [Distributions] for more information about probability distributions.
 
 ### Binomial-Beta
@@ -74,7 +78,7 @@ $$
 
 The multinomial distribution is a generalization of the binomial distribution with $K$ categories instead of 2.
 
-If $K \in \n$, $N \in \N$, and $\theta \in K-\text{simplex}$, then for $y \in \N^{K}$ such that $\sum_{k = 1}^K y_k = N$,
+If $K \in \N$, $N \in \N$, and $\theta \in K-\text{simplex}$, then for $y \in \N^{K}$ such that $\sum_{k = 1}^K y_k = N$,
 $$
 \dmultinom(y | \theta) = \binom{N}{y_1, \dots, y_K} \prod_{k = 1}^{K} \theta_k^{y_k},
 $$
@@ -117,9 +121,9 @@ $$
 
 $$
 \begin{aligned}[t]
-p(\mu | \mu_0, \sigma_0) &= \dnorm(\mu | \mu, \sigma_0^2) && \text{Normal prior} \\
+p(\mu | \mu_0, \sigma_0) &= \dnorm(\mu | \mu_0, \sigma_0^2) && \text{Normal prior} \\
 p(y | \mu) &= \dnorm(y | \mu, \sigma^2)  && \text{Normal likelihood} \\
-p(\mu | y, \mu, \sigma^2, \mu_0, \sigma_0^2) &= \dbeta(\mu | \tilde{\mu}, \tilde{\sigma}^2) && \text{Normal posterior} \\
+p(\mu | y, \mu, \sigma^2, \mu_0, \sigma_0^2) &= \dnorm(\mu | \tilde{\mu}, \tilde{\sigma}^2) && \text{Normal posterior} \\
 \tilde{\mu} &= \tilde{\sigma}^{2} \left(\frac{\mu_0}{\sigma_0^2} + \frac{y}{\sigma^2} \right) \\
 \tilde{\sigma}^2 &= \left(\frac{1}{\sigma_0^2} +\frac{1}{\sigma^2}\right)^{-1} \\
 \end{aligned}
@@ -138,7 +142,7 @@ $$
 
 ## Cromwell's Rule
 
-The use of priors should placing a probability of 0 or 1 on events be avoided except where those events are excluded by logical impossibility.
+The use of priors placing a probability of 0 or 1 on events should be avoided except where those events are excluded by logical impossibility.
 If a prior places probabilities of 0 or 1 on an event, then no amount of data can update that prior.
 
 The name, Cromwell's Rule, comes from a quote of Oliver Cromwell,
@@ -149,23 +153,23 @@ Lindley (1991) describes it as
 
 > Leave a little probability for the moon being made of green cheese; it can be as small as 1 in a million, but have it there since otherwise an army of astronauts returning with samples of the said cheese will leave you unmoved.
 
-If $p(\theta = x) = 0$, then for a value of $x$, then the posterior distribution is always zero.
+If $p(\theta = x) = 0$ for a value of $x$, then the posterior distribution is always zero.
 $$
 p(\theta = x | y) \propto p(y | \theta = x) p(\theta = x) = 0
 $$
 
 ## Asymptotics
 
-As the sample size increases, the Bayesian distribution converges to a normal distribution centered on the true value of the parameter.
+As the sample size increases, the posterior distribution converges to a normal distribution centered on the true value of the parameter.
 
-Suppose data $y_1, \dots, y_n \sim$ are an iid sample from the distribution $f(y)$.
+Suppose data $y_1, \dots, y_n$ are an iid sample from the distribution $f(y)$.
 Suppose that the data are modeled with a parametric family $p(y | \theta)$ and a prior distribution $p(\theta)$.
 
 If the data distribution is included in the parametric family, meaning that there exists a $\theta_0$ such that $p(y | \theta_0) = f(y)$, then the posterior distribution is *consistent* in that it converges to the true parameter value $\theta_0$ as $n \to \infty$.
 
-Otherwise, the posterior convergences to the distribution $p(y | \theta)$ closes to the true distribution.
+Otherwise, the posterior converges to the distribution $p(y | \theta)$ closest to the true distribution.
 
-As $n \to infty$, the likelihood dominates the posterior distribution.
+As $n \to \infty$, the likelihood dominates the posterior distribution.
 
 There are cases in which the normal approximation is incorrect.
 
@@ -180,7 +184,7 @@ There are cases in which the normal approximation is incorrect.
 
 ## Proper and Improper Priors
 
-A prior distribution $p(\theta)$ is an improper when it is not a probability distribution, meaning
+A prior distribution $p(\theta)$ is improper when it is not a probability distribution, meaning
 $$
 \int p(\theta) \,d\theta = \infty .
 $$
@@ -194,7 +198,7 @@ Improper priors can be used, because in some cases, the posterior distribution c
 
 | Prior    | Posterior |
 | -------- | --------- |
-| Improper | ?         |
+| Improper |           |
 | Proper   | Proper    |
 
 One common case of this is a linear regression model with improper priors.
@@ -207,13 +211,13 @@ $$
 If the number of observations (rows of $X$) is less than the number of
 independent columns in $X$ (variables plus the constant), then the MLE of
 $\beta$ is undefined, and also the posterior distribution is improper.
-But if alter that model to include a proper prior,
+But if we alter that model to include a proper prior,
 $$
 p(\beta, \sigma | y, X) =
 \begin{cases}
 y &\sim \dnorm(X \beta, \sigma^{2} I) \\
 \beta & \sim \dnorm(\mu_\beta, \Sigma_\beta) \\
-\gamma &\sim p(\gamma)
+\sigma &\sim p(\sigma)
 \end{cases}
 $$
 then we can estimate $p(\beta, \sigma | y, X)$ even if the number of
@@ -221,7 +225,7 @@ observations is less than the number of variables. Consider the case if we
 observe *no* data; then the posterior distribution is equal to the prior, and
 since the prior is a proper distribution, so is the posterior.
 
-However, because a proper posterior allows for estimating a posterior, does
+However, because a proper posterior allows for estimating a posterior, that does not
 imply that the posterior distribution is any "good". But that is the role of
 the evaluation step in Bayesian analysis. In the cases where an improper prior
 would lead to an improper posterior, the choice of the prior is important
@@ -229,24 +233,22 @@ because the prior will dominate the shape of the posterior distribution.
 
 One way of thinking about many "identification" assumptions in MLE models is
 that they can loosely be considered "priors". What is called the likelihood and
-what is called the the prior is not well-defined, and often the choice of of
+what is called the prior is not well-defined, and often the choice of
 likelihood functions is both subjective and the most important part of the
 analysis.
 
 Regarding improper priors, also see the asymptotic results that the posterior
 distribution increasingly depends on the likelihood as sample size increases.
 
-Stan: If no prior distributions is specified for a parameter, it is given an
+Stan: If no prior distribution is specified for a parameter, it is given an
 improper prior distribution on $(-\infty, +\infty)$ after transforming the
 parameter to its constrained scale.
 
 ## Hyperpriors and Hyperparameters
 
 A hyperparameter is a parameter in a prior.
-A hyperprior is a term for a prior on
 
 Consider the case of a binomial likelihood with a beta prior on the proportion parameter $\theta$.
-The observed value of $n$ and the $N$
 $$
 \begin{aligned}[t]
 p(n | \theta) &\sim \dBinom(N, \theta) && \text{likelihood for } n \\
@@ -254,7 +256,7 @@ p(\theta) &\sim \dbeta(a, b)  && \text{prior on } \theta \\
 \end{aligned}
 $$
 This is a model of the posterior distribution of $\theta$ given the data,
-where the data consists of the $n$ successes, the total number of trails $N$, *and* $a$ and $b$, the assumed shape parameters of the beta prior on $\theta$.
+where the data consists of the $n$ successes, the total number of trials $N$, *and* $a$ and $b$, the assumed shape parameters of the beta prior on $\theta$.
 Thus our posterior distribution is,
 $$
 p(\theta | n, N, a, b) .
@@ -275,7 +277,7 @@ Since one parameter in the model ($\theta$) is a function of other parameters, $
 ## References
 
 -   [Stan Wiki](https://github.com/stan-dev/stan/wiki/Prior-Choice-Recommendations) and the [rstanarm](https://cran.r-project.org/web/packages/rstanarm/vignettes/priors.html) vignette includes comprehensive advice for prior choice recommendations.
--   @Betancourt2017a provides numerical simulation of how the shapes of weakly informative priors affects inferences.
+-   @Betancourt2017a provides numerical simulation of how the shapes of weakly informative priors affect inferences.
 -   @Stan2016a for discussion of some types of priors in regression models
 -   @ChungRabe-HeskethDorieEtAl2013a discuss scale priors in penalized MLE models
 -   @GelmanJakulinPittauEtAl2008a discusses using Cauchy(0, 2.5) for prior distributions

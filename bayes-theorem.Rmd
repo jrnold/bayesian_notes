@@ -196,7 +196,7 @@ group_by(science, x) %>%
 
 ### Questions
 
-1.  $p$-value hacking is a process by which a researcher ensures that their test has a statistically significant result. What term does this affect? If you know a study was p-value hacked, what is the posterior distribution
+1.  $p$-value hacking is a process by which a researcher ensures that their test has a statistically significant result. What term does this affect?
 
 1.  Suppose a paper finds support for a novel and counter-intuitive theory. What parameter would that affect? Would it result in a higher or lower posterior probability?
 
@@ -216,19 +216,11 @@ group_by(science, x) %>%
 
 1.  A study produces a statistically significant result, with a $p$-value of 0.01. The PI explains the results to the press saying that there is only a 1% chance that the findings are false. Is that interpretation of the p-value correct? If not, why not?
 
-1.  Calculate the [Kullback-Leibler](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence) divergence between  
-    $$
-    KL(\Pr(H|D) || \Pr(H)) = \sum \Pr(H | D) \log \frac{\Pr(H | D)}
-    $$
-
-Which event has more information, $D$ or $\lnot D$?
-
 ## Measurement Error and Rare Events in Surveys
 
 Suppose a survey includes 20,000 respondents.[^cces]
 Of them 19,500 are citizens and 500 are not.
 Suppose that 99.9% of the time, the survey question response is correct (citizens respond that they are citizens, and non-citizens respond that they are non-citizens).
-The survey against voting records, which provides the estimate $P(v = 1 | c = 0) = 0.7$.
 
 What is the probability of being a non-citizen given that a person reported being a non-citizen?
 

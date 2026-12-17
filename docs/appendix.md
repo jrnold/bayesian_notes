@@ -1,10 +1,9 @@
-
 # Appendix {-}
 
 ## Prerequisites {-}
 
 
-```r
+``` r
 library("tidyverse")
 library("stringr")
 library("bayz")
@@ -18,7 +17,7 @@ modeled data            Data, assigned distribution
 unmodeled data          Data not given a distribution
 modeled parameters      Parameters with an informative prior distribution
 unmodeled parameters    Parameters with non-informative prior distribution
-derived quantities      Variables defined deterministicically
+derived quantities      Variables defined deterministically
 
 See @GelmanHill2007a [p. 366]
 
@@ -38,7 +37,7 @@ Y = \mu + \sigma X,
 $$
 is equivalent to $Y \sim \dnorm(\mu, \sigma)$ (normal with mean $\mu$ and standard deviation $\sigma$).
 
-** Student-t distribution** (including Cauchy):
+**Student-t distribution** (including Cauchy):
 $$
 \begin{aligned}[t]
 X &\sim \dt{\nu}(0, 1) \\
@@ -52,7 +51,7 @@ $$
 i.e. $Y$ is distributed Student-$t$ with location $\mu$ and scale $\sigma$.
 
 
-In Stan, it can be useful parameterize distributions in terms of a mean 0, scale 1 parameters, and separate parameters for the locations and scales. E.g. with normal distributions,
+In Stan, it can be useful to parameterize distributions in terms of a mean 0, scale 1 parameters, and separate parameters for the locations and scales. E.g. with normal distributions,
 ```
 parameters {
   real mu;
@@ -93,7 +92,7 @@ And in HMC, it may induce a more tractable posterior density.
 
 ### Covariance-Correlation Matrix Decomposition
 
-The suggested method for modeling covariance matrices in Stan is the separation strategy which decomposes a covariance matrix $\Sigma$ can be decomposed into a standard deviation vector $\sigma$,  and a correlation matrix $R$ [@BarnardMcCullochMeng2000a],
+The suggested method for modeling covariance matrices in Stan is the separation strategy which decomposes a covariance matrix $\Sigma$ into a standard deviation vector $\sigma$,  and a correlation matrix $R$ [@BarnardMcCullochMeng2000a],
 $$
 \Sigma = \diag(\sigma) R \diag(\sigma) .
 $$
@@ -105,13 +104,13 @@ The [rstanarm](https://github.com/stan-dev/rstanarm/wiki/Prior-distributions) `d
 a diagonal variance matrix $\mat{\Omega}$ with trace $n \sigma^2$, a scalar global variance $\sigma^2$, and a simplex $\vec{\pi}$ (proportion of total variance for each variable):
 $$
 \begin{aligned}[t]
-\mat{\Sigma} &= \mat{\Omega} \mat{R}  \\
+\mat{\Sigma} &= \mat{\Omega}^{1/2} \mat{R} \mat{\Omega}^{1/2}  \\
 \diag(\mat{\Omega}) &= n \vec{\pi} \sigma^2
 \end{aligned}
 $$
 Separate and interpretable priors can be put on $\mat{R}$, $\vec{\pi}$, and $\sigma^2$.
 
-The LKJ (Lewandowski, ) distribution is a distribution over correlation coefficients,
+The LKJ [@LewandowskiKurowickaJoe2009a] distribution is a distribution over correlation coefficients,
 $$
 R \sim \dlkjcorr(\eta) ,
 $$
@@ -129,7 +128,7 @@ This distribution has the following properties:
 
 
 
-```r
+``` r
 lkjcorr_df <- function(eta, n = 2) {
   out <- as.data.frame(rlkjcorr(n, eta))
   out$.row <- seq_len(nrow(out))
@@ -145,7 +144,7 @@ lkjsims <- purrr::map_df(c(0.01, 0.1, 1, 2, 50, 1000), lkjcorr_df, n = 50)
 This simulates a single matrix from the LKJ distribution with different values of $\eta$. 
 As $\eta \to \infty$, the off-diagonal correlations tend towards 0, and the correlation matrix to the identity matrix.
 
-```r
+``` r
 ggplot(lkjsims,
        aes(x = .row, y = .col, fill = value)) +
   facet_wrap(~ eta, ncol = 2) +
@@ -156,18 +155,18 @@ ggplot(lkjsims,
   labs(x = "", y = "")
 ```
 
-<img src="appendix_files/figure-html/unnamed-chunk-4-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="appendix_files/figure-html/unnamed-chunk-3-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
 The density of the off-diagonal correlations.
 
-```r
+``` r
 lkjsims %>%
   filter(.row < .col) %>%
   ggplot(aes(x = value, colour = factor(eta))) +
   geom_density()
 ```
 
-<img src="appendix_files/figure-html/unnamed-chunk-5-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="appendix_files/figure-html/unnamed-chunk-4-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
 For other discussions of the LKJ correlation distribution, see these:
 
@@ -182,11 +181,10 @@ For a full-rank $N \times K$ matrix, the QR factorization is
 $$
 \mat{X} = \mat{Q} \mat{R} 
 $$
-where $\mat{Q}$ is an orthonormal matrix such that $\mat{Q}\T \mat{Q}$ and 
+where $\mat{Q}$ is an orthonormal matrix such that $\mat{Q}\T \mat{Q} = \mat{I}$ and
 $\mat{R}$ is an upper triangular matrix.
 
-Stan function
-@Stan2016a suggest writing it is 
+@Stan2016a suggest writing it as
 $$
 \begin{aligned}[t]
 \mat{Q}^* = \mat{Q} \times \sqrt{N - 1} \\
@@ -198,9 +196,9 @@ This is used for solving linear model.
 
 Suppose $\vec{\beta}$  is a $K \times 1$ vector, then
 $$
-\vec{eta} = \mat{x} \vec{\beta} = \mat{Q} \mat{R} \vec{\beta} = \mat{Q}^* \mat{R}^* \vec{\beta} .
+\vec{\eta} = \mat{X} \vec{\beta} =\mat{Q} \mat{R} \vec{\beta} = \mat{Q}^* \mat{R}^* \vec{\beta} .
 $$
-Suppose $\mat{theta} = \mat{R}^* \vec{\beta}$, then $\vec{eta} = \mat{Q}^* \mat{\theta}$ and $\vec{beta} = {\mat{R}^*}^{-1} \mat{\theta}$.
+Suppose $\mat{\theta} = \mat{R}^* \vec{\beta}$, then $\vec{\eta} = \mat{Q}^* \mat{\theta}$ and $\vec{\beta} ={\mat{R}^*}^{-1} \mat{\theta}$.
 
 [rstanarm](https://cran.r-project.org/web/packages/rstanarm/vignettes/lm.html) provides a prior for a normal linear model which uses the QR decomposition to parameterize a prior in terms of $R^2$.
 
@@ -222,14 +220,14 @@ $$
 where $\mat{L}$ is a lower-triangular matrix.
 
 - It is similar to a square root for a matrix.
-- It often more numerically stable or efficient to work with the Cholesky decomposition, than with
+- It is often more numerically stable or efficient to work with the Cholesky decomposition, than with
     a covariance matrix. When working with the covariance matrix, numerical precision can 
     result in a non positive definite matrix. However, working with $\mat{L}$ will ensure
     that $\mat{A} = \mat{L} \mat{L}\T$ will be positive definite.
     
 - In Stan
 
-    - Types types  `cholesky_factor_cov`, and `cholesky_factor_corr` represent the Cholesky factor
+    - Types  `cholesky_factor_cov`, and `cholesky_factor_corr` represent the Cholesky factor
         of covariance and correlation matrices, respectively.
     - Cholesky decomposition function is `cholesky_decompose(matrix A)`
     
@@ -240,7 +238,7 @@ where $\mat{L}$ is a lower-triangular matrix.
     - `multi_normal_cholesky_lpdf`
     
 The Cholesky factor is used for sampling from a multivariate normal distribution using i.i.d. standard normal distributions.
-Suppose $X_1, \dots, X_N$ are $N$ i.i.d. standard normal distributions, $\mat{\Omega}$ is an $N \times N$ lower-triangular matrix such that $\mat{\Omega} \mat{Omega}\T = \mat{\Sigma}$, and $\mu$ is an $N \times 1$ vector, then
+Suppose $X_1, \dots, X_N$ are $N$ i.i.d. standard normal distributions, $\mat{\Omega}$ is an $N \times N$ lower-triangular matrix such that $\mat{\Omega} \mat{\Omega}\T = \mat{\Sigma}$, and $\mu$ is an $N \times 1$ vector, then
 $$
 \vec{\mu} + \mat{\Omega} X \sim \dnorm(\vec{\mu}, \mat{\Sigma})
 $$
@@ -248,8 +246,6 @@ $$
 See @Stan2016a [p. 40, 147, 241, 246]
     
 ## Scaled and Unscaled Variables
-
-Though priors shouldn't depend on the data itself, many priors depends 
 
 Suppose $\tilde{Y}$, $\tilde{X}$, $\tilde{\alpha}$, $\tilde{\beta}$, and $\epsilon$ are random variables, such that
 $$
@@ -306,7 +302,7 @@ V(\tilde{\alpha}) &= \sigma_Y^{-2} \left[ V(\alpha) + \bar{X}^2 V(\beta) \right]
 $$
 For example, a weakly informative prior on $\tilde{\alpha}$ implies a prior on $\alpha$,
 $$
-\tilde{\alpha} \sim N(0, 10^2) \to \alpha \sim N \left( \frac{\beta \bar{X} - \bar{Y}}{\sigma_Y}, \sigma_Y^2 10^2 \right) .
+\tilde{\alpha} \sim N(0, 10^2) \to \alpha \sim N \left( \bar{Y} - \beta \bar{X}, \sigma_Y^2 10^2 \right) .
 $$
 
 $$

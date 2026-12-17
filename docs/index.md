@@ -1,4 +1,3 @@
-
 ---
 knit: "bookdown::render_book"
 title: "Updating: A Set of Bayesian Notes"

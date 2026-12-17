@@ -31,7 +31,7 @@ The three steps of Bayesian analysis [@BDA3, p. 3] are
 1.  *Evaluation*: given the posterior distribution, evaluate the fit of the model to the data, or the prediction of new data.
     If it is insufficient, go back to step one.
 
-```{r echo=FALSE,fig.caption="The Steps of Bayesian Analysis"}
+```{r echo=FALSE,fig.cap="The Steps of Bayesian Analysis"}
 DiagrammeR::mermaid("diagram")
 ```
 

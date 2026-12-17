@@ -1,4 +1,3 @@
-
 ---
 output: html_document
 editor_options:
@@ -10,8 +9,10 @@ editor_options:
 ## Prerequisites {-}
 
 
-```r
+``` r
 library("rstan")
+#> Warning: package 'rstan' was built under R version 4.6.2
+#> Warning: package 'StanHeaders' was built under R version 4.6.2
 library("rstanarm")
 library("tidyverse")
 library("recipes")
@@ -34,9 +35,9 @@ Both **complete separation** and **quasi-complete** separation cause problems fo
 
 The following data is an example of data with complete separation.[^fake-separation]
 
-```r
+``` r
 CompleteSeparation
-#> # A tibble: 8 x 3
+#> # A tibble: 8 × 3
 #>       y    x1    x2
 #>   <dbl> <dbl> <dbl>
 #> 1     0     1     3
@@ -45,17 +46,17 @@ CompleteSeparation
 #> 4     0     3    -1
 #> 5     1     5     2
 #> 6     1     6     4
-#> # ... with 2 more rows
+#> # ℹ 2 more rows
 ```
 
 
-```r
+``` r
 count(CompleteSeparation, y, x1) %>%
   group_by(x1) %>%
   mutate(p = n / sum(n)) %>%
   select(-n) %>%
   spread(y, p, fill = 0)
-#> # A tibble: 7 x 3
+#> # A tibble: 7 × 3
 #> # Groups:   x1 [7]
 #>      x1   `0`   `1`
 #>   <dbl> <dbl> <dbl>
@@ -65,14 +66,14 @@ count(CompleteSeparation, y, x1) %>%
 #> 4     5     0     1
 #> 5     6     0     1
 #> 6    10     0     1
-#> # ... with 1 more row
+#> # ℹ 1 more row
 ```
 The variable `x1` perfectly separates `y`, since when `x1 <= 3`, `y = 0`,
 and when `x1 > 3`, `y = 1`.
 
 The MLE of the binomial likelihood with a logistic link function for this data has a finite log-likelihood, but the optimal line is a step function. This pushes the coefficient for the separating variable to $\infty$.
 
-```r
+``` r
 ggplot(CompleteSeparation, aes(x = x1, y = y)) +
   geom_point() +
   geom_smooth(method = "glm", formula = y ~ x, se = FALSE,
@@ -80,23 +81,17 @@ ggplot(CompleteSeparation, aes(x = x1, y = y)) +
 #> Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred
 ```
 
-<img src="separation_files/figure-html/unnamed-chunk-5-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="separation_files/figure-html/unnamed-chunk-4-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
 If we estimate a binomial model with this data, it will warn that some observations have predicted probabilities close to zero or one.
 
-```r
+``` r
 fit_cs1 <- glm(y ~ x1 + x2, data = CompleteSeparation, family = binomial())
 #> Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred
 summary(fit_cs1)
 #> 
 #> Call:
 #> glm(formula = y ~ x1 + x2, family = binomial(), data = CompleteSeparation)
-#> 
-#> Deviance Residuals: 
-#>         1          2          3          4          5          6  
-#> -2.10e-08  -1.40e-05  -2.52e-06  -2.52e-06   1.56e-05   2.10e-08  
-#>         7          8  
-#>  2.10e-08   2.10e-08  
 #> 
 #> Coefficients:
 #>              Estimate Std. Error z value Pr(>|z|)
@@ -118,36 +113,38 @@ Additionally, the standard errors are implausibly large.
 
 The following generated data is an example of quasi-separation.[^quasi-separation]
 
-```r
+``` r
 knitr::kable(QuasiSeparation)
 ```
 
 
 
-  y   x1   x2
----  ---  ---
-  0    1    3
-  0    2    0
-  0    3   -1
-  0    3    4
-  1    3    1
-  1    4    0
-  1    5    2
-  1    6    7
-  1   10    3
-  1   11    4
+|  y| x1| x2|
+|--:|--:|--:|
+|  0|  1|  3|
+|  0|  2|  0|
+|  0|  3| -1|
+|  0|  3|  4|
+|  1|  3|  1|
+|  1|  4|  0|
+|  1|  5|  2|
+|  1|  6|  7|
+|  1| 10|  3|
+|  1| 11|  4|
+
+
 
 The variable `x1` *almost* separates `y`.
 When `x1 < 3`, `y = 0`, and when `x1 > 3`, `y = 1`.
-Only when `x1 = 3`, does `y` takes values of both 0 and 1.
+Only when `x1 = 3`, does `y` take values of both 0 and 1.
 
-```r
+``` r
 count(QuasiSeparation, y, x1) %>%
   group_by(x1) %>%
   mutate(p = n / sum(n)) %>%
   select(-n) %>%
   spread(y, p, fill = 0)
-#> # A tibble: 8 x 3
+#> # A tibble: 8 × 3
 #> # Groups:   x1 [8]
 #>      x1   `0`   `1`
 #>   <dbl> <dbl> <dbl>
@@ -157,13 +154,13 @@ count(QuasiSeparation, y, x1) %>%
 #> 4     4 0     1    
 #> 5     5 0     1    
 #> 6     6 0     1    
-#> # ... with 2 more rows
+#> # ℹ 2 more rows
 ```
 
 In the quasi-separation case, like the complete separation case, the best line is something close to a step function.
 Unlike the **complete separation** case, the coefficient for the separating variable takes a finite, but very large value.
 
-```r
+``` r
 ggplot(QuasiSeparation, aes(x = x1, y = y)) +
   geom_point() +
   geom_smooth(method = "glm", formula = y ~ x, se = FALSE,
@@ -171,20 +168,16 @@ ggplot(QuasiSeparation, aes(x = x1, y = y)) +
 #> Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred
 ```
 
-<img src="separation_files/figure-html/unnamed-chunk-8-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="separation_files/figure-html/unnamed-chunk-7-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
 
-```r
+``` r
 fit_qs1 <- glm(y ~ x1 + x2, data = QuasiSeparation, family = binomial())
 #> Warning: glm.fit: fitted probabilities numerically 0 or 1 occurred
 summary(fit_qs1)
 #> 
 #> Call:
 #> glm(formula = y ~ x1 + x2, family = binomial(), data = QuasiSeparation)
-#> 
-#> Deviance Residuals: 
-#>     Min       1Q   Median       3Q      Max  
-#> -1.0042  -0.0001   0.0000   0.0000   1.4689  
 #> 
 #> Coefficients:
 #>              Estimate Std. Error z value Pr(>|z|)
@@ -208,80 +201,22 @@ $$
 \beta_k \sim \dnorm(0, 2.5)
 $$
 where all the columns of $\code{x}$ are assumed to have unit variance (or be otherwise standardized).
-The half-Cauchy prior, $\dhalfcauchy(0, 2.5)$, suggested in @GelmanJakulinPittauEtAl2008a is insufficiently informative to  to deal with separation [@GhoshLiMitra2015a], but finite-variance weakly informative Student-t or Normal distributions will work.
+The half-Cauchy prior, $\dhalfcauchy(0, 2.5)$, suggested in @GelmanJakulinPittauEtAl2008a is insufficiently informative to deal with separation [@GhoshLiMitra2015a], but finite-variance weakly informative Student-t or Normal distributions will work.
 
 These are the priors suggested by [Stan](https://github.com/stan-dev/stan/wiki/Prior-Choice-Recommendations) and
-used by default in **rstanarm** [rstanarm](https://www.rdocumentation.org/packages/rstanarm/topics/stan_glm).
+used by default in **rstanarm** [stan_glm](https://www.rdocumentation.org/packages/rstanarm/topics/stan_glm).
 
 When estimated with `stan_glm()`, the coefficients of both the complete separation and quasi-separated data are finite.
 
-```r
+``` r
 fit_cs2 <- stan_glm(y ~ x1 + x2, data = CompleteSeparation,
                     family = binomial())
 summary(fit_cs2)
-#> 
-#> Model Info:
-#> 
-#>  function:     stan_glm
-#>  family:       binomial [logit]
-#>  formula:      y ~ x1 + x2
-#>  algorithm:    sampling
-#>  priors:       see help('prior_summary')
-#>  sample:       4000 (posterior sample size)
-#>  observations: 8
-#>  predictors:   3
-#> 
-#> Estimates:
-#>                 mean   sd    2.5%   25%   50%   75%   97.5%
-#> (Intercept)    -6.2    2.7 -12.1   -7.8  -5.9  -4.3  -1.6  
-#> x1              1.1    0.4   0.3    0.8   1.0   1.3   2.1  
-#> x2              0.9    0.8  -0.5    0.3   0.8   1.3   2.5  
-#> mean_PPD        0.5    0.1   0.2    0.4   0.5   0.6   0.8  
-#> log-posterior  -8.4    1.4 -11.8   -9.1  -8.1  -7.4  -6.9  
-#> 
-#> Diagnostics:
-#>               mcse Rhat n_eff
-#> (Intercept)   0.1  1.0  2090 
-#> x1            0.0  1.0  2114 
-#> x2            0.0  1.0  2412 
-#> mean_PPD      0.0  1.0  3796 
-#> log-posterior 0.0  1.0  1641 
-#> 
-#> For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
 ```
 
-```r
+``` r
 fit_qs2 <- stan_glm(y ~ x1 + x2, data = QuasiSeparation, family = binomial())
 summary(fit_qs2)
-#> 
-#> Model Info:
-#> 
-#>  function:     stan_glm
-#>  family:       binomial [logit]
-#>  formula:      y ~ x1 + x2
-#>  algorithm:    sampling
-#>  priors:       see help('prior_summary')
-#>  sample:       4000 (posterior sample size)
-#>  observations: 10
-#>  predictors:   3
-#> 
-#> Estimates:
-#>                 mean   sd    2.5%   25%   50%   75%   97.5%
-#> (Intercept)    -3.7    1.9  -7.6   -4.9  -3.6  -2.3  -0.2  
-#> x1              1.1    0.5   0.2    0.7   1.1   1.4   2.2  
-#> x2              0.0    0.4  -0.7   -0.2   0.0   0.3   0.9  
-#> mean_PPD        0.6    0.2   0.3    0.5   0.6   0.7   0.9  
-#> log-posterior -10.5    1.3 -13.8  -11.1 -10.2  -9.5  -9.0  
-#> 
-#> Diagnostics:
-#>               mcse Rhat n_eff
-#> (Intercept)   0.0  1.0  2746 
-#> x1            0.0  1.0  1596 
-#> x2            0.0  1.0  2469 
-#> mean_PPD      0.0  1.0  3688 
-#> log-posterior 0.0  1.0  1509 
-#> 
-#> For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
 ```
 
 ## Example: Support of ACA Medicaid Expansion
@@ -290,24 +225,24 @@ This example is from @Rainey2016a from the original paper @BarrilleauxRainey2014
 with replication code [here](https://github.com/carlislerainey/separation).
 Load the data included in the **jrnold.bayes.notes** package:
 
-```r
+``` r
 data("politics_and_need", package = "jrnold.bayes.notes")
 ```
 
 The observations are the governors of the US states.
 The outcome variable is their votes on the Affordable Care Act (ACA) Medicaid Expansion.
 The dataset includes multiple predictors, including whether the governor is a Republican (`gop_governor`).
-Add Democratic governors supported the expansion (`gop_governor == 0`),
+All Democratic governors supported the expansion (`gop_governor == 0`),
 and only Republican governors (`gop_governor == 1`) opposed it (though not all).
 
-```r
+``` r
 # count(politics_and_need, gop_governor, oppose_expansion)
 ```
 This is a case of quasi-separation.
 
 What happens when this model is estimated with MLE by `glm()`?
 
-```r
+``` r
 aca_fmla <-
   oppose_expansion ~ gop_governor + percent_favorable_aca + gop_leg +
          percent_uninsured + bal2012 + multiplier + percent_nonwhite +
@@ -317,10 +252,6 @@ summary(fit_aca1)
 #> 
 #> Call:
 #> glm(formula = aca_fmla, family = binomial(), data = politics_and_need)
-#> 
-#> Deviance Residuals: 
-#>    Min      1Q  Median      3Q     Max  
-#> -1.738  -0.455   0.000   0.591   2.350  
 #> 
 #> Coefficients:
 #>                        Estimate Std. Error z value Pr(>|z|)
@@ -345,56 +276,59 @@ summary(fit_aca1)
 
 Now estimate with **rstanarm** using the default weakly informative priors.
 
-```r
+``` r
 fit_aca2 <- stan_glm(aca_fmla, data = politics_and_need,
                      family = "binomial",
                      show_messages = FALSE, refresh = -1,
                      verbose = FALSE)
 ```
 
-```r
+``` r
 summary(fit_aca2)
 #> 
 #> Model Info:
-#> 
 #>  function:     stan_glm
 #>  family:       binomial [logit]
 #>  formula:      oppose_expansion ~ gop_governor + percent_favorable_aca + gop_leg + 
 #> 	   percent_uninsured + bal2012 + multiplier + percent_nonwhite + 
 #> 	   percent_metro
 #>  algorithm:    sampling
-#>  priors:       see help('prior_summary')
 #>  sample:       4000 (posterior sample size)
+#>  priors:       see help('prior_summary')
 #>  observations: 50
 #>  predictors:   9
 #> 
 #> Estimates:
-#>                         mean   sd    2.5%   25%   50%   75%   97.5%
-#> (Intercept)            -3.6    5.1 -13.6   -6.9  -3.6  -0.2   6.5  
-#> gop_governor            3.9    1.6   1.2    2.8   3.8   4.9   7.2  
-#> percent_favorable_aca   0.0    0.1  -0.2   -0.1   0.0   0.0   0.1  
-#> gop_leg                 2.4    1.3   0.0    1.5   2.3   3.2   5.1  
-#> percent_uninsured       0.1    0.2  -0.2    0.0   0.1   0.2   0.5  
-#> bal2012                 0.0    0.0   0.0    0.0   0.0   0.0   0.0  
-#> multiplier             -0.3    1.0  -2.3   -0.9  -0.3   0.4   1.8  
-#> percent_nonwhite        0.0    0.1  -0.1    0.0   0.0   0.1   0.1  
-#> percent_metro          -0.1    0.0  -0.1   -0.1  -0.1   0.0   0.0  
-#> mean_PPD                0.3    0.1   0.2    0.3   0.3   0.4   0.4  
-#> log-posterior         -33.3    2.4 -38.9  -34.6 -32.9 -31.6 -29.8  
+#>                         mean   sd    10%   50%   90%
+#> (Intercept)            -5.1    5.5 -12.2  -4.9   1.6
+#> gop_governor            5.4    2.2   2.7   5.2   8.3
+#> percent_favorable_aca   0.0    0.1  -0.1   0.0   0.1
+#> gop_leg                 2.7    1.5   0.9   2.6   4.6
+#> percent_uninsured       0.1    0.2  -0.1   0.1   0.4
+#> bal2012                 0.0    0.0   0.0   0.0   0.0
+#> multiplier             -0.3    1.1  -1.7  -0.3   1.1
+#> percent_nonwhite        0.0    0.1   0.0   0.0   0.1
+#> percent_metro          -0.1    0.0  -0.1  -0.1   0.0
 #> 
-#> Diagnostics:
+#> Fit Diagnostics:
+#>            mean   sd   10%   50%   90%
+#> mean_PPD 0.3    0.1  0.2   0.3   0.4  
+#> 
+#> The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+#> 
+#> MCMC diagnostics
 #>                       mcse Rhat n_eff
-#> (Intercept)           0.1  1.0  2754 
-#> gop_governor          0.0  1.0  2598 
-#> percent_favorable_aca 0.0  1.0  3106 
-#> gop_leg               0.0  1.0  3302 
-#> percent_uninsured     0.0  1.0  2520 
-#> bal2012               0.0  1.0  2774 
-#> multiplier            0.0  1.0  3142 
-#> percent_nonwhite      0.0  1.0  2253 
-#> percent_metro         0.0  1.0  3371 
-#> mean_PPD              0.0  1.0  4000 
-#> log-posterior         0.1  1.0  1385 
+#> (Intercept)           0.1  1.0  2401 
+#> gop_governor          0.0  1.0  2193 
+#> percent_favorable_aca 0.0  1.0  2499 
+#> gop_leg               0.0  1.0  3215 
+#> percent_uninsured     0.0  1.0  2353 
+#> bal2012               0.0  1.0  2479 
+#> multiplier            0.0  1.0  3087 
+#> percent_nonwhite      0.0  1.0  2236 
+#> percent_metro         0.0  1.0  2906 
+#> mean_PPD              0.0  1.0  4056 
+#> log-posterior         0.1  1.0  1402 
 #> 
 #> For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
 ```

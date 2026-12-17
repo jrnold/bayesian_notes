@@ -1,4 +1,4 @@
-# Example: Predicting Names from Ages
+# Example: Predicting Ages from Names {#example-predicting-names-from-ages}
 
 ## Prerequisites {-}
 
@@ -88,7 +88,7 @@ ggplot(aes(x = age, y = p, color = sex)) +
 As a proxy for the number born each year we'll use the proportion of Social Security applicants each year, provided by the `babynames::applicants`.
 Since the baby-name information will also come from the Social Security data this is no less restrictive.
 
-```{r fig.caption="Number of Social Security Applicants per year."}
+```{r fig.cap="Number of Social Security Applicants per year."}
 ggplot(babynames::applicants, aes(x = year, y = n_all / 1e6, color = sex)) +
   geom_point() +
   geom_line() +
@@ -264,7 +264,7 @@ inner_join(baby_names_joint,
     ```{r}
     filter(baby_names, sex == "M") %>%
       count(name) %>%
-      filter(nn == 1) %>%
+      filter(n == 1) %>%
       sample_n(1)
     ```
 

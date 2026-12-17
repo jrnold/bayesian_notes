@@ -1,7 +1,6 @@
-
 # Annotated Bibliography
 
-This is less an annotated and more of a citation and link dump while I move the references into the main text.
+This is less an annotated bibliography and more of a citation and link dump while I move the references into the main text.
 
 ## Textbooks
 
@@ -24,13 +23,13 @@ This is less an annotated and more of a citation and link dump while I move the 
 
 -   Albert (2009) *Bayesian Computation with R* [@Albert2009a]
 
--   Jackman (2009) *Bayesian Analysis for the Social Sciences* [@Jackman2009a] Covers commonly used models in the social sciences. Largely covers Gibbs sampling methods and
+-   Jackman (2009) *Bayesian Analysis for the Social Sciences* [@Jackman2009a] Covers commonly used models in the social sciences.
 
 -   Hoff (2009) *A First Course in Bayesian Statistical Methods* [@Hoff2009a]
 
 -   Gelman, Carlin, Stern, Dunson, and Vehtari (2013) *Bayesian data analysis* (3rd Edition) [@BDA3]
 
--   Gelman, and Hill (2007) *Data analysis using regression and multilevel/hierarchical models* [@GelmanHill2007a] An accessible introduction to to linear models and multilevel models.
+-   Gelman and Hill (2007) *Data analysis using regression and multilevel/hierarchical models* [@GelmanHill2007a] An accessible introduction to linear models and multilevel models.
 
 -   Efron and Hastie (2016) *Computer Age Statistical Inference: Algorithms, Evidence, and Data Science* This is a unique work that blends an overview of statistical methods with a history of statistics. [@EfronHastie2016a]
 
@@ -45,23 +44,11 @@ This is less an annotated and more of a citation and link dump while I move the 
     [@MacKay2003a] On information theory, but combines it with Bayesian statistics, and is ultimately about learning and evidence.
     Lectures from the course are available [here](http://videolectures.net/course_information_theory_pattern_recognition/).
 
--   Gelman and Hill (2007) *Data Analysis Using Regression and Multilevel/Hierarchical Models* [@GelmanHill2007a]
-
--   Gelman, Carlin, Stern, Dunson, Vehtari, and Rubin (2013) *Bayesian Data Analysis* 3rd ed.
-
--   Jackman, Simon. 2009. *Bayesian Analysis for the Social Sciences* [@Jackman2009a]
-
 -   Lynch, Scott M. 2007. *Introduction to Applied Bayesian Statistics and Estimation for Social Scientists*
 
 -   Lunn, Jackson, Best, Thomas, and Spiegelhalter (2012) *The BUGS Book: A Practical Introduction to Bayesian Analysis* [@LunnJacksonBestEtAl2012a]
 
--   Peter Hoff. 2009. *A First Course in Bayesian Statistical Methods* [@Hoff2009a]
-
 -   Congdon. 2014. Applied Bayesian Modeling.
-
--   Marin and Roberts. 2014. [Bayesian Essentials with R.](http://www.springer.com/us/book/9781461486862)
-
--   Robert and Casella. *Introducing Monte Carlo Methods with R* [@RobertCasella2009a]
 
 ## Syllabi
 
@@ -69,21 +56,19 @@ This is less an annotated and more of a citation and link dump while I move the 
 -   Justin Esarey. "Advanced Topics in Political Methodology: Bayesian Statistics" Winter 2015. [Syllabus](http://jee3.web.rice.edu/POLS506-syllabus-2015.pdf); [Lectures](http://jee3.web.rice.edu/teaching.htm).
 -   Kruschke. [Doing Bayesian Data Analysis site](https://sites.google.com/site/doingbayesiandataanalysis/).
 -   Nick Beauchamp. "Bayesian Methods." NYU. [syllabus](http://www.democraticwriting.com/work/Beauchamp_bayesian_syllabus.pdf).
--   Alex Tanhk. "Bayesian Methods for the Social Sciences" U of Wisconsin. Spring 2017. [syllabus](https://polisci.wisc.edu/sites/polisci.wisc.edu/files/documents/syllabi/PS%20919%20.pdf).
+-   Alex Tahk. "Bayesian Methods for the Social Sciences" U of Wisconsin. Spring 2017. [syllabus](https://polisci.wisc.edu/sites/polisci.wisc.edu/files/documents/syllabi/PS%20919%20.pdf).
 -   MTH225 Statistics for Science Spring 2016. [github website](https://github.com/equinn1/MTH225_Spring2016).
 -   Ben Goodrich, "Bayesian Statistics for Social Sciences" Columbia University. Spring 2016.
 -   Bakker. "Introduction to Applied Bayesian Analysis" University of Georgia. [syllabus](http://spia.uga.edu/faculty_pages/rbakker/bayes/bayes2016_maymester.pdf); [site](http://spia.uga.edu/faculty_pages/rbakker/bayes/POLS%20Bayes.htm)
--   Myimoto. "Advances in Quantitative Psychology: Bayesian Statistics, Modeling & Reasoning" U of Washington. Winter 2017. [site](http://faculty.washington.edu/jmiyamot/p548/p548-set.htm)
+-   Miyamoto. "Advances in Quantitative Psychology: Bayesian Statistics, Modeling & Reasoning" U of Washington. Winter 2017. [site](http://faculty.washington.edu/jmiyamot/p548/p548-set.htm)
 -   Neil Frazer. Bayesian Data Analysis. Hawaii. Spring 2017. [syllabus](http://www.soest.hawaii.edu/GG/resources/syllabi-S17/gg695-s17-syl.pdf)
 -   Lopes. 2016. Bayesian Statistical Learning: Readings in Statistics and Econometrics. [syllabus](http://hedibert.org/current-teaching/).
 -   Lopes. 2012 [Simulation-based approaches to modern Bayesian econometrics](http://hedibert.org/simulation-based-approaches-to-modern-bayesian-econometrics/). Short course.
 -   Lopes. 2015. Bayesian Econometrics. [syllabus](http://hedibert.org/current-teaching/).
 
-## Topics
-
 ## Bayes' Theorem
 
--   Puga, Kryzwinski, and Altman (2015) "[Points of significance: Bayes’ theorem](https://dx.doi.org/10.1038/nmeth.3335)" *Nature Methods*
+-   Puga, Krzywinski, and Altman (2015) "[Points of significance: Bayes’ theorem](https://dx.doi.org/10.1038/nmeth.3335)" *Nature Methods*
 
 ## Article Length Introductions to Bayesian Statistics
 
@@ -99,7 +84,7 @@ This is less an annotated and more of a citation and link dump while I move the 
 
 ### Modern Statistical Workflow
 
--   Savage, Jaim. 2017. [A Brief Introduction to Econometrics in Stan](https://khakieconomics.github.io/half_day_course/msw.html)
+-   Savage, Jim. 2017. [A Brief Introduction to Econometrics in Stan](https://khakieconomics.github.io/half_day_course/msw.html)
 -   Betancourt, Michael. [Robust Statistical Workflow with RStan](http://mc-stan.org/users/documentation/case-studies/rstan_workflow.html)
 -   Stan Modeling Guide "Model Building as Software Development"
 -   Gabry, J., Simpson, D., Vehtari, A., Betancourt, M., Gelman, A. (2018). [Visualization in Bayesian workflow](https://arxiv.org/abs/1709.01449)
@@ -110,10 +95,9 @@ This is less an annotated and more of a citation and link dump while I move the 
 
 -   Gelman and Shalizi (2012) "[Philosophy and the practice of Bayesian statistics](https://dx.doi.org/10.1111/j.2044-8317.2011.02037.x)" *British Journal of Mathematical and Statistical Psychology*
 
--   Borsboom and Haig (2012) "[How to practice Bayesian statistics outside the Bayesian church: What philosophy for Bayesian statistical modelling?](10.1111/j.2044-8317.2012.02062.x)" *British Journal of Mathematical and Statistical Psychology*
+-   Borsboom and Haig (2012) "[How to practice Bayesian statistics outside the Bayesian church: What philosophy for Bayesian statistical modelling?](https://dx.doi.org/10.1111/j.2044-8317.2012.02062.x)" *British Journal of Mathematical and Statistical Psychology*
 
 -   Berger and Berry (1988) "[Statistical Analysis and the Illusion of Objectivity](http://www.jstor.org/stable/27855070)" *American Scientist*
-American Scientist 1988
 
 -   Efron (2010) "[The Future of Indirect Evidence](https://dx.doi.org/10.1214/09-STS308)"
 
@@ -121,11 +105,11 @@ American Scientist 1988
 
 -   [Philosophy and the practice of Bayesian statistics in the social sciences](http://www.stat.columbia.edu/~gelman/research/published/philosophy_chapter.pdf)
 
--   Rubin (1984) Rubin, [Bayesianly Justifiable and Relevant Frequency Calculations for the Applied Statistician](http://projecteuclid.org/euclid.aos/1176346785)
+-   Rubin (1984) [Bayesianly Justifiable and Relevant Frequency Calculations for the Applied Statistician](http://projecteuclid.org/euclid.aos/1176346785)
 
 -   Andrew Gelman Induction and Deduction in Bayesian Data Analysis
 
--   Berger (2013) "[Could Fisher, Jeffreys and Neyman Have Agreed on Testing?](https://dx.doi.org/10.1214/ss/1056397485) *Statistical Science*
+-   Berger (2003) "[Could Fisher, Jeffreys and Neyman Have Agreed on Testing?](https://dx.doi.org/10.1214/ss/1056397485)" *Statistical Science*
 
 ### Bayesian Hypothesis Testing
 
@@ -145,18 +129,18 @@ American Scientist 1988
 -   Agresti. [Bayesian Inference for Categorical Data Analysis](http://www.stat.ufl.edu/~aa/cda2/bayes.pdf)
 -   Gelman. 2008. "A weakly informative default prior distribution for logistic and other regression models"
 -   Rainey. 2016. "Dealing with Separation in Logistic Regression Models" *Political Analysis*
--   @WechslerIzbickiEsteves2013a "A Bayesian look at nonidentifiability: a simple example""
+-   @WechslerIzbickiEsteves2013a "A Bayesian look at nonidentifiability: a simple example"
 
 ### Variable Selection
 
 -   @GhoshGhattas2015a Ghosh and Ghattas (2015) "Bayesian Variable Selection Under Collinearity" *American Statistician*
 -   Scott and Berger (2011) "[Bayes and empirical-Bayes multiplicity adjustment in the variable-selection problem](https://dx.doi.org/10.1214/10-Aos792)" *Annals of Statistics* [@ScottBerger2010a]
 -   Ishwaran and Rao (2005) "[Spike and slab variable selection: Frequentist and Bayesian strategies](https://dx.doi.org/10.1214/009053604000001147)" *Annals of Statistics*
--   Ishwaran, Kogalur, and Rao (2010) "[spikeslab: prediction and variable selection using spike and slab regression](ttps://journal.r-project.org/archive/2010-2/RJournal_2010-2_Ishwaran~et~al.pdf)" *R Journal*
+-   Ishwaran, Kogalur, and Rao (2010) "[spikeslab: prediction and variable selection using spike and slab regression](https://journal.r-project.org/archive/2010-2/RJournal_2010-2_Ishwaran~et~al.pdf)" *R Journal*
 -   Polson and Scott. "[Shrink globally, act locally: sparse Bayesian regularization and prediction](https://dx.doi.org/10.1093/acprof:oso/9780199694587.003.0017)" *Bayesian Statistics*
 -   [Projection predictive variable selection using Stan + R](https://arxiv.org/abs/1508.02502)
 -   [Lasso Meets Horseshoe](https://arxiv.org/pdf/1706.10179.pdf)
--   Piironen and Vehtari, [Sparsity information and regularization in the horseshoe and other shrinkage priors](https://arxiv.org/pdf/1706.10179.pdf)
+-   Piironen and Vehtari, [Sparsity information and regularization in the horseshoe and other shrinkage priors](https://arxiv.org/pdf/1707.01694.pdf)
 -   Hahn and Carvalho. [Decoupling Shrinkage And Selection In Bayesian Linear Models: A Posterior Summary Perspective](https://arxiv.org/pdf/1408.0464.pdf)
 -   Michael Betancourt [Bayes Sparse Regression](https://betanalpha.github.io/assets/case_studies/bayes_sparse_regression.html)
 
@@ -166,12 +150,12 @@ American Scientist 1988
 
 ### Rare Events
 
--   King and Zheng. 2001. "[Explaining Rare Events in International Relations](https://doi.org/10.1162/00208180152507597)
+-   King and Zeng. 2001. "[Explaining Rare Events in International Relations](https://doi.org/10.1162/00208180152507597)"
 -   King, Gary, and Langche Zeng. 2001. "Logistic Regression in Rare Events Data"
 
 ### Identifiability
 
--   Weschler et al. 2013. [A Bayesian Look at Nonidentifiability: A Simple Example](http://dx.doi.org/10.1080/00031305.2013.778787)
+-   Wechsler et al. 2013. [A Bayesian Look at Nonidentifiability: A Simple Example](http://dx.doi.org/10.1080/00031305.2013.778787)
 
 ### Shrinkage
 
@@ -240,7 +224,7 @@ See [Plate notation](https://en.wikipedia.org/wiki/Plate_notation)
 
 -   [tikz-bayesnet](https://github.com/jluttine/tikz-bayesnet) A TikZ library for drawing Bayesian networks
 
--   [Daf](http://daft-pgm.org/) A python package to draw DAGs
+-   [Daft](http://daft-pgm.org/) A python package to draw DAGs
 
 -   Relevant Stack Overflow questions:
 
@@ -289,7 +273,7 @@ Diagrams in the style of Kruschke's *Doing Bayesian Analysis*:
 
 ## Multilevel Modeling
 
--   Stegmueller (2013), "[How Many Countries for Multilevel Modeling? A Comparison of Frequentist and Bayesian Approaches](https://dx.doi.org/10.1111n/ajps.12001)" *American Journal of Political Science* [@Stegmueller2013a]
+-   Stegmueller (2013), "[How Many Countries for Multilevel Modeling? A Comparison of Frequentist and Bayesian Approaches](https://dx.doi.org/10.1111/ajps.12001)" *American Journal of Political Science* [@Stegmueller2013a]
 -   Shor, Bafumi, Keele, and Park (2007) "[A Bayesian multilevel modeling approach to time-series cross-sectional data](https://dx.doi.org/10.1093/pan/mpm006)" *Political Analysis*
 -   Beck and Katz (2007) "[Random coefficient models for time-series—cross-section data: Monte Carlo experiments](https://dx.doi.org/10.1093/pan/mpl001)" *Political Analysis* [@BeckKatz2007a]
 -   Western and Jackman (1994). "[Bayesian Inference for Comparative Research](https://dx.doi.org/10.2307/2944713)" *American Political Science Review* [@WesternJackman1994a]
@@ -309,9 +293,9 @@ Diagrams in the style of Kruschke's *Doing Bayesian Analysis*:
 
 ### Posterior Predictive Checks
 
--   Gelman, Andrew (2007) "[A Bayesian Formulation of Exploratory Data Analysis and Goodness-of-fit Testing](10.1111/j.1751-5823.2003.tb00203.x)" *International Statistical Review*
--   Gelman, Meng, Stern (1996) "Posterior Predictive Fitness Via Realized Discrepencies"
--   Kruschke. Posterior predictive checks can and should be Bayesian: Comment on Gelman and Shalizi, ‘Philosophy and the practice of Bayesian statistics
+-   Gelman, Andrew (2003) "[A Bayesian Formulation of Exploratory Data Analysis and Goodness-of-fit Testing](https://dx.doi.org/10.1111/j.1751-5823.2003.tb00203.x)" *International Statistical Review*
+-   Gelman, Meng, Stern (1996) "Posterior Predictive Fitness Via Realized Discrepancies"
+-   Kruschke. Posterior predictive checks can and should be Bayesian: Comment on Gelman and Shalizi, ‘Philosophy and the practice of Bayesian statistics’
 -   [Confusions about posterior predictive checks](http://andrewgelman.com/2009/02/07/confusions_abou/)
 -   Gabry, Jonah. [Graphical posterior predictive checks using the bayesplot package](https://cran.r-project.org/web/packages/bayesplot/vignettes/graphical-ppcs.html)
 
@@ -330,7 +314,7 @@ Diagrams in the style of Kruschke's *Doing Bayesian Analysis*:
 
 ## Hierarchical Modeling
 
--   Kruschke and Vanpaeml "[Bayesian Estimation in Hierarchical Models](http://www.indiana.edu/~kruschke/articles/KruschkeVanpaemel2015.pdf)"
+-   Kruschke and Vanpaemel "[Bayesian Estimation in Hierarchical Models](http://www.indiana.edu/~kruschke/articles/KruschkeVanpaemel2015.pdf)"
 -   Park, Gelman, and  Bafumi (2004) "[Bayesian Multilevel Estimation with Poststratification: State-Level Estimates from National Polls](https://dx.doi.org/10.1093/pan/mph024)" *Political Analysis*
 -   Lax and Phillips. 2009. "How Should We Estimate Public Opinion in the States?" *AJPS*
 
@@ -400,7 +384,6 @@ Diagrams in the style of Kruschke's *Doing Bayesian Analysis*:
 -   pay attention to Ch 1, 8. skim the rest. know where to look for help.
 -   Ch 28. Optimizing Stan Code for Efficiency (Neal's funnel, reparameterization, vectorization)
 -   Ch 22. Reparameterization and change of variables
--   Ch 23. Customized
 -   Ch 24. User-defined functions
 -   Ch 25. problematic posteriors
 -   Ch 29. Bayesian Data Analysis

@@ -103,13 +103,13 @@ The [rstanarm](https://github.com/stan-dev/rstanarm/wiki/Prior-distributions) `d
 a diagonal variance matrix $\mat{\Omega}$ with trace $n \sigma^2$, a scalar global variance $\sigma^2$, and a simplex $\vec{\pi}$ (proportion of total variance for each variable):
 $$
 \begin{aligned}[t]
-\mat{\Sigma} &= \mat{\Omega} \mat{R}  \\
+\mat{\Sigma} &= \mat{\Omega}^{1/2} \mat{R} \mat{\Omega}^{1/2}  \\
 \diag(\mat{\Omega}) &= n \vec{\pi} \sigma^2
 \end{aligned}
 $$
 Separate and interpretable priors can be put on $\mat{R}$, $\vec{\pi}$, and $\sigma^2$.
 
-The LKJ (Lewandowski, ) distribution is a distribution over correlation coefficients,
+The LKJ [@LewandowskiKurowickaJoe2009a] distribution is a distribution over correlation coefficients,
 $$
 R \sim \dlkjcorr(\eta) ,
 $$
@@ -176,8 +176,7 @@ $$
 where $\mat{Q}$ is an orthonormal matrix such that $\mat{Q}\T \mat{Q} = \mat{I}$ and
 $\mat{R}$ is an upper triangular matrix.
 
-Stan function
-@Stan2016a suggest writing it is 
+@Stan2016a suggest writing it as
 $$
 \begin{aligned}[t]
 \mat{Q}^* = \mat{Q} \times \sqrt{N - 1} \\
@@ -239,8 +238,6 @@ $$
 See @Stan2016a [p. 40, 147, 241, 246]
     
 ## Scaled and Unscaled Variables
-
-Though priors shouldn't depend on the data itself, many priors depends 
 
 Suppose $\tilde{Y}$, $\tilde{X}$, $\tilde{\alpha}$, $\tilde{\beta}$, and $\epsilon$ are random variables, such that
 $$

@@ -32,7 +32,7 @@ parameters {
 transformed parameters {
   vector[N] mu;
   vector[N] omega;
-  // observation variances
+  // observation scales
   for (n in 1:N) {
     omega[n] = sigma / sqrt(inv_lambda2[n]);
   }
@@ -49,19 +49,17 @@ model {
   half_nu = 0.5 * nu;
   inv_lambda2 ~ gamma(half_nu, half_nu);
   // likelihood with obs specific scales
-  y ~ normal(mu, sigma);
+  y ~ normal(mu, omega);
 }
 generated quantities {
   // simulate data from the posterior
   vector[N * use_y_rep] y_rep;
   // log-likelihood posterior
   vector[N * use_log_lik] log_lik;
-  vector[K] kappa;
-  real m_eff;
   for (n in 1:num_elements(y_rep)) {
-    y_rep[n] = student_t_rng(nu, mu[n], omega[n]);
+    y_rep[n] = student_t_rng(nu, mu[n], sigma);
   }
   for (n in 1:num_elements(log_lik)) {
-    log_lik[n] = student_t_lpdf(y[n] | nu, mu[n], omega[n]);
+    log_lik[n] = student_t_lpdf(y[n] | nu, mu[n], sigma);
   }
 }

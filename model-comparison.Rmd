@@ -21,16 +21,18 @@ Let $\mathcal{M} = \{M_1, \dots, M_K\}$ be a set of $K$ models.
 Let $M_T$ be the model for the true data generating process.
 Let $M_R$ be a reference model which is not the true model, but is the best available model to predict future observations.
 
-| Generalization utility estimation |  $\mathcal{M}-open$ | $M_T, M_R \notin \mathcal{M}$ |
-| Model Space approach | $\mathcal{M}-closed$ |  $M_T \in \mathcal{M}$ |
-| Reference Model approach |  $\mathcal{M}-completed$ |  $M_R \in \mathcal{M}$ |
+| Approach | Model space | Assumption |
+| -------- | ----------- | ---------- |
+| Generalization utility estimation |  $\mathcal{M}$-open | $M_T, M_R \notin \mathcal{M}$ |
+| Model Space approach | $\mathcal{M}$-closed |  $M_T \in \mathcal{M}$ |
+| Reference Model approach |  $\mathcal{M}$-completed | $M_R \in \mathcal{M}$ |
 
 The $\mathcal{M}$-closed view asserts that there is a true DGP model *and* that model is in the set of models under consideration.
 
 The $\mathcal{M}$-open view either asserts that there is no true DGP or does not care. 
 It only compares models in the set against each other.
 
-The $\mathcal{M}$-complete view does not believe there is a true model in the set of models, but still uses a reference model which is believed to be the best available description of the future observations.
+The $\mathcal{M}$-completed view does not believe there is a true model in the set of models, but still uses a reference model which is believed to be the best available description of the future observations.
 
 ## Continuous model expansion
 
@@ -50,13 +52,11 @@ This will require specifying
 -   $p(\theta | \phi)$: a new prior on $\theta$ that is conditional on the new parameters, $\phi$.
 -   $p(\phi)$: a prior for the new parameters, $\phi$.
 
-Continuous model expansion can also be used to fit 
-
 Some examples of continuous model expansion:
 
 -   The normal distribution can be expanded to the Student-t distribution since
     $$
-    \dnorm(\mu, \sigma^2) = \dt(\nu = \infty, ) .
+    \dnorm(\mu, \sigma^2) = \dt(\nu = \infty, \mu, \sigma) .
     $$
     Let $\nu$ be a parameter to be estimated instead of imposing $\nu = \infty$
     as in the normal distribution.
@@ -203,7 +203,7 @@ The value of $\text{elpd}_{\text{loo}}$ can be calculated by cross-validation (r
 Stacking is a method for averaging (point) estimates from models.
 It proceeds in two steps.
 
-1.  Fit $K$ models where each model where $\hat{y}_i$ is predicted value of $y_i$ from a model trained on data not including $y$ (e.g. LOO-CV).
+1.  Fit $K$ models, where $\hat{y}_i$ is the predicted value of $y_i$ from a model trained on data not including $y_i$ (e.g. LOO-CV).
 
 1.  Calculate a weight for each model by minimizing the LOO-mean squared error,
     $$
@@ -215,8 +215,8 @@ It proceeds in two steps.
     \hat{\tilde{y}} = \sum_{k = 1}^K \hat{w}_k f_k\left(\tilde{x} | \tilde{\theta}_k, y_{1:n} \right)
     $$
 
-Whereas stacking is typically used with point estimates, CITE generalize stacking to use proper scoring rules.
-In particular, CITE use the logarithmic scoring rule (e.g. the log predictive distribution).
+Whereas stacking is typically used with point estimates, @YaoVehtariSimpsonEtAl2018a generalize stacking to use proper scoring rules.
+In particular, they use the logarithmic scoring rule (e.g. the log predictive distribution).
 This is implemented in the **loo** package.
 
 ## Posterior Predictive Criteria
@@ -227,7 +227,7 @@ Most of these notes summarize the more complete treatment in @GelmanHwangVehtari
 
 Models can be compared using their *expected predictive accuracy* on new data. Ways to evaluate predictive accuracy:
 
--   log posterior predictive density: $\log p_{post}(\tilde{y})$. The log probability of observing new 
+-   log posterior predictive density: $\log p_{post}(\tilde{y})$.
 -   [scoring rules](https://en.wikipedia.org/wiki/Scoring_rule) or [loss functions](https://en.wikipedia.org/wiki/Loss_function) specific to the problem/research question
 
 Several methods to estimate expected log posterior predictive density (elpd)
@@ -319,13 +319,13 @@ Pseudo-BMA is similar to Bayesian model averaging, but instead of weighting mode
 
 The use of the predictive distribution rather than the marginal likelihood makes the weights less sensitive to the prior distributions of the priors.
 
-CITE propose using the expected log-pointwise predictive density (elpd) PSIS-LOO weights to weight each model.
+@YaoVehtariSimpsonEtAl2018a propose using the expected log-pointwise predictive density (elpd) PSIS-LOO weights to weight each model.
 $$
 w_k = \frac{\exp\left( \widehat{\text{elpd}}_{\text{loo}}^k \right)}{ \sum_{k = 1}^K \exp \left( \widehat{\text{elpd}}_{\text{loo}}^k \right)}
 $$
 where $\widehat{\text{elpd}}_{\text{loo}}^k$ is estimated using PSIS-LOO.
 
-These point-estimates of the elpd are adjusted by estimates of the uncertainty calculated via a log-normal approximation or Bayesian bootstrap [CITE].
+These point-estimates of the elpd are adjusted by estimates of the uncertainty calculated via a log-normal approximation or Bayesian bootstrap [@YaoVehtariSimpsonEtAl2018a].
 The effect of adjusting for uncertainty is to regularize weights by adjusting them towards equal weighting for each model, and away from weights of 0 or 1.
 
 This is implemented in the **loo** package.

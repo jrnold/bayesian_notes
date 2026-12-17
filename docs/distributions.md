@@ -1,4 +1,3 @@
-
 ---
 output: html_document
 editor_options: 

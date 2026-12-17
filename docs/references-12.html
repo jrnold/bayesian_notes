@@ -1,17 +1,15 @@
 <!DOCTYPE html>
-<html >
-
+<html lang="" xml:lang="">
 <head>
 
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <title>References | Updating: A Set of Bayesian Notes</title>
-  <meta name="description" content="References | Updating: A Set of Bayesian Notes">
-  <meta name="generator" content="bookdown  and GitBook 2.6.7">
+  <meta name="description" content="References | Updating: A Set of Bayesian Notes" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
   <meta property="og:title" content="References | Updating: A Set of Bayesian Notes" />
   <meta property="og:type" content="book" />
-  <meta property="og:url" content="http://jrnold.github.io/bayesian_notes" />
   
   
   <meta name="github-repo" content="jrnold/bayesian_notes" />
@@ -22,24 +20,26 @@
   
   
 
-<meta name="author" content="Jeffrey B. Arnold">
+<meta name="author" content="Jeffrey B. Arnold" />
 
 
 
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   
   
-<link rel="prev" href="annotated-bibliography.html">
+<link rel="prev" href="annotated-bibliography.html"/>
 
-<script src="libs/jquery-2.2.3/jquery.min.js"></script>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
 <link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
 
 
 
@@ -47,40 +47,47 @@
 
 
 
-<script src="libs/htmlwidgets-1.2/htmlwidgets.js"></script>
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
 <script src="libs/d3-3.3.8/d3.min.js"></script>
 <script src="libs/dagre-0.4.0/dagre-d3.min.js"></script>
 <link href="libs/mermaid-0.3.0/dist/mermaid.css" rel="stylesheet" />
 <script src="libs/mermaid-0.3.0/dist/mermaid.slim.min.js"></script>
 <link href="libs/DiagrammeR-styles-0.2/styles.css" rel="stylesheet" />
 <script src="libs/chromatography-0.1/chromatography.js"></script>
-<script src="libs/DiagrammeR-binding-1.0.0/DiagrammeR.js"></script>
-<script src="libs/viz-0.3/viz.js"></script>
-<script src="libs/grViz-binding-1.0.0/grViz.js"></script>
+<script src="libs/DiagrammeR-binding-1.0.12/DiagrammeR.js"></script>
+<script src="libs/viz-1.8.2/viz.js"></script>
+<script src="libs/grViz-binding-1.0.12/grViz.js"></script>
 
 
 
 <style type="text/css">
-a.sourceLine { display: inline-block; line-height: 1.25; }
-a.sourceLine { pointer-events: none; color: inherit; text-decoration: inherit; }
-a.sourceLine:empty { height: 1.2em; }
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
-code.sourceCode { white-space: pre; position: relative; }
-div.sourceCode { margin: 1em 0; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
 pre.sourceCode { margin: 0; }
 @media screen {
 div.sourceCode { overflow: auto; }
 }
 @media print {
-code.sourceCode { white-space: pre-wrap; }
-a.sourceLine { text-indent: -1em; padding-left: 1em; }
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
-pre.numberSource a.sourceLine
-  { position: relative; left: -4em; }
-pre.numberSource a.sourceLine::before
-  { content: attr(title);
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
     position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; pointer-events: all; display: inline-block;
+    border: none; display: inline-block;
     -webkit-touch-callout: none; -webkit-user-select: none;
     -khtml-user-select: none; -moz-user-select: none;
     -ms-user-select: none; user-select: none;
@@ -89,15 +96,15 @@ pre.numberSource a.sourceLine::before
   }
 pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
 div.sourceCode
-  {  }
+  {   }
 @media screen {
-a.sourceLine::before { text-decoration: underline; }
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 code span.al { color: #ff0000; font-weight: bold; } /* Alert */
 code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
 code span.at { color: #7d9029; } /* Attribute */
 code span.bn { color: #40a070; } /* BaseN */
-code span.bu { } /* BuiltIn */
+code span.bu { color: #008000; } /* BuiltIn */
 code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
 code span.ch { color: #4070a0; } /* Char */
 code span.cn { color: #880000; } /* Constant */
@@ -110,7 +117,7 @@ code span.er { color: #ff0000; font-weight: bold; } /* Error */
 code span.ex { } /* Extension */
 code span.fl { color: #40a070; } /* Float */
 code span.fu { color: #06287e; } /* Function */
-code span.im { } /* Import */
+code span.im { color: #008000; font-weight: bold; } /* Import */
 code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
 code span.kw { color: #007020; font-weight: bold; } /* Keyword */
 code span.op { color: #666666; } /* Operator */
@@ -122,6 +129,33 @@ code span.st { color: #4070a0; } /* String */
 code span.va { color: #19177c; } /* Variable */
 code span.vs { color: #4070a0; } /* VerbatimString */
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
 </style>
 
 </head>
@@ -140,48 +174,59 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 
 <li class="divider"></li>
 <li class="chapter" data-level="" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i>Preface</a></li>
-<li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a><ul>
+<li class="chapter" data-level="1" data-path="bayesian-inference.html"><a href="bayesian-inference.html"><i class="fa fa-check"></i><b>1</b> Bayesian Inference</a>
+<ul>
 <li class="chapter" data-level="1.1" data-path="bayesian-inference.html"><a href="bayesian-inference.html#bayesian-analysis"><i class="fa fa-check"></i><b>1.1</b> Bayesian Analysis</a></li>
 <li class="chapter" data-level="1.2" data-path="bayesian-inference.html"><a href="bayesian-inference.html#posterior-predictive-distribution"><i class="fa fa-check"></i><b>1.2</b> Posterior Predictive Distribution</a></li>
 </ul></li>
 <li class="part"><span><b>I Theory</b></span></li>
-<li class="chapter" data-level="2" data-path="bayes-theorem.html"><a href="bayes-theorem.html"><i class="fa fa-check"></i><b>2</b> Bayes Theorem</a><ul>
+<li class="chapter" data-level="2" data-path="bayes-theorem.html"><a href="bayes-theorem.html"><i class="fa fa-check"></i><b>2</b> Bayes Theorem</a>
+<ul>
 <li class="chapter" data-level="" data-path="bayes-theorem.html"><a href="bayes-theorem.html#prerequisites"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="2.1" data-path="bayes-theorem.html"><a href="bayes-theorem.html#introduction-to-bayes-theorem"><i class="fa fa-check"></i><b>2.1</b> Introduction to Bayes’ Theorem</a></li>
-<li class="chapter" data-level="2.2" data-path="bayes-theorem.html"><a href="bayes-theorem.html#examples"><i class="fa fa-check"></i><b>2.2</b> Examples</a><ul>
+<li class="chapter" data-level="2.2" data-path="bayes-theorem.html"><a href="bayes-theorem.html#examples"><i class="fa fa-check"></i><b>2.2</b> Examples</a>
+<ul>
 <li class="chapter" data-level="2.2.1" data-path="bayes-theorem.html"><a href="bayes-theorem.html#taxi-cab-problem"><i class="fa fa-check"></i><b>2.2.1</b> Taxi-Cab Problem</a></li>
 </ul></li>
-<li class="chapter" data-level="2.3" data-path="bayes-theorem.html"><a href="bayes-theorem.html#why-most-research-findings-are-false"><i class="fa fa-check"></i><b>2.3</b> Why most research findings are false</a><ul>
+<li class="chapter" data-level="2.3" data-path="bayes-theorem.html"><a href="bayes-theorem.html#why-most-research-findings-are-false"><i class="fa fa-check"></i><b>2.3</b> Why most research findings are false</a>
+<ul>
 <li class="chapter" data-level="2.3.1" data-path="bayes-theorem.html"><a href="bayes-theorem.html#questions"><i class="fa fa-check"></i><b>2.3.1</b> Questions</a></li>
 </ul></li>
 <li class="chapter" data-level="2.4" data-path="bayes-theorem.html"><a href="bayes-theorem.html#measurement-error-and-rare-events-in-surveys"><i class="fa fa-check"></i><b>2.4</b> Measurement Error and Rare Events in Surveys</a></li>
 </ul></li>
-<li class="chapter" data-level="3" data-path="example-predicting-names-from-ages.html"><a href="example-predicting-names-from-ages.html"><i class="fa fa-check"></i><b>3</b> Example: Predicting Names from Ages</a><ul>
+<li class="chapter" data-level="3" data-path="example-predicting-names-from-ages.html"><a href="example-predicting-names-from-ages.html"><i class="fa fa-check"></i><b>3</b> Example: Predicting Ages from Names</a>
+<ul>
 <li class="chapter" data-level="" data-path="example-predicting-names-from-ages.html"><a href="example-predicting-names-from-ages.html#prerequisites-1"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="3.1" data-path="example-predicting-names-from-ages.html"><a href="example-predicting-names-from-ages.html#statement-of-the-problem"><i class="fa fa-check"></i><b>3.1</b> Statement of the problem</a></li>
 <li class="chapter" data-level="3.2" data-path="example-predicting-names-from-ages.html"><a href="example-predicting-names-from-ages.html#data-wrangling"><i class="fa fa-check"></i><b>3.2</b> Data Wrangling</a></li>
-<li class="chapter" data-level="3.3" data-path="example-predicting-names-from-ages.html"><a href="example-predicting-names-from-ages.html#probability-of-age-given-name-and-sex"><i class="fa fa-check"></i><b>3.3</b> Probability of age given name and sex</a><ul>
+<li class="chapter" data-level="3.3" data-path="example-predicting-names-from-ages.html"><a href="example-predicting-names-from-ages.html#probability-of-age-given-name-and-sex"><i class="fa fa-check"></i><b>3.3</b> Probability of age given name and sex</a>
+<ul>
 <li class="chapter" data-level="3.3.1" data-path="example-predicting-names-from-ages.html"><a href="example-predicting-names-from-ages.html#questions-1"><i class="fa fa-check"></i><b>3.3.1</b> Questions</a></li>
 <li class="chapter" data-level="3.3.2" data-path="example-predicting-names-from-ages.html"><a href="example-predicting-names-from-ages.html#references"><i class="fa fa-check"></i><b>3.3.2</b> References</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="4" data-path="naive-bayes.html"><a href="naive-bayes.html"><i class="fa fa-check"></i><b>4</b> Naive Bayes</a><ul>
+<li class="chapter" data-level="4" data-path="naive-bayes.html"><a href="naive-bayes.html"><i class="fa fa-check"></i><b>4</b> Naive Bayes</a>
+<ul>
 <li class="chapter" data-level="" data-path="naive-bayes.html"><a href="naive-bayes.html#prerequisites-2"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="4.1" data-path="naive-bayes.html"><a href="naive-bayes.html#introduction"><i class="fa fa-check"></i><b>4.1</b> Introduction</a></li>
-<li class="chapter" data-level="4.2" data-path="naive-bayes.html"><a href="naive-bayes.html#examples-1"><i class="fa fa-check"></i><b>4.2</b> Examples</a><ul>
+<li class="chapter" data-level="4.2" data-path="naive-bayes.html"><a href="naive-bayes.html#examples-1"><i class="fa fa-check"></i><b>4.2</b> Examples</a>
+<ul>
 <li class="chapter" data-level="4.2.1" data-path="naive-bayes.html"><a href="naive-bayes.html#federalist-papers"><i class="fa fa-check"></i><b>4.2.1</b> Federalist Papers</a></li>
 <li class="chapter" data-level="4.2.2" data-path="naive-bayes.html"><a href="naive-bayes.html#extensions"><i class="fa fa-check"></i><b>4.2.2</b> Extensions</a></li>
 </ul></li>
-<li class="chapter" data-level="4.3" data-path="naive-bayes.html"><a href="naive-bayes.html#details"><i class="fa fa-check"></i><b>4.3</b> Details</a><ul>
+<li class="chapter" data-level="4.3" data-path="naive-bayes.html"><a href="naive-bayes.html#details"><i class="fa fa-check"></i><b>4.3</b> Details</a>
+<ul>
 <li class="chapter" data-level="4.3.1" data-path="naive-bayes.html"><a href="naive-bayes.html#generative-vs.-discriminative-models"><i class="fa fa-check"></i><b>4.3.1</b> Generative vs. Discriminative Models</a></li>
 <li class="chapter" data-level="4.3.2" data-path="naive-bayes.html"><a href="naive-bayes.html#estimation"><i class="fa fa-check"></i><b>4.3.2</b> Estimation</a></li>
 <li class="chapter" data-level="4.3.3" data-path="naive-bayes.html"><a href="naive-bayes.html#prediction"><i class="fa fa-check"></i><b>4.3.3</b> Prediction</a></li>
 </ul></li>
 <li class="chapter" data-level="4.4" data-path="naive-bayes.html"><a href="naive-bayes.html#references-1"><i class="fa fa-check"></i><b>4.4</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="5" data-path="priors.html"><a href="priors.html"><i class="fa fa-check"></i><b>5</b> Priors</a><ul>
+<li class="chapter" data-level="5" data-path="priors.html"><a href="priors.html"><i class="fa fa-check"></i><b>5</b> Priors</a>
+<ul>
 <li class="chapter" data-level="5.1" data-path="priors.html"><a href="priors.html#levels-of-priors"><i class="fa fa-check"></i><b>5.1</b> Levels of Priors</a></li>
-<li class="chapter" data-level="5.2" data-path="priors.html"><a href="priors.html#conjugate-priors"><i class="fa fa-check"></i><b>5.2</b> Conjugate Priors</a><ul>
+<li class="chapter" data-level="5.2" data-path="priors.html"><a href="priors.html#conjugate-priors"><i class="fa fa-check"></i><b>5.2</b> Conjugate Priors</a>
+<ul>
 <li class="chapter" data-level="5.2.1" data-path="priors.html"><a href="priors.html#binomial-beta"><i class="fa fa-check"></i><b>5.2.1</b> Binomial-Beta</a></li>
 <li class="chapter" data-level="5.2.2" data-path="priors.html"><a href="priors.html#categorical-dirichlet"><i class="fa fa-check"></i><b>5.2.2</b> Categorical-Dirichlet</a></li>
 <li class="chapter" data-level="5.2.3" data-path="priors.html"><a href="priors.html#poisson-gamma"><i class="fa fa-check"></i><b>5.2.3</b> Poisson-Gamma</a></li>
@@ -195,26 +240,29 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="5.7" data-path="priors.html"><a href="priors.html#hyperpriors-and-hyperparameters"><i class="fa fa-check"></i><b>5.7</b> Hyperpriors and Hyperparameters</a></li>
 <li class="chapter" data-level="5.8" data-path="priors.html"><a href="priors.html#references-2"><i class="fa fa-check"></i><b>5.8</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="6" data-path="estimation-1.html"><a href="estimation-1.html"><i class="fa fa-check"></i><b>6</b> Estimation</a><ul>
+<li class="chapter" data-level="6" data-path="estimation-1.html"><a href="estimation-1.html"><i class="fa fa-check"></i><b>6</b> Estimation</a>
+<ul>
 <li class="chapter" data-level="6.1" data-path="estimation-1.html"><a href="estimation-1.html#point-estimates"><i class="fa fa-check"></i><b>6.1</b> Point Estimates</a></li>
-<li class="chapter" data-level="6.2" data-path="estimation-1.html"><a href="estimation-1.html#credible-intervals"><i class="fa fa-check"></i><b>6.2</b> Credible Intervals</a><ul>
-<li class="chapter" data-level="6.2.1" data-path="estimation-1.html"><a href="estimation-1.html#compared-to-confidence-intervals"><i class="fa fa-check"></i><b>6.2.1</b> Compared to confidence intervals</a></li>
-</ul></li>
+<li class="chapter" data-level="6.2" data-path="estimation-1.html"><a href="estimation-1.html#credible-intervals"><i class="fa fa-check"></i><b>6.2</b> Credible Intervals</a></li>
 <li class="chapter" data-level="6.3" data-path="estimation-1.html"><a href="estimation-1.html#bayesian-decision-theory"><i class="fa fa-check"></i><b>6.3</b> Bayesian Decision Theory</a></li>
 </ul></li>
 <li class="part"><span><b>II Computation</b></span></li>
-<li class="chapter" data-level="7" data-path="bayesian-computation.html"><a href="bayesian-computation.html"><i class="fa fa-check"></i><b>7</b> Bayesian Computation</a><ul>
+<li class="chapter" data-level="7" data-path="bayesian-computation.html"><a href="bayesian-computation.html"><i class="fa fa-check"></i><b>7</b> Bayesian Computation</a>
+<ul>
 <li class="chapter" data-level="7.1" data-path="bayesian-computation.html"><a href="bayesian-computation.html#how-to-calculate-a-posterior"><i class="fa fa-check"></i><b>7.1</b> How to calculate a posterior?</a></li>
 <li class="chapter" data-level="7.2" data-path="bayesian-computation.html"><a href="bayesian-computation.html#example-globe-tossing-model"><i class="fa fa-check"></i><b>7.2</b> Example: Globe-tossing model</a></li>
-<li class="chapter" data-level="7.3" data-path="bayesian-computation.html"><a href="bayesian-computation.html#quadrature"><i class="fa fa-check"></i><b>7.3</b> Quadrature</a><ul>
+<li class="chapter" data-level="7.3" data-path="bayesian-computation.html"><a href="bayesian-computation.html#quadrature"><i class="fa fa-check"></i><b>7.3</b> Quadrature</a>
+<ul>
 <li class="chapter" data-level="7.3.1" data-path="bayesian-computation.html"><a href="bayesian-computation.html#grid-approximation"><i class="fa fa-check"></i><b>7.3.1</b> Grid approximation</a></li>
 </ul></li>
-<li class="chapter" data-level="7.4" data-path="bayesian-computation.html"><a href="bayesian-computation.html#functional-approximations"><i class="fa fa-check"></i><b>7.4</b> Functional Approximations</a><ul>
+<li class="chapter" data-level="7.4" data-path="bayesian-computation.html"><a href="bayesian-computation.html#functional-approximations"><i class="fa fa-check"></i><b>7.4</b> Functional Approximations</a>
+<ul>
 <li class="chapter" data-level="7.4.1" data-path="bayesian-computation.html"><a href="bayesian-computation.html#maximum-a-posteriori"><i class="fa fa-check"></i><b>7.4.1</b> Maximum A Posteriori</a></li>
 <li class="chapter" data-level="7.4.2" data-path="bayesian-computation.html"><a href="bayesian-computation.html#laplace-approximation"><i class="fa fa-check"></i><b>7.4.2</b> Laplace Approximation</a></li>
 <li class="chapter" data-level="7.4.3" data-path="bayesian-computation.html"><a href="bayesian-computation.html#variational-inference"><i class="fa fa-check"></i><b>7.4.3</b> Variational Inference</a></li>
 </ul></li>
-<li class="chapter" data-level="7.5" data-path="bayesian-computation.html"><a href="bayesian-computation.html#sampling-methods"><i class="fa fa-check"></i><b>7.5</b> Sampling Methods</a><ul>
+<li class="chapter" data-level="7.5" data-path="bayesian-computation.html"><a href="bayesian-computation.html#sampling-methods"><i class="fa fa-check"></i><b>7.5</b> Sampling Methods</a>
+<ul>
 <li class="chapter" data-level="7.5.1" data-path="bayesian-computation.html"><a href="bayesian-computation.html#numerical-integration"><i class="fa fa-check"></i><b>7.5.1</b> Numerical Integration</a></li>
 <li class="chapter" data-level="7.5.2" data-path="bayesian-computation.html"><a href="bayesian-computation.html#inverse-transform-sampling"><i class="fa fa-check"></i><b>7.5.2</b> Inverse transform sampling</a></li>
 <li class="chapter" data-level="7.5.3" data-path="bayesian-computation.html"><a href="bayesian-computation.html#direct-approximation"><i class="fa fa-check"></i><b>7.5.3</b> Direct approximation</a></li>
@@ -225,30 +273,37 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="7.5.8" data-path="bayesian-computation.html"><a href="bayesian-computation.html#monte-carlo-sampling"><i class="fa fa-check"></i><b>7.5.8</b> Monte Carlo Sampling</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="8" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html"><i class="fa fa-check"></i><b>8</b> MCMC Diagnostics</a><ul>
+<li class="chapter" data-level="8" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html"><i class="fa fa-check"></i><b>8</b> MCMC Diagnostics</a>
+<ul>
 <li class="chapter" data-level="" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#prerequisites-3"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="8.1" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#reparameterize-models"><i class="fa fa-check"></i><b>8.1</b> Reparameterize Models</a></li>
-<li class="chapter" data-level="8.2" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#convergence-diagnostics"><i class="fa fa-check"></i><b>8.2</b> Convergence Diagnostics</a><ul>
+<li class="chapter" data-level="8.2" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#convergence-diagnostics"><i class="fa fa-check"></i><b>8.2</b> Convergence Diagnostics</a>
+<ul>
 <li class="chapter" data-level="8.2.1" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#potential-scale-reduction-hatr"><i class="fa fa-check"></i><b>8.2.1</b> Potential Scale Reduction (<span class="math inline">\(\hat{R}\)</span>)</a></li>
 <li class="chapter" data-level="8.2.2" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#references-3"><i class="fa fa-check"></i><b>8.2.2</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="8.3" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#autocorrelation-effective-sample-size-and-mcse"><i class="fa fa-check"></i><b>8.3</b> Autocorrelation, Effective Sample Size, and MCSE</a><ul>
+<li class="chapter" data-level="8.3" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#autocorrelation-effective-sample-size-and-mcse"><i class="fa fa-check"></i><b>8.3</b> Autocorrelation, Effective Sample Size, and MCSE</a>
+<ul>
 <li class="chapter" data-level="8.3.1" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#effective-sample-size"><i class="fa fa-check"></i><b>8.3.1</b> Effective Sample Size</a></li>
 </ul></li>
-<li class="chapter" data-level="8.4" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#thinning"><i class="fa fa-check"></i><b>8.4</b> Thinning</a><ul>
+<li class="chapter" data-level="8.4" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#thinning"><i class="fa fa-check"></i><b>8.4</b> Thinning</a>
+<ul>
 <li class="chapter" data-level="8.4.1" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#traceplots"><i class="fa fa-check"></i><b>8.4.1</b> Traceplots</a></li>
 <li class="chapter" data-level="8.4.2" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#monte-carlo-standard-error-mcse"><i class="fa fa-check"></i><b>8.4.2</b> Monte Carlo Standard Error (MCSE)</a></li>
 </ul></li>
-<li class="chapter" data-level="8.5" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#hmc-nut-specific-diagnostics"><i class="fa fa-check"></i><b>8.5</b> HMC-NUT Specific Diagnostics</a><ul>
+<li class="chapter" data-level="8.5" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#hmc-nut-specific-diagnostics"><i class="fa fa-check"></i><b>8.5</b> HMC-NUT Specific Diagnostics</a>
+<ul>
 <li class="chapter" data-level="8.5.1" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#divergent-transitions"><i class="fa fa-check"></i><b>8.5.1</b> Divergent transitions</a></li>
 <li class="chapter" data-level="8.5.2" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#maximum-tree-depth"><i class="fa fa-check"></i><b>8.5.2</b> Maximum Tree-depth</a></li>
 <li class="chapter" data-level="8.5.3" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#bayesian-fraction-of-missing-information"><i class="fa fa-check"></i><b>8.5.3</b> Bayesian Fraction of Missing Information</a></li>
 </ul></li>
 <li class="chapter" data-level="8.6" data-path="mcmc-diagnostics.html"><a href="mcmc-diagnostics.html#debugging-bayesian-computing"><i class="fa fa-check"></i><b>8.6</b> Debugging Bayesian Computing</a></li>
 </ul></li>
-<li class="chapter" data-level="9" data-path="model-checking.html"><a href="model-checking.html"><i class="fa fa-check"></i><b>9</b> Model Checking</a><ul>
+<li class="chapter" data-level="9" data-path="model-checking.html"><a href="model-checking.html"><i class="fa fa-check"></i><b>9</b> Model Checking</a>
+<ul>
 <li class="chapter" data-level="9.1" data-path="model-checking.html"><a href="model-checking.html#why-check-models"><i class="fa fa-check"></i><b>9.1</b> Why check models?</a></li>
-<li class="chapter" data-level="9.2" data-path="model-checking.html"><a href="model-checking.html#posterior-predictive-checks"><i class="fa fa-check"></i><b>9.2</b> Posterior Predictive Checks</a><ul>
+<li class="chapter" data-level="9.2" data-path="model-checking.html"><a href="model-checking.html#posterior-predictive-checks"><i class="fa fa-check"></i><b>9.2</b> Posterior Predictive Checks</a>
+<ul>
 <li class="chapter" data-level="9.2.1" data-path="model-checking.html"><a href="model-checking.html#bayesian-p-values"><i class="fa fa-check"></i><b>9.2.1</b> Bayesian p-values</a></li>
 <li class="chapter" data-level="9.2.2" data-path="model-checking.html"><a href="model-checking.html#test-quantities"><i class="fa fa-check"></i><b>9.2.2</b> Test quantities</a></li>
 <li class="chapter" data-level="9.2.3" data-path="model-checking.html"><a href="model-checking.html#p-values-vs.-u-values"><i class="fa fa-check"></i><b>9.2.3</b> p-values vs. u-values</a></li>
@@ -258,14 +313,16 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 </ul></li>
 <li class="chapter" data-level="9.3" data-path="model-checking.html"><a href="model-checking.html#references-4"><i class="fa fa-check"></i><b>9.3</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="10" data-path="model-comparison.html"><a href="model-comparison.html"><i class="fa fa-check"></i><b>10</b> Model Comparison</a><ul>
+<li class="chapter" data-level="10" data-path="model-comparison.html"><a href="model-comparison.html"><i class="fa fa-check"></i><b>10</b> Model Comparison</a>
+<ul>
 <li class="chapter" data-level="10.1" data-path="model-comparison.html"><a href="model-comparison.html#models"><i class="fa fa-check"></i><b>10.1</b> Models</a></li>
 <li class="chapter" data-level="10.2" data-path="model-comparison.html"><a href="model-comparison.html#classes-of-model-spaces"><i class="fa fa-check"></i><b>10.2</b> Classes of Model Spaces</a></li>
 <li class="chapter" data-level="10.3" data-path="model-comparison.html"><a href="model-comparison.html#continuous-model-expansion"><i class="fa fa-check"></i><b>10.3</b> Continuous model expansion</a></li>
 <li class="chapter" data-level="10.4" data-path="model-comparison.html"><a href="model-comparison.html#discrete-model-expansion"><i class="fa fa-check"></i><b>10.4</b> Discrete Model Expansion</a></li>
 <li class="chapter" data-level="10.5" data-path="model-comparison.html"><a href="model-comparison.html#out-of-sample-predictive-accuracy"><i class="fa fa-check"></i><b>10.5</b> Out-of-sample predictive accuracy</a></li>
 <li class="chapter" data-level="10.6" data-path="model-comparison.html"><a href="model-comparison.html#stacking"><i class="fa fa-check"></i><b>10.6</b> Stacking</a></li>
-<li class="chapter" data-level="10.7" data-path="model-comparison.html"><a href="model-comparison.html#posterior-predictive-criteria"><i class="fa fa-check"></i><b>10.7</b> Posterior Predictive Criteria</a><ul>
+<li class="chapter" data-level="10.7" data-path="model-comparison.html"><a href="model-comparison.html#posterior-predictive-criteria"><i class="fa fa-check"></i><b>10.7</b> Posterior Predictive Criteria</a>
+<ul>
 <li class="chapter" data-level="10.7.1" data-path="model-comparison.html"><a href="model-comparison.html#summary-and-advice"><i class="fa fa-check"></i><b>10.7.1</b> Summary and Advice</a></li>
 <li class="chapter" data-level="10.7.2" data-path="model-comparison.html"><a href="model-comparison.html#expected-log-predictive-density"><i class="fa fa-check"></i><b>10.7.2</b> Expected Log Predictive Density</a></li>
 </ul></li>
@@ -275,41 +332,46 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="10.11" data-path="model-comparison.html"><a href="model-comparison.html#selection-induced-bias"><i class="fa fa-check"></i><b>10.11</b> Selection induced Bias</a></li>
 </ul></li>
 <li class="part"><span><b>III Models</b></span></li>
-<li class="chapter" data-level="11" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html"><i class="fa fa-check"></i><b>11</b> Introduction to Stan and Linear Regression</a><ul>
+<li class="chapter" data-level="11" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html"><i class="fa fa-check"></i><b>11</b> Introduction to Stan and Linear Regression</a>
+<ul>
 <li class="chapter" data-level="" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html#prerequisites-4"><i class="fa fa-check"></i>Prerequisites</a></li>
-<li class="chapter" data-level="11.1" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html#ols-and-mle-linear-regression"><i class="fa fa-check"></i><b>11.1</b> OLS and MLE Linear Regression</a><ul>
+<li class="chapter" data-level="11.1" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html#ols-and-mle-linear-regression"><i class="fa fa-check"></i><b>11.1</b> OLS and MLE Linear Regression</a>
+<ul>
 <li class="chapter" data-level="11.1.1" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html#bayesian-model-with-improper-priors"><i class="fa fa-check"></i><b>11.1.1</b> Bayesian Model with Improper priors</a></li>
 </ul></li>
 <li class="chapter" data-level="11.2" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html#stan-model"><i class="fa fa-check"></i><b>11.2</b> Stan Model</a></li>
-<li class="chapter" data-level="11.3" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html#sampling-model-with-stan"><i class="fa fa-check"></i><b>11.3</b> Sampling Model with Stan</a><ul>
+<li class="chapter" data-level="11.3" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html#sampling-model-with-stan"><i class="fa fa-check"></i><b>11.3</b> Sampling Model with Stan</a>
+<ul>
 <li class="chapter" data-level="11.3.1" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html#sampling"><i class="fa fa-check"></i><b>11.3.1</b> Sampling</a></li>
 <li class="chapter" data-level="11.3.2" data-path="introduction-to-stan-and-linear-regression.html"><a href="introduction-to-stan-and-linear-regression.html#convergence-diagnostics-and-model-fit"><i class="fa fa-check"></i><b>11.3.2</b> Convergence Diagnostics and Model Fit</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="12" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html"><i class="fa fa-check"></i><b>12</b> Generalized Linear Models</a><ul>
+<li class="chapter" data-level="12" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html"><i class="fa fa-check"></i><b>12</b> Generalized Linear Models</a>
+<ul>
 <li class="chapter" data-level="" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#prerequisites-5"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="12.1" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#introduction-1"><i class="fa fa-check"></i><b>12.1</b> Introduction</a></li>
-<li class="chapter" data-level="12.2" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#count-models"><i class="fa fa-check"></i><b>12.2</b> Count Models</a><ul>
+<li class="chapter" data-level="12.2" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#count-models"><i class="fa fa-check"></i><b>12.2</b> Count Models</a>
+<ul>
 <li class="chapter" data-level="12.2.1" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#poisson"><i class="fa fa-check"></i><b>12.2.1</b> Poisson</a></li>
 </ul></li>
-<li class="chapter" data-level="12.3" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#example-3"><i class="fa fa-check"></i><b>12.3</b> Example</a></li>
-<li class="chapter" data-level="12.4" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#negative-binomial"><i class="fa fa-check"></i><b>12.4</b> Negative Binomial</a></li>
-<li class="chapter" data-level="12.5" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#multinomial-categorical-models"><i class="fa fa-check"></i><b>12.5</b> Multinomial / Categorical Models</a></li>
-<li class="chapter" data-level="12.6" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#gamma-regression"><i class="fa fa-check"></i><b>12.6</b> Gamma Regression</a></li>
-<li class="chapter" data-level="12.7" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#beta-regression"><i class="fa fa-check"></i><b>12.7</b> Beta Regression</a></li>
-<li class="chapter" data-level="12.8" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#references-5"><i class="fa fa-check"></i><b>12.8</b> References</a></li>
+<li class="chapter" data-level="12.3" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#negative-binomial"><i class="fa fa-check"></i><b>12.3</b> Negative Binomial</a></li>
+<li class="chapter" data-level="12.4" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#gamma-regression"><i class="fa fa-check"></i><b>12.4</b> Gamma Regression</a></li>
+<li class="chapter" data-level="12.5" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#beta-regression"><i class="fa fa-check"></i><b>12.5</b> Beta Regression</a></li>
+<li class="chapter" data-level="12.6" data-path="generalized-linear-models.html"><a href="generalized-linear-models.html#references-5"><i class="fa fa-check"></i><b>12.6</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="13" data-path="binomial-models.html"><a href="binomial-models.html"><i class="fa fa-check"></i><b>13</b> Binomial Models</a><ul>
+<li class="chapter" data-level="13" data-path="binomial-models.html"><a href="binomial-models.html"><i class="fa fa-check"></i><b>13</b> Binomial Models</a>
+<ul>
 <li class="chapter" data-level="" data-path="binomial-models.html"><a href="binomial-models.html#prerequisites-6"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="13.1" data-path="binomial-models.html"><a href="binomial-models.html#introduction-2"><i class="fa fa-check"></i><b>13.1</b> Introduction</a></li>
-<li class="chapter" data-level="13.2" data-path="binomial-models.html"><a href="binomial-models.html#link-functions-link-function"><i class="fa fa-check"></i><b>13.2</b> Link Functions {link-function}</a><ul>
+<li class="chapter" data-level="13.2" data-path="binomial-models.html"><a href="binomial-models.html#link-functions"><i class="fa fa-check"></i><b>13.2</b> Link Functions</a>
+<ul>
 <li class="chapter" data-level="13.2.1" data-path="binomial-models.html"><a href="binomial-models.html#stan"><i class="fa fa-check"></i><b>13.2.1</b> Stan</a></li>
 <li class="chapter" data-level="13.2.2" data-path="binomial-models.html"><a href="binomial-models.html#example-vote-turnout"><i class="fa fa-check"></i><b>13.2.2</b> Example: Vote Turnout</a></li>
-<li class="chapter" data-level="13.2.3" data-path="binomial-models.html"><a href="binomial-models.html#stan-1"><i class="fa fa-check"></i><b>13.2.3</b> Stan</a></li>
 </ul></li>
 <li class="chapter" data-level="13.3" data-path="binomial-models.html"><a href="binomial-models.html#references-6"><i class="fa fa-check"></i><b>13.3</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="14" data-path="separtion.html"><a href="separtion.html"><i class="fa fa-check"></i><b>14</b> Separation</a><ul>
+<li class="chapter" data-level="14" data-path="separtion.html"><a href="separtion.html"><i class="fa fa-check"></i><b>14</b> Separation</a>
+<ul>
 <li class="chapter" data-level="" data-path="separtion.html"><a href="separtion.html#prerequisites-7"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="14.1" data-path="separtion.html"><a href="separtion.html#introduction-3"><i class="fa fa-check"></i><b>14.1</b> Introduction</a></li>
 <li class="chapter" data-level="14.2" data-path="separtion.html"><a href="separtion.html#complete-separation"><i class="fa fa-check"></i><b>14.2</b> Complete Separation</a></li>
@@ -319,143 +381,159 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="14.6" data-path="separtion.html"><a href="separtion.html#questions-2"><i class="fa fa-check"></i><b>14.6</b> Questions</a></li>
 <li class="chapter" data-level="14.7" data-path="separtion.html"><a href="separtion.html#references-7"><i class="fa fa-check"></i><b>14.7</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="15" data-path="robust-regression.html"><a href="robust-regression.html"><i class="fa fa-check"></i><b>15</b> Robust Regression</a><ul>
+<li class="chapter" data-level="15" data-path="robust-regression.html"><a href="robust-regression.html"><i class="fa fa-check"></i><b>15</b> Robust Regression</a>
+<ul>
 <li class="chapter" data-level="" data-path="robust-regression.html"><a href="robust-regression.html#prerequisites-8"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="15.1" data-path="robust-regression.html"><a href="robust-regression.html#wide-tailed-distributions"><i class="fa fa-check"></i><b>15.1</b> Wide Tailed Distributions</a></li>
-<li class="chapter" data-level="15.2" data-path="robust-regression.html"><a href="robust-regression.html#student-t-distribution"><i class="fa fa-check"></i><b>15.2</b> Student-t distribution</a><ul>
+<li class="chapter" data-level="15.2" data-path="robust-regression.html"><a href="robust-regression.html#student-t-distribution"><i class="fa fa-check"></i><b>15.2</b> Student-t distribution</a>
+<ul>
 <li class="chapter" data-level="15.2.1" data-path="robust-regression.html"><a href="robust-regression.html#examples-2"><i class="fa fa-check"></i><b>15.2.1</b> Examples</a></li>
 </ul></li>
 <li class="chapter" data-level="15.3" data-path="robust-regression.html"><a href="robust-regression.html#robit"><i class="fa fa-check"></i><b>15.3</b> Robit</a></li>
-<li class="chapter" data-level="15.4" data-path="robust-regression.html"><a href="robust-regression.html#quantile-regression"><i class="fa fa-check"></i><b>15.4</b> Quantile regression</a><ul>
+<li class="chapter" data-level="15.4" data-path="robust-regression.html"><a href="robust-regression.html#quantile-regression"><i class="fa fa-check"></i><b>15.4</b> Quantile regression</a>
+<ul>
 <li class="chapter" data-level="15.4.1" data-path="robust-regression.html"><a href="robust-regression.html#questions-3"><i class="fa fa-check"></i><b>15.4.1</b> Questions</a></li>
 </ul></li>
 <li class="chapter" data-level="15.5" data-path="robust-regression.html"><a href="robust-regression.html#references-8"><i class="fa fa-check"></i><b>15.5</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="16" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html"><i class="fa fa-check"></i><b>16</b> Heteroskedasticity</a><ul>
+<li class="chapter" data-level="16" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html"><i class="fa fa-check"></i><b>16</b> Heteroskedasticity</a>
+<ul>
 <li class="chapter" data-level="" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html#prerequisites-9"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="16.1" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html#introduction-4"><i class="fa fa-check"></i><b>16.1</b> Introduction</a></li>
 <li class="chapter" data-level="16.2" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html#weighted-regression"><i class="fa fa-check"></i><b>16.2</b> Weighted Regression</a></li>
 <li class="chapter" data-level="16.3" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html#modeling-the-scale-with-covariates"><i class="fa fa-check"></i><b>16.3</b> Modeling the Scale with Covariates</a></li>
-<li class="chapter" data-level="16.4" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html#prior-distributions"><i class="fa fa-check"></i><b>16.4</b> Prior Distributions</a><ul>
+<li class="chapter" data-level="16.4" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html#prior-distributions"><i class="fa fa-check"></i><b>16.4</b> Prior Distributions</a>
+<ul>
 <li class="chapter" data-level="16.4.1" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html#examples-duncan"><i class="fa fa-check"></i><b>16.4.1</b> Examples: Duncan</a></li>
 </ul></li>
 <li class="chapter" data-level="16.5" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html#exercises"><i class="fa fa-check"></i><b>16.5</b> Exercises</a></li>
 <li class="chapter" data-level="16.6" data-path="heteroskedasticity.html"><a href="heteroskedasticity.html#references-9"><i class="fa fa-check"></i><b>16.6</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="17" data-path="rare-events.html"><a href="rare-events.html"><i class="fa fa-check"></i><b>17</b> Rare Events</a><ul>
+<li class="chapter" data-level="17" data-path="rare-events.html"><a href="rare-events.html"><i class="fa fa-check"></i><b>17</b> Rare Events</a>
+<ul>
 <li class="chapter" data-level="" data-path="rare-events.html"><a href="rare-events.html#prerequisites-10"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="17.1" data-path="rare-events.html"><a href="rare-events.html#introduction-5"><i class="fa fa-check"></i><b>17.1</b> Introduction</a></li>
 <li class="chapter" data-level="17.2" data-path="rare-events.html"><a href="rare-events.html#finite-sample-bias"><i class="fa fa-check"></i><b>17.2</b> Finite-Sample Bias</a></li>
 <li class="chapter" data-level="17.3" data-path="rare-events.html"><a href="rare-events.html#case-control"><i class="fa fa-check"></i><b>17.3</b> Case Control</a></li>
 <li class="chapter" data-level="17.4" data-path="rare-events.html"><a href="rare-events.html#questions-4"><i class="fa fa-check"></i><b>17.4</b> Questions</a></li>
 </ul></li>
-<li class="chapter" data-level="18" data-path="shrinkage-and-hierarchical-models.html"><a href="shrinkage-and-hierarchical-models.html"><i class="fa fa-check"></i><b>18</b> Shrinkage and Hierarchical Models</a><ul>
+<li class="chapter" data-level="18" data-path="shrinkage-and-hierarchical-models.html"><a href="shrinkage-and-hierarchical-models.html"><i class="fa fa-check"></i><b>18</b> Shrinkage and Hierarchical Models</a>
+<ul>
 <li class="chapter" data-level="18.1" data-path="shrinkage-and-hierarchical-models.html"><a href="shrinkage-and-hierarchical-models.html#hierarchical-models"><i class="fa fa-check"></i><b>18.1</b> Hierarchical Models</a></li>
-<li class="chapter" data-level="18.2" data-path="shrinkage-and-hierarchical-models.html"><a href="shrinkage-and-hierarchical-models.html#baseball-hits"><i class="fa fa-check"></i><b>18.2</b> Baseball Hits</a><ul>
+<li class="chapter" data-level="18.2" data-path="shrinkage-and-hierarchical-models.html"><a href="shrinkage-and-hierarchical-models.html#baseball-hits"><i class="fa fa-check"></i><b>18.2</b> Baseball Hits</a>
+<ul>
 <li class="chapter" data-level="18.2.1" data-path="shrinkage-and-hierarchical-models.html"><a href="shrinkage-and-hierarchical-models.html#references-10"><i class="fa fa-check"></i><b>18.2.1</b> References</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="19" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html"><i class="fa fa-check"></i><b>19</b> Shrinkage and Regularized Regression</a><ul>
+<li class="chapter" data-level="19" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html"><i class="fa fa-check"></i><b>19</b> Shrinkage and Regularized Regression</a>
+<ul>
 <li class="chapter" data-level="" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#prerequisites-11"><i class="fa fa-check"></i>Prerequisites</a></li>
 <li class="chapter" data-level="19.1" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#introduction-6"><i class="fa fa-check"></i><b>19.1</b> Introduction</a></li>
-<li class="chapter" data-level="19.2" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#shrinkage-estimators"><i class="fa fa-check"></i><b>19.2</b> Shrinkage Estimators</a><ul>
+<li class="chapter" data-level="19.2" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#shrinkage-estimators"><i class="fa fa-check"></i><b>19.2</b> Shrinkage Estimators</a>
+<ul>
 <li class="chapter" data-level="19.2.1" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#penalized-maximum-likelihood-regression"><i class="fa fa-check"></i><b>19.2.1</b> Penalized Maximum Likelihood Regression</a></li>
 <li class="chapter" data-level="19.2.2" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#bayesian-shrinkage"><i class="fa fa-check"></i><b>19.2.2</b> Bayesian Shrinkage</a></li>
 </ul></li>
-<li class="chapter" data-level="19.3" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#sparse-shrinkage"><i class="fa fa-check"></i><b>19.3</b> Sparse Shrinkage</a><ul>
+<li class="chapter" data-level="19.3" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#sparse-shrinkage"><i class="fa fa-check"></i><b>19.3</b> Sparse Shrinkage</a>
+<ul>
 <li class="chapter" data-level="19.3.1" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#penalized-likelihood"><i class="fa fa-check"></i><b>19.3.1</b> Penalized Likelihood</a></li>
 <li class="chapter" data-level="19.3.2" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#bayesian-sparse-shrinkage-models"><i class="fa fa-check"></i><b>19.3.2</b> Bayesian Sparse Shrinkage Models</a></li>
+<li class="chapter" data-level="19.3.3" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#shrinkage-factor"><i class="fa fa-check"></i><b>19.3.3</b> Shrinkage Factor</a></li>
+<li class="chapter" data-level="19.3.4" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#prior-on-the-global-scale"><i class="fa fa-check"></i><b>19.3.4</b> Prior on the Global Scale</a></li>
 </ul></li>
-<li class="chapter" data-level="19.4" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#section"><i class="fa fa-check"></i><b>19.4</b> </a><ul>
-<li class="chapter" data-level="19.4.1" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#shrinkage-factor"><i class="fa fa-check"></i><b>19.4.1</b> Shrinkage Factor</a></li>
-<li class="chapter" data-level="19.4.2" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#prior-on-the-global-scale"><i class="fa fa-check"></i><b>19.4.2</b> Prior on the Global Scale</a></li>
+<li class="chapter" data-level="19.4" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#differences-between-bayesian-and-penalized-ml"><i class="fa fa-check"></i><b>19.4</b> Differences between Bayesian and Penalized ML</a></li>
+<li class="chapter" data-level="19.5" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#examples-3"><i class="fa fa-check"></i><b>19.5</b> Examples</a>
+<ul>
+<li class="chapter" data-level="19.5.1" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#diabetes"><i class="fa fa-check"></i><b>19.5.1</b> Diabetes</a></li>
 </ul></li>
-<li class="chapter" data-level="19.5" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#differences-between-bayesian-and-penalized-ml"><i class="fa fa-check"></i><b>19.5</b> Differences between Bayesian and Penalized ML</a></li>
-<li class="chapter" data-level="19.6" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#examples-3"><i class="fa fa-check"></i><b>19.6</b> Examples</a><ul>
-<li class="chapter" data-level="19.6.1" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#diabetes"><i class="fa fa-check"></i><b>19.6.1</b> Diabetes</a></li>
-<li class="chapter" data-level="19.6.2" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#example-4"><i class="fa fa-check"></i><b>19.6.2</b> Example</a></li>
+<li class="chapter" data-level="19.6" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#shrinkage-with-correlated-variables"><i class="fa fa-check"></i><b>19.6</b> Shrinkage with Correlated Variables</a></li>
+<li class="chapter" data-level="19.7" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#variable-selection"><i class="fa fa-check"></i><b>19.7</b> Variable Selection</a></li>
 </ul></li>
-<li class="chapter" data-level="19.7" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#shrinkage-with-correlated-variables"><i class="fa fa-check"></i><b>19.7</b> Shrinkage with Correlated Variables</a></li>
-<li class="chapter" data-level="19.8" data-path="shrinkage-and-regularized-regression.html"><a href="shrinkage-and-regularized-regression.html#variable-selection"><i class="fa fa-check"></i><b>19.8</b> Variable Selection</a></li>
-</ul></li>
-<li class="chapter" data-level="20" data-path="multilevel-models.html"><a href="multilevel-models.html"><i class="fa fa-check"></i><b>20</b> Multilevel Models</a><ul>
+<li class="chapter" data-level="20" data-path="multilevel-models.html"><a href="multilevel-models.html"><i class="fa fa-check"></i><b>20</b> Multilevel Models</a>
+<ul>
 <li class="chapter" data-level="20.1" data-path="multilevel-models.html"><a href="multilevel-models.html#terminology"><i class="fa fa-check"></i><b>20.1</b> Terminology</a></li>
 <li class="chapter" data-level="20.2" data-path="multilevel-models.html"><a href="multilevel-models.html#normal"><i class="fa fa-check"></i><b>20.2</b> Normal</a></li>
-<li class="chapter" data-level="20.3" data-path="multilevel-models.html"><a href="multilevel-models.html#example-radon"><i class="fa fa-check"></i><b>20.3</b> Example: Radon</a><ul>
+<li class="chapter" data-level="20.3" data-path="multilevel-models.html"><a href="multilevel-models.html#example-radon"><i class="fa fa-check"></i><b>20.3</b> Example: Radon</a>
+<ul>
 <li class="chapter" data-level="20.3.1" data-path="multilevel-models.html"><a href="multilevel-models.html#data"><i class="fa fa-check"></i><b>20.3.1</b> Data</a></li>
 </ul></li>
-<li class="chapter" data-level="20.4" data-path="multilevel-models.html"><a href="multilevel-models.html#radon-example"><i class="fa fa-check"></i><b>20.4</b> Radon Example</a></li>
-<li class="chapter" data-level="20.5" data-path="multilevel-models.html"><a href="multilevel-models.html#with-individual-covariates"><i class="fa fa-check"></i><b>20.5</b> With Individual Covariates</a></li>
-<li class="chapter" data-level="20.6" data-path="multilevel-models.html"><a href="multilevel-models.html#with-group-level-covariates"><i class="fa fa-check"></i><b>20.6</b> With Group-Level Covariates</a></li>
-<li class="chapter" data-level="20.7" data-path="multilevel-models.html"><a href="multilevel-models.html#pooling-of-hierarchical-parameters"><i class="fa fa-check"></i><b>20.7</b> Pooling of Hierarchical Parameters</a></li>
-<li class="chapter" data-level="20.8" data-path="multilevel-models.html"><a href="multilevel-models.html#lme4"><i class="fa fa-check"></i><b>20.8</b> lme4</a></li>
-<li class="chapter" data-level="20.9" data-path="multilevel-models.html"><a href="multilevel-models.html#covariance-priors"><i class="fa fa-check"></i><b>20.9</b> Priors for Covariances</a></li>
-<li class="chapter" data-level="20.10" data-path="multilevel-models.html"><a href="multilevel-models.html#cetered-and-non-centered-parameterizations"><i class="fa fa-check"></i><b>20.10</b> Cetered and Non-centered Parameterizations</a></li>
-<li class="chapter" data-level="20.11" data-path="multilevel-models.html"><a href="multilevel-models.html#extensions-1"><i class="fa fa-check"></i><b>20.11</b> Extensions</a></li>
-<li class="chapter" data-level="20.12" data-path="multilevel-models.html"><a href="multilevel-models.html#miscellaneous"><i class="fa fa-check"></i><b>20.12</b> Miscellaneous</a><ul>
-<li class="chapter" data-level="20.12.1" data-path="multilevel-models.html"><a href="multilevel-models.html#how-many-groups"><i class="fa fa-check"></i><b>20.12.1</b> How many groups?</a></li>
-<li class="chapter" data-level="20.12.2" data-path="multilevel-models.html"><a href="multilevel-models.html#correlation-between-predictors-and-errors"><i class="fa fa-check"></i><b>20.12.2</b> Correlation between Predictors and Errors</a></li>
+<li class="chapter" data-level="20.4" data-path="multilevel-models.html"><a href="multilevel-models.html#with-individual-covariates"><i class="fa fa-check"></i><b>20.4</b> With Individual Covariates</a></li>
+<li class="chapter" data-level="20.5" data-path="multilevel-models.html"><a href="multilevel-models.html#with-group-level-covariates"><i class="fa fa-check"></i><b>20.5</b> With Group-Level Covariates</a></li>
+<li class="chapter" data-level="20.6" data-path="multilevel-models.html"><a href="multilevel-models.html#pooling-of-hierarchical-parameters"><i class="fa fa-check"></i><b>20.6</b> Pooling of Hierarchical Parameters</a></li>
+<li class="chapter" data-level="20.7" data-path="multilevel-models.html"><a href="multilevel-models.html#lme4"><i class="fa fa-check"></i><b>20.7</b> lme4</a></li>
+<li class="chapter" data-level="20.8" data-path="multilevel-models.html"><a href="multilevel-models.html#covariance-priors"><i class="fa fa-check"></i><b>20.8</b> Priors for Covariances</a></li>
+<li class="chapter" data-level="20.9" data-path="multilevel-models.html"><a href="multilevel-models.html#centered-and-non-centered-parameterizations"><i class="fa fa-check"></i><b>20.9</b> Centered and Non-centered Parameterizations</a></li>
+<li class="chapter" data-level="20.10" data-path="multilevel-models.html"><a href="multilevel-models.html#miscellaneous"><i class="fa fa-check"></i><b>20.10</b> Miscellaneous</a>
+<ul>
+<li class="chapter" data-level="20.10.1" data-path="multilevel-models.html"><a href="multilevel-models.html#how-many-groups"><i class="fa fa-check"></i><b>20.10.1</b> How many groups?</a></li>
+<li class="chapter" data-level="20.10.2" data-path="multilevel-models.html"><a href="multilevel-models.html#correlation-between-predictors-and-errors"><i class="fa fa-check"></i><b>20.10.2</b> Correlation between Predictors and Errors</a></li>
 </ul></li>
-<li class="chapter" data-level="20.13" data-path="multilevel-models.html"><a href="multilevel-models.html#references-11"><i class="fa fa-check"></i><b>20.13</b> References</a></li>
+<li class="chapter" data-level="20.11" data-path="multilevel-models.html"><a href="multilevel-models.html#references-11"><i class="fa fa-check"></i><b>20.11</b> References</a></li>
 </ul></li>
-<li class="chapter" data-level="" data-path="appendix.html"><a href="appendix.html"><i class="fa fa-check"></i>Appendix</a><ul>
+<li class="chapter" data-level="" data-path="appendix.html"><a href="appendix.html"><i class="fa fa-check"></i>Appendix</a>
+<ul>
 <li class="chapter" data-level="" data-path="appendix.html"><a href="appendix.html#prerequisites-12"><i class="fa fa-check"></i>Prerequisites</a></li>
-<li class="chapter" data-level="20.14" data-path="appendix.html"><a href="appendix.html#parameters"><i class="fa fa-check"></i><b>20.14</b> Parameters</a></li>
-<li class="chapter" data-level="20.15" data-path="appendix.html"><a href="appendix.html#miscellaneous-mathematical-background"><i class="fa fa-check"></i><b>20.15</b> Miscellaneous Mathematical Background</a><ul>
-<li class="chapter" data-level="20.15.1" data-path="appendix.html"><a href="appendix.html#location-scale-families"><i class="fa fa-check"></i><b>20.15.1</b> Location-Scale Families</a></li>
-<li class="chapter" data-level="20.15.2" data-path="appendix.html"><a href="appendix.html#scale-mixtures-of-normal-distributions"><i class="fa fa-check"></i><b>20.15.2</b> Scale Mixtures of Normal Distributions</a></li>
-<li class="chapter" data-level="20.15.3" data-path="appendix.html"><a href="appendix.html#covariance-correlation-matrix-decomposition"><i class="fa fa-check"></i><b>20.15.3</b> Covariance-Correlation Matrix Decomposition</a></li>
-<li class="chapter" data-level="20.15.4" data-path="appendix.html"><a href="appendix.html#qr-factorization"><i class="fa fa-check"></i><b>20.15.4</b> QR Factorization</a></li>
-<li class="chapter" data-level="20.15.5" data-path="appendix.html"><a href="appendix.html#cholesky-decomposition"><i class="fa fa-check"></i><b>20.15.5</b> Cholesky Decomposition</a></li>
+<li class="chapter" data-level="20.12" data-path="appendix.html"><a href="appendix.html#parameters"><i class="fa fa-check"></i><b>20.12</b> Parameters</a></li>
+<li class="chapter" data-level="20.13" data-path="appendix.html"><a href="appendix.html#miscellaneous-mathematical-background"><i class="fa fa-check"></i><b>20.13</b> Miscellaneous Mathematical Background</a>
+<ul>
+<li class="chapter" data-level="20.13.1" data-path="appendix.html"><a href="appendix.html#location-scale-families"><i class="fa fa-check"></i><b>20.13.1</b> Location-Scale Families</a></li>
+<li class="chapter" data-level="20.13.2" data-path="appendix.html"><a href="appendix.html#scale-mixtures-of-normal-distributions"><i class="fa fa-check"></i><b>20.13.2</b> Scale Mixtures of Normal Distributions</a></li>
+<li class="chapter" data-level="20.13.3" data-path="appendix.html"><a href="appendix.html#covariance-correlation-matrix-decomposition"><i class="fa fa-check"></i><b>20.13.3</b> Covariance-Correlation Matrix Decomposition</a></li>
+<li class="chapter" data-level="20.13.4" data-path="appendix.html"><a href="appendix.html#qr-factorization"><i class="fa fa-check"></i><b>20.13.4</b> QR Factorization</a></li>
+<li class="chapter" data-level="20.13.5" data-path="appendix.html"><a href="appendix.html#cholesky-decomposition"><i class="fa fa-check"></i><b>20.13.5</b> Cholesky Decomposition</a></li>
 </ul></li>
-<li class="chapter" data-level="20.16" data-path="appendix.html"><a href="appendix.html#scaled-and-unscaled-variables"><i class="fa fa-check"></i><b>20.16</b> Scaled and Unscaled Variables</a></li>
+<li class="chapter" data-level="20.14" data-path="appendix.html"><a href="appendix.html#scaled-and-unscaled-variables"><i class="fa fa-check"></i><b>20.14</b> Scaled and Unscaled Variables</a></li>
 </ul></li>
 <li class="chapter" data-level="21" data-path="distributions.html"><a href="distributions.html"><i class="fa fa-check"></i><b>21</b> Distributions</a></li>
-<li class="chapter" data-level="22" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html"><i class="fa fa-check"></i><b>22</b> Annotated Bibliography</a><ul>
+<li class="chapter" data-level="22" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html"><i class="fa fa-check"></i><b>22</b> Annotated Bibliography</a>
+<ul>
 <li class="chapter" data-level="22.1" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#textbooks"><i class="fa fa-check"></i><b>22.1</b> Textbooks</a></li>
 <li class="chapter" data-level="22.2" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#syllabi"><i class="fa fa-check"></i><b>22.2</b> Syllabi</a></li>
-<li class="chapter" data-level="22.3" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#topics"><i class="fa fa-check"></i><b>22.3</b> Topics</a></li>
-<li class="chapter" data-level="22.4" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayes-theorem-1"><i class="fa fa-check"></i><b>22.4</b> Bayes’ Theorem</a></li>
-<li class="chapter" data-level="22.5" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#article-length-introductions-to-bayesian-statistics"><i class="fa fa-check"></i><b>22.5</b> Article Length Introductions to Bayesian Statistics</a><ul>
-<li class="chapter" data-level="22.5.1" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#why-bayesian"><i class="fa fa-check"></i><b>22.5.1</b> Why Bayesian</a></li>
-<li class="chapter" data-level="22.5.2" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#modern-statistical-workflow"><i class="fa fa-check"></i><b>22.5.2</b> Modern Statistical Workflow</a></li>
-<li class="chapter" data-level="22.5.3" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayesian-philosophy"><i class="fa fa-check"></i><b>22.5.3</b> Bayesian Philosophy</a></li>
-<li class="chapter" data-level="22.5.4" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayesian-hypothesis-testing"><i class="fa fa-check"></i><b>22.5.4</b> Bayesian Hypothesis Testing</a></li>
-<li class="chapter" data-level="22.5.5" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayesian-frequentist-debates"><i class="fa fa-check"></i><b>22.5.5</b> Bayesian Frequentist Debates</a></li>
-<li class="chapter" data-level="22.5.6" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#categorical"><i class="fa fa-check"></i><b>22.5.6</b> Categorical</a></li>
-<li class="chapter" data-level="22.5.7" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#variable-selection-1"><i class="fa fa-check"></i><b>22.5.7</b> Variable Selection</a></li>
-<li class="chapter" data-level="22.5.8" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#multiple-testing"><i class="fa fa-check"></i><b>22.5.8</b> Multiple Testing</a></li>
-<li class="chapter" data-level="22.5.9" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#rare-events-1"><i class="fa fa-check"></i><b>22.5.9</b> Rare Events</a></li>
-<li class="chapter" data-level="22.5.10" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#identifiability"><i class="fa fa-check"></i><b>22.5.10</b> Identifiability</a></li>
-<li class="chapter" data-level="22.5.11" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#shrinkage"><i class="fa fa-check"></i><b>22.5.11</b> Shrinkage</a></li>
+<li class="chapter" data-level="22.3" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayes-theorem-1"><i class="fa fa-check"></i><b>22.3</b> Bayes’ Theorem</a></li>
+<li class="chapter" data-level="22.4" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#article-length-introductions-to-bayesian-statistics"><i class="fa fa-check"></i><b>22.4</b> Article Length Introductions to Bayesian Statistics</a>
+<ul>
+<li class="chapter" data-level="22.4.1" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#why-bayesian"><i class="fa fa-check"></i><b>22.4.1</b> Why Bayesian</a></li>
+<li class="chapter" data-level="22.4.2" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#modern-statistical-workflow"><i class="fa fa-check"></i><b>22.4.2</b> Modern Statistical Workflow</a></li>
+<li class="chapter" data-level="22.4.3" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayesian-philosophy"><i class="fa fa-check"></i><b>22.4.3</b> Bayesian Philosophy</a></li>
+<li class="chapter" data-level="22.4.4" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayesian-hypothesis-testing"><i class="fa fa-check"></i><b>22.4.4</b> Bayesian Hypothesis Testing</a></li>
+<li class="chapter" data-level="22.4.5" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayesian-frequentist-debates"><i class="fa fa-check"></i><b>22.4.5</b> Bayesian Frequentist Debates</a></li>
+<li class="chapter" data-level="22.4.6" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#categorical"><i class="fa fa-check"></i><b>22.4.6</b> Categorical</a></li>
+<li class="chapter" data-level="22.4.7" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#variable-selection-1"><i class="fa fa-check"></i><b>22.4.7</b> Variable Selection</a></li>
+<li class="chapter" data-level="22.4.8" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#multiple-testing"><i class="fa fa-check"></i><b>22.4.8</b> Multiple Testing</a></li>
+<li class="chapter" data-level="22.4.9" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#rare-events-1"><i class="fa fa-check"></i><b>22.4.9</b> Rare Events</a></li>
+<li class="chapter" data-level="22.4.10" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#identifiability"><i class="fa fa-check"></i><b>22.4.10</b> Identifiability</a></li>
+<li class="chapter" data-level="22.4.11" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#shrinkage"><i class="fa fa-check"></i><b>22.4.11</b> Shrinkage</a></li>
 </ul></li>
-<li class="chapter" data-level="22.6" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#software"><i class="fa fa-check"></i><b>22.6</b> Software</a><ul>
-<li class="chapter" data-level="22.6.1" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#stan-2"><i class="fa fa-check"></i><b>22.6.1</b> Stan</a></li>
-<li class="chapter" data-level="22.6.2" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#diagrams"><i class="fa fa-check"></i><b>22.6.2</b> Diagrams</a></li>
-<li class="chapter" data-level="22.6.3" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#priors-1"><i class="fa fa-check"></i><b>22.6.3</b> Priors</a></li>
+<li class="chapter" data-level="22.5" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#software"><i class="fa fa-check"></i><b>22.5</b> Software</a>
+<ul>
+<li class="chapter" data-level="22.5.1" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#stan-1"><i class="fa fa-check"></i><b>22.5.1</b> Stan</a></li>
+<li class="chapter" data-level="22.5.2" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#diagrams"><i class="fa fa-check"></i><b>22.5.2</b> Diagrams</a></li>
+<li class="chapter" data-level="22.5.3" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#priors-1"><i class="fa fa-check"></i><b>22.5.3</b> Priors</a></li>
 </ul></li>
-<li class="chapter" data-level="22.7" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayesian-model-averaging-1"><i class="fa fa-check"></i><b>22.7</b> Bayesian Model Averaging</a></li>
-<li class="chapter" data-level="22.8" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#multilevel-modeling"><i class="fa fa-check"></i><b>22.8</b> Multilevel Modeling</a></li>
-<li class="chapter" data-level="22.9" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#mixture-models-1"><i class="fa fa-check"></i><b>22.9</b> Mixture Models</a></li>
-<li class="chapter" data-level="22.10" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#inference"><i class="fa fa-check"></i><b>22.10</b> Inference</a><ul>
-<li class="chapter" data-level="22.10.1" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#discussion-of-bayesian-inference"><i class="fa fa-check"></i><b>22.10.1</b> Discussion of Bayesian Inference</a></li>
+<li class="chapter" data-level="22.6" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayesian-model-averaging-1"><i class="fa fa-check"></i><b>22.6</b> Bayesian Model Averaging</a></li>
+<li class="chapter" data-level="22.7" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#multilevel-modeling"><i class="fa fa-check"></i><b>22.7</b> Multilevel Modeling</a></li>
+<li class="chapter" data-level="22.8" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#mixture-models-1"><i class="fa fa-check"></i><b>22.8</b> Mixture Models</a></li>
+<li class="chapter" data-level="22.9" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#inference"><i class="fa fa-check"></i><b>22.9</b> Inference</a>
+<ul>
+<li class="chapter" data-level="22.9.1" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#discussion-of-bayesian-inference"><i class="fa fa-check"></i><b>22.9.1</b> Discussion of Bayesian Inference</a></li>
 </ul></li>
-<li class="chapter" data-level="22.11" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#model-checking-1"><i class="fa fa-check"></i><b>22.11</b> Model Checking</a><ul>
-<li class="chapter" data-level="22.11.1" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#posterior-predictive-checks-1"><i class="fa fa-check"></i><b>22.11.1</b> Posterior Predictive Checks</a></li>
-<li class="chapter" data-level="22.11.2" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#prediction-criteria"><i class="fa fa-check"></i><b>22.11.2</b> Prediction Criteria</a></li>
-<li class="chapter" data-level="22.11.3" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#software-validation"><i class="fa fa-check"></i><b>22.11.3</b> Software Validation</a></li>
+<li class="chapter" data-level="22.10" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#model-checking-1"><i class="fa fa-check"></i><b>22.10</b> Model Checking</a>
+<ul>
+<li class="chapter" data-level="22.10.1" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#posterior-predictive-checks-1"><i class="fa fa-check"></i><b>22.10.1</b> Posterior Predictive Checks</a></li>
+<li class="chapter" data-level="22.10.2" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#prediction-criteria"><i class="fa fa-check"></i><b>22.10.2</b> Prediction Criteria</a></li>
+<li class="chapter" data-level="22.10.3" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#software-validation"><i class="fa fa-check"></i><b>22.10.3</b> Software Validation</a></li>
 </ul></li>
-<li class="chapter" data-level="22.12" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#hierarchical-modeling"><i class="fa fa-check"></i><b>22.12</b> Hierarchical Modeling</a></li>
-<li class="chapter" data-level="22.13" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#shrinkageregularization"><i class="fa fa-check"></i><b>22.13</b> Shrinkage/Regularization</a></li>
-<li class="chapter" data-level="22.14" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#empirical-bayes"><i class="fa fa-check"></i><b>22.14</b> Empirical Bayes</a></li>
-<li class="chapter" data-level="22.15" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#history-of-bayesian-statistics"><i class="fa fa-check"></i><b>22.15</b> History of Bayesian Statistics</a></li>
-<li class="chapter" data-level="22.16" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#sampling-difficulties"><i class="fa fa-check"></i><b>22.16</b> Sampling Difficulties</a></li>
-<li class="chapter" data-level="22.17" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#complicated-estimation-and-testing"><i class="fa fa-check"></i><b>22.17</b> Complicated Estimation and Testing</a></li>
-<li class="chapter" data-level="22.18" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#pooling-polls"><i class="fa fa-check"></i><b>22.18</b> Pooling Polls</a></li>
-<li class="chapter" data-level="22.19" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#visualizing-mcmc-methods"><i class="fa fa-check"></i><b>22.19</b> Visualizing MCMC Methods</a></li>
-<li class="chapter" data-level="22.20" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayesian-point-estimation-decision"><i class="fa fa-check"></i><b>22.20</b> Bayesian point estimation / Decision</a></li>
-<li class="chapter" data-level="22.21" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#stan-modeling-language"><i class="fa fa-check"></i><b>22.21</b> Stan Modeling Language</a></li>
-<li class="chapter" data-level="22.22" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayes-factors"><i class="fa fa-check"></i><b>22.22</b> Bayes Factors</a></li>
+<li class="chapter" data-level="22.11" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#hierarchical-modeling"><i class="fa fa-check"></i><b>22.11</b> Hierarchical Modeling</a></li>
+<li class="chapter" data-level="22.12" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#shrinkageregularization"><i class="fa fa-check"></i><b>22.12</b> Shrinkage/Regularization</a></li>
+<li class="chapter" data-level="22.13" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#empirical-bayes"><i class="fa fa-check"></i><b>22.13</b> Empirical Bayes</a></li>
+<li class="chapter" data-level="22.14" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#history-of-bayesian-statistics"><i class="fa fa-check"></i><b>22.14</b> History of Bayesian Statistics</a></li>
+<li class="chapter" data-level="22.15" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#sampling-difficulties"><i class="fa fa-check"></i><b>22.15</b> Sampling Difficulties</a></li>
+<li class="chapter" data-level="22.16" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#complicated-estimation-and-testing"><i class="fa fa-check"></i><b>22.16</b> Complicated Estimation and Testing</a></li>
+<li class="chapter" data-level="22.17" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#pooling-polls"><i class="fa fa-check"></i><b>22.17</b> Pooling Polls</a></li>
+<li class="chapter" data-level="22.18" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#visualizing-mcmc-methods"><i class="fa fa-check"></i><b>22.18</b> Visualizing MCMC Methods</a></li>
+<li class="chapter" data-level="22.19" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayesian-point-estimation-decision"><i class="fa fa-check"></i><b>22.19</b> Bayesian point estimation / Decision</a></li>
+<li class="chapter" data-level="22.20" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#stan-modeling-language"><i class="fa fa-check"></i><b>22.20</b> Stan Modeling Language</a></li>
+<li class="chapter" data-level="22.21" data-path="annotated-bibliography.html"><a href="annotated-bibliography.html#bayes-factors"><i class="fa fa-check"></i><b>22.21</b> Bayes Factors</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="references-12.html"><a href="references-12.html"><i class="fa fa-check"></i>References</a></li>
 </ul>
@@ -544,462 +622,471 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 \DeclareMathOperator{\diag}{diag}
 
 \]
-<div id="references-12" class="section level1 unnumbered">
-<h1>References</h1>
+<div id="references-12" class="section level1 unnumbered hasAnchor">
+<h1>References<a href="references-12.html#references-12" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 
-<div id="refs" class="references">
-<div>
-<p>Aitkin, M., and N. Longford. 1986. “Statistical Modelling Issues in School Effectiveness Studies.” <em>Journal of the Royal Statistical Society. Series A (General)</em> 149 (1): 1–43. <a href="http://www.jstor.org/stable/2981882">http://www.jstor.org/stable/2981882</a>.</p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div class="csl-entry">
+Aitkin, M., and N. Longford. 1986. <span>“Statistical Modelling Issues in School Effectiveness Studies.”</span> <em>Journal of the Royal Statistical Society. Series A (General)</em> 149 (1): 1–43. <a href="http://www.jstor.org/stable/2981882">http://www.jstor.org/stable/2981882</a>.
 </div>
-<div>
-<p>Albert, A., and J. A. Anderson. 1984. “On the Existence of Maximum Likelihood Estimates in Logistic Regression Models.” <em>Biometrika</em> 71 (1): 1–10. <a href="https://doi.org/10.1093/biomet/71.1.1">https://doi.org/10.1093/biomet/71.1.1</a>.</p>
+<div class="csl-entry">
+Albert, A., and J. A. Anderson. 1984. <span>“On the Existence of Maximum Likelihood Estimates in Logistic Regression Models.”</span> <em>Biometrika</em> 71 (1): 1–10. <a href="https://doi.org/10.1093/biomet/71.1.1">https://doi.org/10.1093/biomet/71.1.1</a>.
 </div>
-<div>
-<p>Albert, Jim. 2009. <em>Bayesian Computation with R</em>. Use R! Springer. <a href="https://doi.org/10.1007/978-0-387-92298-0">https://doi.org/10.1007/978-0-387-92298-0</a>.</p>
+<div class="csl-entry">
+Albert, Jim. 2009. <em><span>Bayesian</span> Computation with <span>R</span></em>. Use r! Springer. <a href="https://doi.org/10.1007/978-0-387-92298-0">https://doi.org/10.1007/978-0-387-92298-0</a>.
 </div>
-<div>
-<p>Andersen, Robert, and Tina Fetner. 2008. “Economic Inequality and Intolerance: Attitudes Toward Homosexuality in 35 Democracies.” <em>American Journal of Political Science</em> 52 (4): 942–58. <a href="https://doi.org/10.1111/j.1540-5907.2008.00352.x">https://doi.org/10.1111/j.1540-5907.2008.00352.x</a>.</p>
+<div class="csl-entry">
+Andersen, Robert, and Tina Fetner. 2008. <span>“Economic Inequality and Intolerance: Attitudes toward Homosexuality in 35 Democracies.”</span> <em>American Journal of Political Science</em> 52 (4): 942–58. <a href="https://doi.org/10.1111/j.1540-5907.2008.00352.x">https://doi.org/10.1111/j.1540-5907.2008.00352.x</a>.
 </div>
-<div>
-<p>Anderson, C. J., and M. M. Singer. 2008. “The Sensitive Left and the Impervious Right: Multilevel Models and the Politics of Inequality, Ideology, and Legitimacy in Europe.” <em>Comparative Political Studies</em> 41 (4-5): 564–99. <a href="https://doi.org/10.1177/0010414007313113">https://doi.org/10.1177/0010414007313113</a>.</p>
+<div class="csl-entry">
+Anderson, C. J., and M. M. Singer. 2008. <span>“The Sensitive <span>Left</span> and the Impervious <span>Right</span>: Multilevel Models and the Politics of Inequality, Ideology, and Legitimacy in <span>Europe</span>.”</span> <em>Comparative Political Studies</em> 41 (4-5): 564–99. <a href="https://doi.org/10.1177/0010414007313113">https://doi.org/10.1177/0010414007313113</a>.
 </div>
-<div>
-<p>Arzheimer, Kai. 2009. “Contextual Factors and the Extreme Right Vote in Western Europe, 1980-2002.” <em>American Journal of Political Science</em> 53 (2): 259–75. <a href="https://doi.org/10.1111/j.1540-5907.2009.00369.x">https://doi.org/10.1111/j.1540-5907.2009.00369.x</a>.</p>
+<div class="csl-entry">
+Arzheimer, Kai. 2009. <span>“Contextual Factors and the Extreme Right Vote in <span>Western Europe</span>, 1980-2002.”</span> <em>American Journal of Political Science</em> 53 (2): 259–75. <a href="https://doi.org/10.1111/j.1540-5907.2009.00369.x">https://doi.org/10.1111/j.1540-5907.2009.00369.x</a>.
 </div>
-<div>
-<p>Asquith, William H. 2011. <em>Distributional Analysis with L-Moment Statistics Using the R Environment for Statistical Computing</em>.</p>
+<div class="csl-entry">
+Asquith, William H. 2011. <em>Distributional Analysis with <span>L</span>-Moment Statistics Using the <span>R</span> Environment for Statistical Computing</em>.
 </div>
-<div>
-<p>Bafumi, Joseph, and Andrew Gelman. 2006. “Fitting Multilevel Models When Predictors and Group Effects Correlate.” <em>SSRN Electronic Journal</em>. <a href="https://doi.org/10.2139/ssrn.1010095">https://doi.org/10.2139/ssrn.1010095</a>.</p>
+<div class="csl-entry">
+Bafumi, Joseph, and Andrew Gelman. 2006. <span>“Fitting Multilevel Models When Predictors and Group Effects Correlate.”</span> <em><span>SSRN</span> Electronic Journal</em>, ahead of print. <a href="https://doi.org/10.2139/ssrn.1010095">https://doi.org/10.2139/ssrn.1010095</a>.
 </div>
-<div>
-<p>Barnard, John, Robert McCulloch, and Xiao-Li Meng. 2000. “Modeling Covariance Matrices in Terms of Standard Deviations and Correlations, with Application to Shrinkage.” <em>Statistica Sinica</em> 10 (4): 1281–1311. <a href="http://www.jstor.org/stable/24306780">http://www.jstor.org/stable/24306780</a>.</p>
+<div class="csl-entry">
+Barnard, John, Robert McCulloch, and Xiao-Li Meng. 2000. <span>“Modeling Covariance Matrices in Terms of Standard Deviations and Correlations, with Application to Shrinkage.”</span> <em>Statistica Sinica</em> 10 (4): 1281–311. <a href="http://www.jstor.org/stable/24306780">http://www.jstor.org/stable/24306780</a>.
 </div>
-<div>
-<p>Barrilleaux, Charles, and Carlisle Rainey. 2014. “The Politics of Need.” <em>State Politics &amp; Policy Quarterly</em> 14 (4): 437–60. <a href="https://doi.org/10.1177/1532440014561644">https://doi.org/10.1177/1532440014561644</a>.</p>
+<div class="csl-entry">
+Barrilleaux, Charles, and Carlisle Rainey. 2014. <span>“The Politics of Need.”</span> <em>State Politics <span>&amp;</span> Policy Quarterly</em> 14 (4): 437–60. <a href="https://doi.org/10.1177/1532440014561644">https://doi.org/10.1177/1532440014561644</a>.
 </div>
-<div>
-<p>Bates, Douglas M. 2010. <em>lme4: Mixed-Effects Modeling with R</em>. <a href="http://lme4.r-forge.r-project.org/book/front.pdf">http://lme4.r-forge.r-project.org/book/front.pdf</a>.</p>
+<div class="csl-entry">
+Bates, Douglas M. 2010. <em><span class="nocase">lme4</span>: Mixed-Effects Modeling with <span>R</span></em>. <a href="http://lme4.r-forge.r-project.org/book/front.pdf">http://lme4.r-forge.r-project.org/book/front.pdf</a>.
 </div>
-<div>
-<p>Bates, Douglas, Martin Mächler, Ben Bolker, and Steve Walker. 2014. “Fitting Linear Mixed-Effects Models Using lme4,” June. <a href="http://arxiv.org/abs/1406.5823v1">http://arxiv.org/abs/1406.5823v1</a>.</p>
+<div class="csl-entry">
+Bates, Douglas, Martin Mächler, Ben Bolker, and Steve Walker. 2014. <em>Fitting Linear Mixed-Effects Models Using <span class="nocase">lme4</span></em>. June 23. <a href="https://arxiv.org/abs/1406.5823v1">https://arxiv.org/abs/1406.5823v1</a>.
 </div>
-<div>
-<p>Beck, Nathaniel, and Jonathan N. Katz. 2007. “Random Coefficient Models for Time-Series—Cross-Section Data: Monte Carlo Experiments.” <em>Political Analysis</em> 15 (02): 182–95. <a href="https://doi.org/10.1093/pan/mpl001">https://doi.org/10.1093/pan/mpl001</a>.</p>
+<div class="csl-entry">
+Beck, Nathaniel, and Jonathan N. Katz. 2007. <span>“Random Coefficient Models for Time-Series—Cross-Section Data: <span>Monte</span> <span>Carlo</span> Experiments.”</span> <em>Political Analysis</em> 15 (02): 182–95. <a href="https://doi.org/10.1093/pan/mpl001">https://doi.org/10.1093/pan/mpl001</a>.
 </div>
-<div>
-<p>Beck, Nathaniel, Jonathan N. Katz, and Richard Tucker. 1998. “Taking Time Seriously: Time-Series-Cross-Section Analysis with a Binary Dependent Variable.” <em>American Journal of Political Science</em> 42 (4): 1260–88. <a href="http://www.jstor.org/stable/2991857">http://www.jstor.org/stable/2991857</a>.</p>
+<div class="csl-entry">
+Beck, Nathaniel, Jonathan N. Katz, and Richard Tucker. 1998. <span>“Taking Time Seriously: Time-Series-Cross-Section Analysis with a Binary Dependent Variable.”</span> <em>American Journal of Political Science</em> 42 (4): 1260–88. <a href="http://www.jstor.org/stable/2991857">http://www.jstor.org/stable/2991857</a>.
 </div>
-<div>
-<p>Benoit, Dries F., and Dirk Van den Poel. 2017. “bayesQR: A Bayesian Approach to Quantile Regression.” <em>Journal of Statistical Software</em> 76 (7). <a href="https://doi.org/10.18637/jss.v076.i07">https://doi.org/10.18637/jss.v076.i07</a>.</p>
+<div class="csl-entry">
+Benoit, Dries F., and Dirk Van den Poel. 2017. <span>“<span class="nocase">bayesQR</span>: A <span>Bayesian</span> Approach to Quantile Regression.”</span> <em>Journal of Statistical Software</em> 76 (7). <a href="https://doi.org/10.18637/jss.v076.i07">https://doi.org/10.18637/jss.v076.i07</a>.
 </div>
-<div>
-<p>Berger, James O. 1993. <em>Statistical Decision Theory and Bayesian Analysis</em>. Springer.</p>
+<div class="csl-entry">
+Berger, James O. 1993. <em>Statistical Decision Theory and <span>Bayesian</span> Analysis</em>. Springer.
 </div>
-<div>
-<p>Betancourt, Michael. 2016. “Diagnosing Suboptimal Cotangent Disintegrations in Hamiltonian Monte Carlo,” April. <a href="http://arxiv.org/pdf/1604.00695v1:PDF">http://arxiv.org/pdf/1604.00695v1:PDF</a>.</p>
+<div class="csl-entry">
+Betancourt, Michael. 2016. <em>Diagnosing Suboptimal Cotangent Disintegrations in <span>Hamiltonian</span> <span>Monte</span> <span>Carlo</span></em>. April 3. <a href="http://arxiv.org/pdf/1604.00695v1:PDF">http://arxiv.org/pdf/1604.00695v1:PDF</a>.
 </div>
-<div>
-<p>———. 2017. “How the Shape of a Weakly Informative Prior Affects Inferences.” <em>Stan Case Studies</em>, January. <a href="http://mc-stan.org/documentation/case-studies/weakly_informative_shapes.html">http://mc-stan.org/documentation/case-studies/weakly_informative_shapes.html</a>.</p>
+<div class="csl-entry">
+Betancourt, Michael. 2017a. <span>“Diagnosing Biased Inference with Divergences.”</span> <em>Stan Case Studies</em>. <a href="http://mc-stan.org/documentation/case-studies/divergences_and_bias.html">http://mc-stan.org/documentation/case-studies/divergences_and_bias.html</a>.
 </div>
-<div>
-<p>Blei, David M., Alp Kucukelbir, and Jon D. McAuliffe. 2017. “Variational Inference: A Review for Statisticians.” <em>Journal of the American Statistical Association</em> 112 (518): 859–77. <a href="https://doi.org/10.1080/01621459.2017.1285773">https://doi.org/10.1080/01621459.2017.1285773</a>.</p>
+<div class="csl-entry">
+Betancourt, Michael. 2017b. <span>“How the Shape of a Weakly Informative Prior Affects Inferences.”</span> <em>Stan Case Studies</em>, January. <a href="http://mc-stan.org/documentation/case-studies/weakly_informative_shapes.html">http://mc-stan.org/documentation/case-studies/weakly_informative_shapes.html</a>.
 </div>
-<div>
-<p>Box, George E. P. 1976. “Science and Statistics.” <em>Journal of the American Statistical Association</em> 71 (356): 791–99. <a href="https://doi.org/10.1080/01621459.1976.10480949">https://doi.org/10.1080/01621459.1976.10480949</a>.</p>
+<div class="csl-entry">
+Blei, David M., Alp Kucukelbir, and Jon D. McAuliffe. 2017. <span>“Variational Inference: A Review for Statisticians.”</span> <em>Journal of the American Statistical Association</em> 112 (518): 859–77. <a href="https://doi.org/10.1080/01621459.2017.1285773">https://doi.org/10.1080/01621459.2017.1285773</a>.
 </div>
-<div>
-<p>Carpenter, Bob, Jonah Gabry, and Ben Goodrich. 2017. “Hierarchical Partial Pooling for Repeated Binary Trials.” <em>Stan Case Studies</em>, January. <a href="http://mc-stan.org/documentation/case-studies/pool-binary-trials-rstanarm.html">http://mc-stan.org/documentation/case-studies/pool-binary-trials-rstanarm.html</a>.</p>
+<div class="csl-entry">
+Box, George E. P. 1976. <span>“Science and Statistics.”</span> <em>Journal of the American Statistical Association</em> 71 (356): 791–99. <a href="https://doi.org/10.1080/01621459.1976.10480949">https://doi.org/10.1080/01621459.1976.10480949</a>.
 </div>
-<div>
-<p>Carvalho, Carlos M., Michael S. Johannes, Hedibert F. Lopes, and Nicholas G. Polson. 2010. “Particle Learning and Smoothing.” <em>Statistical Science</em> 25 (1): 88–106. <a href="https://doi.org/10.1214/10-STS325">https://doi.org/10.1214/10-STS325</a>.</p>
+<div class="csl-entry">
+Carpenter, Bob, Jonah Gabry, and Ben Goodrich. 2017. <span>“Hierarchical Partial Pooling for Repeated Binary Trials.”</span> <em>Stan Case Studies</em>, January 19. <a href="http://mc-stan.org/documentation/case-studies/pool-binary-trials-rstanarm.html">http://mc-stan.org/documentation/case-studies/pool-binary-trials-rstanarm.html</a>.
 </div>
-<div>
-<p>Carvalho, Carlos M., Nicholas G. Polson, and James G. Scott. 2009. “Handling Sparsity via the Horseshoe.” Edited by David van Dyk and Max Welling, Proceedings of machine learning research, 5: 73–80. <a href="http://proceedings.mlr.press/v5/carvalho09a.html">http://proceedings.mlr.press/v5/carvalho09a.html</a>.</p>
+<div class="csl-entry">
+Carvalho, Carlos M., Michael S. Johannes, Hedibert F. Lopes, and Nicholas G. Polson. 2010. <span>“Particle Learning and Smoothing.”</span> <em>Statistical Science</em> 25 (1): 88–106. <a href="https://doi.org/10.1214/10-STS325">https://doi.org/10.1214/10-STS325</a>.
 </div>
-<div>
-<p>Chernoff, Herman. 1986. “Comment.” <em>The American Statistician</em> 40 (1): 5–6. <a href="https://doi.org/10.1080/00031305.1986.10475343">https://doi.org/10.1080/00031305.1986.10475343</a>.</p>
+<div class="csl-entry">
+Carvalho, Carlos M., Nicholas G. Polson, and James G. Scott. 2009. <em>Handling Sparsity via the Horseshoe</em>. (Hilton Clearwater Beach Resort, Clearwater Beach, Florida USA), Proceedings of machine learning research, vol. 5: 73–80. <a href="http://proceedings.mlr.press/v5/carvalho09a.html">http://proceedings.mlr.press/v5/carvalho09a.html</a>.
 </div>
-<div>
-<p>Chung, Yeojin, Sophia Rabe-Hesketh, Vincent Dorie, Andrew Gelman, and Jingchen Liu. 2013. “A Nondegenerate Penalized Likelihood Estimator for Variance Parameters in Multilevel Models.” <em>Psychometrika</em> 78 (4): 685–709. <a href="https://doi.org/10.1007/s11336-013-9328-2">https://doi.org/10.1007/s11336-013-9328-2</a>.</p>
+<div class="csl-entry">
+Chernoff, Herman. 1986. <span>“Comment.”</span> <em>The American Statistician</em> 40 (1): 5–6. <a href="https://doi.org/10.1080/00031305.1986.10475343">https://doi.org/10.1080/00031305.1986.10475343</a>.
 </div>
-<div>
-<p>Clark, Tom S., and Drew A. Linzer. 2014. “Should I Use Fixed or Random Effects?” <em>Political Science Research and Methods</em> 3 (02): 399–408. <a href="https://doi.org/10.1017/psrm.2014.32">https://doi.org/10.1017/psrm.2014.32</a>.</p>
+<div class="csl-entry">
+Chung, Yeojin, Sophia Rabe-Hesketh, Vincent Dorie, Andrew Gelman, and Jingchen Liu. 2013. <span>“A Nondegenerate Penalized Likelihood Estimator for Variance Parameters in Multilevel Models.”</span> <em>Psychometrika</em> 78 (4): 685–709. <a href="https://doi.org/10.1007/s11336-013-9328-2">https://doi.org/10.1007/s11336-013-9328-2</a>.
 </div>
-<div>
-<p>Congdon, Peter. 2014. <em>Applied Bayesian Modelling</em>. 2nd ed. Wiley Series in Probability and Statistics. Wiley.</p>
+<div class="csl-entry">
+Clark, Tom S., and Drew A. Linzer. 2014. <span>“Should <span>I</span> Use Fixed or Random Effects?”</span> <em>Political Science Research and Methods</em> 3 (02): 399–408. <a href="https://doi.org/10.1017/psrm.2014.32">https://doi.org/10.1017/psrm.2014.32</a>.
 </div>
-<div>
-<p>Cribari-Neto, Francisco, and Achim Zeileis. 2010. “Beta Regression in R.” <em>Journal of Statistical Software</em> 34 (2). <a href="https://doi.org/10.18637/jss.v034.i02">https://doi.org/10.18637/jss.v034.i02</a>.</p>
+<div class="csl-entry">
+Congdon, Peter. 2014. <em>Applied <span>Bayesian</span> Modelling</em>. 2nd ed. Wiley Series in Probability and Statistics. Wiley.
 </div>
-<div>
-<p>Datta, Jyotishka, and Jayanta. K. Ghosh. 2013. “Asymptotic Properties of Bayes Risk for the Horseshoe Prior.” <em>Bayesian Analysis</em> 8 (1): 111–32. <a href="https://doi.org/10.1214/13-BA805">https://doi.org/10.1214/13-BA805</a>.</p>
+<div class="csl-entry">
+Cribari-Neto, Francisco, and Achim Zeileis. 2010. <span>“Beta Regression in <span>R</span>.”</span> <em>Journal of Statistical Software</em> 34 (2). <a href="https://doi.org/10.18637/jss.v034.i02">https://doi.org/10.18637/jss.v034.i02</a>.
 </div>
-<div>
-<p>Denisova, Irina, Markus Eller, Timothy Frye, and Ekaterina Zhuravskaya. 2009. “Who Wants to Revise Privatization? The Complementarity of Market Skills and Institutions.” <em>American Political Science Review</em> 103 (02): 284–304. <a href="https://doi.org/10.1017/s0003055409090248">https://doi.org/10.1017/s0003055409090248</a>.</p>
+<div class="csl-entry">
+Datta, Jyotishka, and Jayanta. K. Ghosh. 2013. <span>“Asymptotic Properties of <span>Bayes</span> Risk for the Horseshoe Prior.”</span> <em>Bayesian Analysis</em> 8 (1): 111–32. <a href="https://doi.org/10.1214/13-BA805">https://doi.org/10.1214/13-BA805</a>.
 </div>
-<div>
-<p>Draper, David. 2008. “Bayesian Multilevel Analysis and MCMC.” In <em>Handbook of Multilevel Analysis</em>, 77–139. Springer New York. <a href="https://doi.org/10.1007/978-0-387-73186-5_2">https://doi.org/10.1007/978-0-387-73186-5_2</a>.</p>
+<div class="csl-entry">
+Denisova, Irina, Markus Eller, Timothy Frye, and Ekaterina Zhuravskaya. 2009. <span>“Who Wants to Revise Privatization? The Complementarity of Market Skills and Institutions.”</span> <em>American Political Science Review</em> 103 (02): 284–304. <a href="https://doi.org/10.1017/s0003055409090248">https://doi.org/10.1017/s0003055409090248</a>.
 </div>
-<div>
-<p>Duncan, O. D. 1961. “A Socioeconomic Index for All Occupations.” In <em>Occupations and Social Status</em>, edited by Jr. Reiss A. J. Frre Press.</p>
+<div class="csl-entry">
+Draper, David. 2008. <span>“<span>Bayesian</span> Multilevel Analysis and <span>MCMC</span>.”</span> In <em>Handbook of Multilevel Analysis</em>. Springer New York. <a href="https://doi.org/10.1007/978-0-387-73186-5_2">https://doi.org/10.1007/978-0-387-73186-5_2</a>.
 </div>
-<div>
-<p>Efron, B. 1986a. “Reply.” <em>The American Statistician</em> 40 (1): 11–11. <a href="https://doi.org/10.1080/00031305.1986.10475348">https://doi.org/10.1080/00031305.1986.10475348</a>.</p>
+<div class="csl-entry">
+Duncan, O. D. 1961. <span>“A Socioeconomic Index for All Occupations.”</span> In <em>Occupations and Social Status</em>, edited by Jr. Reiss A. J. Frre Press.
 </div>
-<div>
-<p>———. 1986b. “Why Isn’t Everyone a Bayesian?” <em>The American Statistician</em> 40 (1): 1–5. <a href="https://doi.org/10.1080/00031305.1986.10475342">https://doi.org/10.1080/00031305.1986.10475342</a>.</p>
+<div class="csl-entry">
+Efron, B. 1986a. <span>“Reply.”</span> <em>The American Statistician</em> 40 (1): 11–11. <a href="https://doi.org/10.1080/00031305.1986.10475348">https://doi.org/10.1080/00031305.1986.10475348</a>.
 </div>
-<div>
-<p>Efron, Bradley, and Trevor Hastie. 2016. <em>Computer Age Statistical Inference</em>. Cambridge University Pr.</p>
+<div class="csl-entry">
+Efron, B. 1986b. <span>“Why Isn’t Everyone a <span>Bayesian</span>?”</span> <em>The American Statistician</em> 40 (1): 1–5. <a href="https://doi.org/10.1080/00031305.1986.10475342">https://doi.org/10.1080/00031305.1986.10475342</a>.
 </div>
-<div>
-<p>Efron, Bradley, and Carl Morris. 1975. “Data Analysis Using Stein’s Estimator and Its Generalizations.” <em>Journal of the American Statistical Association</em> 70 (350): 311–19. <a href="https://doi.org/10.1080/01621459.1975.10479864">https://doi.org/10.1080/01621459.1975.10479864</a>.</p>
+<div class="csl-entry">
+Efron, Bradley, and Trevor Hastie. 2016. <em>Computer Age Statistical Inference</em>. Cambridge University Pr.
 </div>
-<div>
-<p>Ferrari, Silvia, and Francisco Cribari-Neto. 2004. “Beta Regression for Modelling Rates and Proportions.” <em>Journal of Applied Statistics</em> 31 (7): 799–815. <a href="https://doi.org/10.1080/0266476042000214501">https://doi.org/10.1080/0266476042000214501</a>.</p>
+<div class="csl-entry">
+Efron, Bradley, and Carl Morris. 1975. <span>“Data Analysis Using <span class="nocase">Stein’s</span> Estimator and Its Generalizations.”</span> <em>Journal of the American Statistical Association</em> 70 (350): 311–19. <a href="https://doi.org/10.1080/01621459.1975.10479864">https://doi.org/10.1080/01621459.1975.10479864</a>.
 </div>
-<div>
-<p>Fienberg, Stephen E. 2006. “When Did Bayesian Inference Become "Bayesian"?” <em>Bayesian Analysis</em> 1 (1): 1–40. <a href="https://doi.org/10.1214/06-BA101">https://doi.org/10.1214/06-BA101</a>.</p>
+<div class="csl-entry">
+Ferrari, Silvia, and Francisco Cribari-Neto. 2004. <span>“Beta Regression for Modelling Rates and Proportions.”</span> <em>Journal of Applied Statistics</em> 31 (7): 799–815. <a href="https://doi.org/10.1080/0266476042000214501">https://doi.org/10.1080/0266476042000214501</a>.
 </div>
-<div>
-<p>Fink, Daniel. 1997. “A Compendium of Conjugate Priors.” <a href="https://www.johndcook.com/CompendiumOfConjugatePriors.pdf">https://www.johndcook.com/CompendiumOfConjugatePriors.pdf</a>.</p>
+<div class="csl-entry">
+Fienberg, Stephen E. 2006. <span>“When Did <span>Bayesian</span> Inference Become "<span>Bayesian</span>"?”</span> <em>Bayesian Analysis</em> 1 (1): 1–40. <a href="https://doi.org/10.1214/06-BA101">https://doi.org/10.1214/06-BA101</a>.
 </div>
-<div>
-<p>Firth, David. 1993. “Bias Reduction of Maximum Likelihood Estimates.” <em>Biometrika</em> 80 (1): 27–38. <a href="https://doi.org/10.1093/biomet/80.1.27">https://doi.org/10.1093/biomet/80.1.27</a>.</p>
+<div class="csl-entry">
+Firth, David. 1993. <span>“Bias Reduction of Maximum Likelihood Estimates.”</span> <em>Biometrika</em> 80 (1): 27–38. <a href="https://doi.org/10.1093/biomet/80.1.27">https://doi.org/10.1093/biomet/80.1.27</a>.
 </div>
-<div>
-<p>Flegal, James M., Murali Haran, and Galin L. Jones. 2008. “Markov Chain Monte Carlo: Can We Trust the Third Significant Figure?” <em>Statistical Science</em> 23 (2): 250–60. <a href="https://doi.org/10.1214/08-sts257">https://doi.org/10.1214/08-sts257</a>.</p>
+<div class="csl-entry">
+Flegal, James M., Murali Haran, and Galin L. Jones. 2008. <span>“<span>Markov Chain Monte Carlo</span>: Can We Trust the Third Significant Figure?”</span> <em>Statistical Science</em> 23 (2): 250–60. <a href="https://doi.org/10.1214/08-sts257">https://doi.org/10.1214/08-sts257</a>.
 </div>
-<div>
-<p>Forbes, Catherine, Merran Evans, Nicholas Hastings, and Brian Peacock. 2010. <em>Statistical Distributions</em>. 4th ed. Wiley. <a href="https://www.wiley.com/en-us/Statistical+Distributions%2C+4th+Edition-p-9781118097823">https://www.wiley.com/en-us/Statistical+Distributions%2C+4th+Edition-p-9781118097823</a>.</p>
+<div class="csl-entry">
+Forbes, Catherine, Merran Evans, Nicholas Hastings, and Brian Peacock. 2010. <em>Statistical Distributions</em>. 4th ed. Wiley. <a href="https://www.wiley.com/en-us/Statistical+Distributions%2C+4th+Edition-p-9781118097823">https://www.wiley.com/en-us/Statistical+Distributions%2C+4th+Edition-p-9781118097823</a>.
 </div>
-<div>
-<p>Fox, John. 2016. <em>Applied Regression Analysis &amp; Generalized Linear Models</em>. 3rd ed. Sage.</p>
+<div class="csl-entry">
+Fox, John. 2016. <em>Applied Regression Analysis &amp; Generalized Linear Models</em>. 3rd ed. Sage.
 </div>
-<div>
-<p>Fragoso, Tiago M., and Francisco Louzada Neto. 2015. “Bayesian Model Averaging: A Systematic Review and Conceptual Classification,” September. <a href="http://arxiv.org/pdf/1509.08864v1:PDF">http://arxiv.org/pdf/1509.08864v1:PDF</a>.</p>
+<div class="csl-entry">
+Fragoso, Tiago M., and Francisco Louzada Neto. 2015. <em><span>Bayesian</span> Model Averaging: A Systematic Review and Conceptual Classification</em>. September 29. <a href="http://arxiv.org/pdf/1509.08864v1:PDF">http://arxiv.org/pdf/1509.08864v1:PDF</a>.
 </div>
-<div>
-<p>Franchino, Fabio, and Bjørn Høyland. 2009. “Legislative Involvement in Parliamentary Systems: Opportunities, Conflict, and Institutional Constraints.” <em>American Political Science Review</em> 103 (04): 607–21. <a href="https://doi.org/10.1017/s0003055409990177">https://doi.org/10.1017/s0003055409990177</a>.</p>
+<div class="csl-entry">
+Franchino, Fabio, and Bjørn Høyland. 2009. <span>“Legislative Involvement in Parliamentary Systems: Opportunities, Conflict, and Institutional Constraints.”</span> <em>American Political Science Review</em> 103 (04): 607–21. <a href="https://doi.org/10.1017/s0003055409990177">https://doi.org/10.1017/s0003055409990177</a>.
 </div>
-<div>
-<p>Gelfand, Alan E. 1995. “Model Determination Using Sampling-Based Methods.” In.</p>
+<div class="csl-entry">
+Gelfand, Alan E. 1995. <em>Model Determination Using Sampling-Based Methods</em>.
 </div>
-<div>
-<p>Gelfand, Alan E., and Adrian F. M. Smith. 1990. “Sampling-Based Approaches to Calculating Marginal Densities.” <em>Journal of the American Statistical Association</em> 85 (410): 398–409. <a href="https://doi.org/10.1080/01621459.1990.10476213">https://doi.org/10.1080/01621459.1990.10476213</a>.</p>
+<div class="csl-entry">
+Gelfand, Alan E., and Adrian F. M. Smith. 1990. <span>“Sampling-Based Approaches to Calculating Marginal Densities.”</span> <em>Journal of the American Statistical Association</em> 85 (410): 398–409. <a href="https://doi.org/10.1080/01621459.1990.10476213">https://doi.org/10.1080/01621459.1990.10476213</a>.
 </div>
-<div>
-<p>Gelman, Andrew. 2006. “Prior Distributions for Variance Parameters in Hierarchical Models (Comment on Article by Browne and Draper).” <em>Bayesian Analysis</em> 1 (3): 515–34. <a href="https://doi.org/10.1214/06-ba117a">https://doi.org/10.1214/06-ba117a</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew. 2006. <span>“Prior Distributions for Variance Parameters in Hierarchical Models (Comment on Article by <span>Browne</span> and <span>Draper</span>).”</span> <em>Bayesian Analysis</em> 1 (3): 515–34. <a href="https://doi.org/10.1214/06-ba117a">https://doi.org/10.1214/06-ba117a</a>.
 </div>
-<div>
-<p>———. 2007. “A Bayesian Formulation of Exploratory Data Analysis and Goodness-of-Fit Testinga.” <em>International Statistical Review</em> 71 (2): 369–82. <a href="https://doi.org/10.1111/j.1751-5823.2003.tb00203.x">https://doi.org/10.1111/j.1751-5823.2003.tb00203.x</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew. 2007. <span>“A <span>Bayesian</span> Formulation of Exploratory Data Analysis and Goodness-of-Fit Testinga.”</span> <em>International Statistical Review</em> 71 (2): 369–82. <a href="https://doi.org/10.1111/j.1751-5823.2003.tb00203.x">https://doi.org/10.1111/j.1751-5823.2003.tb00203.x</a>.
 </div>
-<div>
-<p>———. 2009. “Confusions About Posterior Predictive Checks.” February 7, 2009. <a href="http://andrewgelman.com/2009/02/07/confusions_abou/">http://andrewgelman.com/2009/02/07/confusions_abou/</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew. 2009. <span>“Confusions about Posterior Predictive Checks.”</span> February 7. <a href="http://andrewgelman.com/2009/02/07/confusions_abou/">http://andrewgelman.com/2009/02/07/confusions_abou/</a>.
 </div>
-<div>
-<p>———. 2014. “Discussion with Sander Greenland on Posterior Predictive Checks.” <em>Statistical Modeling, Causal Inference, and Social Science</em>, August. <a href="http://andrewgelman.com/2014/08/11/discussion-sander-greenland-posterior-predictive-checks/">http://andrewgelman.com/2014/08/11/discussion-sander-greenland-posterior-predictive-checks/</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew. 2014. <span>“Discussion with <span>Sander</span> <span>Greenland</span> on Posterior Predictive Checks.”</span> <em>Statistical Modeling, Causal Inference, and Social Science</em>, August 11. <a href="http://andrewgelman.com/2014/08/11/discussion-sander-greenland-posterior-predictive-checks/">http://andrewgelman.com/2014/08/11/discussion-sander-greenland-posterior-predictive-checks/</a>.
 </div>
-<div>
-<p>Gelman, Andrew, John B. Carlin, Hal S. Stern, David B. Dunson, and Aki Vehtari. 2013. <em>Bayesian Data Analysis</em>. Taylor &amp; Francis Ltd.</p>
+<div class="csl-entry">
+Gelman, Andrew, John B. Carlin, Hal S. Stern, David B. Dunson, and Aki Vehtari. 2013. <em><span>Bayesian</span> Data Analysis</em>. Taylor &amp; Francis Ltd.
 </div>
-<div>
-<p>Gelman, Andrew, and Jennifer Hill. 2007. <em>Data Analysis Using Regression and Multilevel / Hierarchical Models</em>. Cambridge University Pr.</p>
+<div class="csl-entry">
+Gelman, Andrew, and Jennifer Hill. 2007. <em>Data Analysis Using Regression and Multilevel / Hierarchical Models</em>. Cambridge University Pr.
 </div>
-<div>
-<p>Gelman, Andrew, Jessica Hwang, and Aki Vehtari. 2013. “Understanding Predictive Information Criteria for Bayesian Models.” <em>Statistics and Computing</em> 24 (6): 997–1016. <a href="https://doi.org/10.1007/s11222-013-9416-2">https://doi.org/10.1007/s11222-013-9416-2</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew, Jessica Hwang, and Aki Vehtari. 2013. <span>“Understanding Predictive Information Criteria for <span>Bayesian</span> Models.”</span> <em>Statistics and Computing</em> 24 (6): 997–1016. <a href="https://doi.org/10.1007/s11222-013-9416-2">https://doi.org/10.1007/s11222-013-9416-2</a>.
 </div>
-<div>
-<p>Gelman, Andrew, Aleks Jakulin, Maria Grazia Pittau, and Yu-Sung Su. 2008. “A Weakly Informative Default Prior Distribution for Logistic and Other Regression Models.” <em>The Annals of Applied Statistics</em> 2 (4): 1360–83. <a href="https://doi.org/10.1214/08-aoas191">https://doi.org/10.1214/08-aoas191</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew, Aleks Jakulin, Maria Grazia Pittau, and Yu-Sung Su. 2008. <span>“A Weakly Informative Default Prior Distribution for Logistic and Other Regression Models.”</span> <em>The Annals of Applied Statistics</em> 2 (4): 1360–83. <a href="https://doi.org/10.1214/08-aoas191">https://doi.org/10.1214/08-aoas191</a>.
 </div>
-<div>
-<p>Gelman, Andrew, and Gary King. 1993. “Why Are American Presidential Election Campaign Polls so Variable When Votes Are so Predictable?” <em>British Journal of Political Science</em> 23 (04): 409. <a href="https://doi.org/10.1017/s0007123400006682">https://doi.org/10.1017/s0007123400006682</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew, and Gary King. 1993. <span>“Why Are <span>American</span> Presidential Election Campaign Polls so Variable When Votes Are so Predictable?”</span> <em>British Journal of Political Science</em> 23 (04): 409. <a href="https://doi.org/10.1017/s0007123400006682">https://doi.org/10.1017/s0007123400006682</a>.
 </div>
-<div>
-<p>Gelman, Andrew, Xiao-Li Meng, and Hal Stern. 1996. “Posterior Predictive Assessment of Model Fitness via Realized Discrepancies.” <em>Statistica Sinica</em> 6 (4): 733–60. <a href="http://www.jstor.org/stable/24306036">http://www.jstor.org/stable/24306036</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew, Xiao-Li Meng, and Hal Stern. 1996. <span>“Posterior Predictive Assessment of Model Fitness via Realized Discrepancies.”</span> <em>Statistica Sinica</em> 6 (4): 733–60. <a href="http://www.jstor.org/stable/24306036">http://www.jstor.org/stable/24306036</a>.
 </div>
-<div>
-<p>Gelman, Andrew, and Donald B. Rubin. 1992. “Inference from Iterative Simulation Using Multiple Sequences.” <em>Statistical Science</em> 7 (4): 457–72. <a href="http://www.jstor.org/stable/2246093">http://www.jstor.org/stable/2246093</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew, and Donald B. Rubin. 1992. <span>“Inference from Iterative Simulation Using Multiple Sequences.”</span> <em>Statistical Science</em> 7 (4): 457–72. <a href="http://www.jstor.org/stable/2246093">http://www.jstor.org/stable/2246093</a>.
 </div>
-<div>
-<p>Gelman, Andrew, and Cosma Shalizi. 2012a. “Rejoinder to Discussion of ‘Philosophy and the Practice of Bayesian Statistics’.” <em>British Journal of Mathematical and Statistical Psychology</em> 66 (1): 76–80. <a href="https://doi.org/10.1111/j.2044-8317.2012.02066.x">https://doi.org/10.1111/j.2044-8317.2012.02066.x</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew, and Cosma Shalizi. 2012. <span>“Rejoinder to Discussion of <span>‘Philosophy and the Practice of <span>Bayesian</span> Statistics’</span>.”</span> <em>British Journal of Mathematical and Statistical Psychology</em> 66 (1): 76–80. <a href="https://doi.org/10.1111/j.2044-8317.2012.02066.x">https://doi.org/10.1111/j.2044-8317.2012.02066.x</a>.
 </div>
-<div>
-<p>Gelman, Andrew, and Cosma Rohilla Shalizi. 2012b. “Philosophy and the Practice of Bayesian Statistics.” <em>British Journal of Mathematical and Statistical Psychology</em> 66 (1): 8–38. <a href="https://doi.org/10.1111/j.2044-8317.2011.02037.x">https://doi.org/10.1111/j.2044-8317.2011.02037.x</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew, and Cosma Rohilla Shalizi. 2012. <span>“Philosophy and the Practice of <span>Bayesian</span> Statistics.”</span> <em>British Journal of Mathematical and Statistical Psychology</em> 66 (1): 8–38. <a href="https://doi.org/10.1111/j.2044-8317.2011.02037.x">https://doi.org/10.1111/j.2044-8317.2011.02037.x</a>.
 </div>
-<div>
-<p>Gelman, Andrew, Boris Shor, Joseph Bafumi, and David Park. 2007. “Rich State, Poor State, Red State, Blue State: What’s the Matter with Connecticut?” <em>Quarterly Journal of Political Science</em> 2 (4): 345–67. <a href="https://doi.org/10.1561/100.00006026">https://doi.org/10.1561/100.00006026</a>.</p>
+<div class="csl-entry">
+Gelman, Andrew, Boris Shor, Joseph Bafumi, and David Park. 2007. <span>“Rich State, Poor State, Red State, Blue State: What’s the Matter with <span>Connecticut</span>?”</span> <em>Quarterly Journal of Political Science</em> 2 (4): 345–67. <a href="https://doi.org/10.1561/100.00006026">https://doi.org/10.1561/100.00006026</a>.
 </div>
-<div>
-<p>George, Edward I., and Robert E. McCulloch. 1993. “Variable Selection via Gibbs Sampling.” <em>Journal of the American Statistical Association</em> 88 (423): 881–89. <a href="https://doi.org/10.1080/01621459.1993.10476353">https://doi.org/10.1080/01621459.1993.10476353</a>.</p>
+<div class="csl-entry">
+George, Edward I., and Robert E. McCulloch. 1993. <span>“Variable Selection via <span>Gibbs</span> Sampling.”</span> <em>Journal of the American Statistical Association</em> 88 (423): 881–89. <a href="https://doi.org/10.1080/01621459.1993.10476353">https://doi.org/10.1080/01621459.1993.10476353</a>.
 </div>
-<div>
-<p>Geweke, J. 1993. “Bayesian Treatment of the Independent Student-t Linear Model.” <em>Journal of Applied Econometrics</em> 8: S19–S40. <a href="http://www.jstor.org/stable/2285073">http://www.jstor.org/stable/2285073</a>.</p>
+<div class="csl-entry">
+Geweke, J. 1993. <span>“<span>Bayesian</span> Treatment of the Independent <span class="nocase">Student-t</span> Linear Model.”</span> <em>Journal of Applied Econometrics</em> 8: S19–40. <a href="http://www.jstor.org/stable/2285073">http://www.jstor.org/stable/2285073</a>.
 </div>
-<div>
-<p>Geyer, C. J. 2011. “Introduction to Markov Chain Monte Carlo.” In <em>Handbook of Markov Chain Monte Carlo</em>, edited by S. Brooks, Gelman, A. G. L. Jones, and X.-L. Meng. Chapman; Hall/CRC.</p>
+<div class="csl-entry">
+Geyer, C. J. 2011. <span>“Introduction to Markov Chain Monte Carlo.”</span> In <em>Handbook of <span>Markov Chain Monte Carlo</span></em>, edited by S. Brooks, Gelman, A. G. L. Jones, and X.-L. Meng. Chapman; Hall/CRC.
 </div>
-<div>
-<p>Ghosh, Joyee, and Andrew E. Ghattas. 2015. “Bayesian Variable Selection Under Collinearity.” <em>The American Statistician</em> 69 (3): 165–73. <a href="https://doi.org/10.1080/00031305.2015.1031827">https://doi.org/10.1080/00031305.2015.1031827</a>.</p>
+<div class="csl-entry">
+Ghosh, Joyee, and Andrew E. Ghattas. 2015. <span>“<span>Bayesian</span> Variable Selection under Collinearity.”</span> <em>The American Statistician</em> 69 (3): 165–73. <a href="https://doi.org/10.1080/00031305.2015.1031827">https://doi.org/10.1080/00031305.2015.1031827</a>.
 </div>
-<div>
-<p>Ghosh, Joyee, Yingbo Li, and Robin Mitra. 2015. “On the Use of Cauchy Prior Distributions for Bayesian Logistic Regression,” July. <a href="http://arxiv.org/abs/1507.07170v2">http://arxiv.org/abs/1507.07170v2</a>.</p>
+<div class="csl-entry">
+Ghosh, Joyee, Yingbo Li, and Robin Mitra. 2015. <em>On the Use of <span>Cauchy</span> Prior Distributions for <span>Bayesian</span> Logistic Regression</em>. July 26. <a href="https://arxiv.org/abs/1507.07170v2">https://arxiv.org/abs/1507.07170v2</a>.
 </div>
-<div>
-<p>Gilardi, Fabrizio. 2010. “Who Learns from What in Policy Diffusion Processes?” <em>American Journal of Political Science</em> 54 (3): 650–66. <a href="http://www.jstor.org/stable/27821944">http://www.jstor.org/stable/27821944</a>.</p>
+<div class="csl-entry">
+Gilardi, Fabrizio. 2010. <span>“Who Learns from What in Policy Diffusion Processes?”</span> <em>American Journal of Political Science</em> 54 (3): 650–66. <a href="http://www.jstor.org/stable/27821944">http://www.jstor.org/stable/27821944</a>.
 </div>
-<div>
-<p>Goldstein, H. 2011. <em>Multilevel Statistical Models</em>. John Wiley &amp; Sons.</p>
+<div class="csl-entry">
+Goldstein, H. 2011. <em>Multilevel Statistical Models</em>. John Wiley &amp; Sons.
 </div>
-<div>
-<p>Goldstein, Harvey, Jon Rasbash, Min Yang, Geoffrey Woodhouse, Huiqi Pan, Desmond Nuttall, and Sally Thomas. 1993. “A Multilevel Analysis of School Examination Results.” <em>Oxford Review of Education</em> 19 (4): 425–33. <a href="https://doi.org/10.1080/0305498930190401">https://doi.org/10.1080/0305498930190401</a>.</p>
+<div class="csl-entry">
+Goldstein, Harvey, Jon Rasbash, Min Yang, et al. 1993. <span>“A Multilevel Analysis of School Examination Results.”</span> <em>Oxford Review of Education</em> 19 (4): 425–33. <a href="https://doi.org/10.1080/0305498930190401">https://doi.org/10.1080/0305498930190401</a>.
 </div>
-<div>
-<p>Goldstein, Harvey, Min Yang, Rumana Omar, Rebecca Turner, and Simon Thompson. 2000. “Meta-Analysis Using Multilevel Models with an Application to the Study of Class Size Effects.” <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em> 49 (3): 399–412. <a href="https://doi.org/10.1111/1467-9876.00200">https://doi.org/10.1111/1467-9876.00200</a>.</p>
+<div class="csl-entry">
+Goldstein, Harvey, Min Yang, Rumana Omar, Rebecca Turner, and Simon Thompson. 2000. <span>“Meta-Analysis Using Multilevel Models with an Application to the Study of Class Size Effects.”</span> <em>Journal of the Royal Statistical Society: Series C (Applied Statistics)</em> 49 (3): 399–412. <a href="https://doi.org/10.1111/1467-9876.00200">https://doi.org/10.1111/1467-9876.00200</a>.
 </div>
-<div>
-<p>Greenland, Sander, and Mohammad Ali Mansournia. 2015. “Penalization, Bias Reduction, and Default Priors in Logistic and Related Categorical and Survival Regressions.” <em>Statistics in Medicine</em> 34 (23): 3133–43. <a href="https://doi.org/10.1002/sim.6537">https://doi.org/10.1002/sim.6537</a>.</p>
+<div class="csl-entry">
+Greenland, Sander, and Mohammad Ali Mansournia. 2015. <span>“Penalization, Bias Reduction, and Default Priors in Logistic and Related Categorical and Survival Regressions.”</span> <em>Statistics in Medicine</em> 34 (23): 3133–43. <a href="https://doi.org/10.1002/sim.6537">https://doi.org/10.1002/sim.6537</a>.
 </div>
-<div>
-<p>Grimmer, Justin. 2011. “An Introduction to Bayesian Inference via Variational Approximations.” <em>Political Analysis</em> 19 (01): 32–47. <a href="https://doi.org/10.1093/pan/mpq027">https://doi.org/10.1093/pan/mpq027</a>.</p>
+<div class="csl-entry">
+Grimmer, Justin. 2011. <span>“An Introduction to <span>Bayesian</span> Inference via Variational Approximations.”</span> <em>Political Analysis</em> 19 (01): 32–47. <a href="https://doi.org/10.1093/pan/mpq027">https://doi.org/10.1093/pan/mpq027</a>.
 </div>
-<div>
-<p>Gross, Justin H. 2014. “Testing What Matters (If You Must Test at All): A Context-Driven Approach to Substantive and Statistical Significance.” <em>American Journal of Political Science</em> 59 (3): 775–88. <a href="https://doi.org/10.1111/ajps.12149">https://doi.org/10.1111/ajps.12149</a>.</p>
+<div class="csl-entry">
+Gross, Justin H. 2014. <span>“Testing What Matters (If You Must Test at All): A Context-Driven Approach to Substantive and Statistical Significance.”</span> <em>American Journal of Political Science</em> 59 (3): 775–88. <a href="https://doi.org/10.1111/ajps.12149">https://doi.org/10.1111/ajps.12149</a>.
 </div>
-<div>
-<p>Grün, Bettina, Ioannis Kosmidis, and Achim Zeileis. 2012. “Extended Beta Regression in R: Shaken, Stirred, Mixed, and Partitioned.” <em>Journal of Statistical Software</em> 48 (11). <a href="https://doi.org/10.18637/jss.v048.i11">https://doi.org/10.18637/jss.v048.i11</a>.</p>
+<div class="csl-entry">
+Grün, Bettina, Ioannis Kosmidis, and Achim Zeileis. 2012. <span>“Extended Beta Regression in <span>R</span>: Shaken, Stirred, Mixed, and Partitioned.”</span> <em>Journal of Statistical Software</em> 48 (11). <a href="https://doi.org/10.18637/jss.v048.i11">https://doi.org/10.18637/jss.v048.i11</a>.
 </div>
-<div>
-<p>Heinze, Georg. 2006. “A Comparative Investigation of Methods for Logistic Regressionwith Separated or Nearly Separated Data.” <em>Statistics in Medicine</em>. <a href="https://doi.org/10.1002/sim.2687">https://doi.org/10.1002/sim.2687</a>.</p>
+<div class="csl-entry">
+Heinze, Georg. 2006. <span>“A Comparative Investigation of Methods for Logistic Regressionwith Separated or Nearly Separated Data.”</span> <em>Statistics in Medicine</em>, ahead of print. <a href="https://doi.org/10.1002/sim.2687">https://doi.org/10.1002/sim.2687</a>.
 </div>
-<div>
-<p>Heinze, Georg, and Michael Schemper. 2002. “A Solution to the Problem of Separation in Logistic Regression.” <em>Statistics in Medicine</em>. <a href="https://doi.org/10.1002/sim.1047">https://doi.org/10.1002/sim.1047</a>.</p>
+<div class="csl-entry">
+Heinze, Georg, and Michael Schemper. 2002. <span>“A Solution to the Problem of Separation in Logistic Regression.”</span> <em>Statistics in Medicine</em>, ahead of print. <a href="https://doi.org/10.1002/sim.1047">https://doi.org/10.1002/sim.1047</a>.
 </div>
-<div>
-<p>Hoerl, Arthur E., and Robert W. Kennard. 1970. “Ridge Regression: Biased Estimation for Nonorthogonal Problems.” <em>Technometrics</em> 12 (1): 55–67. <a href="https://doi.org/10.1080/00401706.1970.10488634">https://doi.org/10.1080/00401706.1970.10488634</a>.</p>
+<div class="csl-entry">
+Hoerl, Arthur E., and Robert W. Kennard. 1970. <span>“Ridge Regression: Biased Estimation for Nonorthogonal Problems.”</span> <em>Technometrics</em> 12 (1): 55–67. <a href="https://doi.org/10.1080/00401706.1970.10488634">https://doi.org/10.1080/00401706.1970.10488634</a>.
 </div>
-<div>
-<p>Hoff, Peter D. 2009. <em>A First Course in Bayesian Statistical Methods</em>. Springer Texts in Statistics. Springer-Verlag GmbH. <a href="https://doi.org/10.1007/978-0-387-92407-6">https://doi.org/10.1007/978-0-387-92407-6</a>.</p>
+<div class="csl-entry">
+Hoff, Peter D. 2009. <em>A First Course in <span>Bayesian</span> Statistical Methods</em>. Springer Texts in Statistics. Springer-Verlag GmbH. <a href="https://doi.org/10.1007/978-0-387-92407-6">https://doi.org/10.1007/978-0-387-92407-6</a>.
 </div>
-<div>
-<p>Hooghe, Liesbet, and Gary Marks. 2004. “Does Identity or Economic Rationality Drive Public Opinion on European Integration?” <em>PS: Political Science and Politics</em> 37 (3): 415–20. <a href="http://www.jstor.org/stable/4488854">http://www.jstor.org/stable/4488854</a>.</p>
+<div class="csl-entry">
+Hooghe, Liesbet, and Gary Marks. 2004. <span>“Does Identity or Economic Rationality Drive Public Opinion on <span>European</span> Integration?”</span> <em>PS: Political Science and Politics</em> 37 (3): 415–20. <a href="http://www.jstor.org/stable/4488854">http://www.jstor.org/stable/4488854</a>.
 </div>
-<div>
-<p>Hooghe, Marc, Tim Reeskens, Dietlind Stolle, and Ann Trappers. 2009. “Ethnic Diversity and Generalized Trust in Europe.” <em>Comparative Political Studies</em> 42 (2): 198–223. <a href="https://doi.org/10.1177/0010414008325286">https://doi.org/10.1177/0010414008325286</a>.</p>
+<div class="csl-entry">
+Hooghe, Marc, Tim Reeskens, Dietlind Stolle, and Ann Trappers. 2009. <span>“Ethnic Diversity and Generalized Trust in <span>Europe</span>.”</span> <em>Comparative Political Studies</em> 42 (2): 198–223. <a href="https://doi.org/10.1177/0010414008325286">https://doi.org/10.1177/0010414008325286</a>.
 </div>
-<div>
-<p>Ishwaran, Hemant, Udaya B. Kogalur, and J. Sunil Rao. 2010. “spikeslab: Prediction and Variable Selection Using Spike and Slab Regression.” <em>R Journal</em>. <a href="https://journal.r-project.org/archive/2010-2/RJournal_2010-2_Ishwaran~et~al.pdf">https://journal.r-project.org/archive/2010-2/RJournal_2010-2_Ishwaran~et~al.pdf</a>.</p>
+<div class="csl-entry">
+Ishwaran, Hemant, Udaya B. Kogalur, and J. Sunil Rao. 2010. <span>“<span class="nocase">spikeslab</span>: Prediction and Variable Selection Using Spike and Slab Regression.”</span> <em>R Journal</em>. <a href="https://journal.r-project.org/archive/2010-2/RJournal_2010-2_Ishwaran~et~al.pdf">https://journal.r-project.org/archive/2010-2/RJournal_2010-2_Ishwaran~et~al.pdf</a>.
 </div>
-<div>
-<p>Ishwaran, Hemant, and J. Sunil Rao. 2005. “Spike and Slab Variable Selection: Frequentist and Bayesian Strategies.” <em>The Annals of Statistics</em> 33 (2): 730–73. <a href="https://doi.org/10.1214/009053604000001147">https://doi.org/10.1214/009053604000001147</a>.</p>
+<div class="csl-entry">
+Ishwaran, Hemant, and J. Sunil Rao. 2005. <span>“Spike and Slab Variable Selection: <span>Frequentist</span> and <span>Bayesian</span> Strategies.”</span> <em>The Annals of Statistics</em> 33 (2): 730–73. <a href="https://doi.org/10.1214/009053604000001147">https://doi.org/10.1214/009053604000001147</a>.
 </div>
-<div>
-<p>Iversen, Torben, and Frances Rosenbluth. 2006. “The Political Economy of Gender: Explaining Cross-National Variation in the Gender Division of Labor and the Gender Voting Gap.” <em>American Journal of Political Science</em> 50 (1): 1–19. <a href="https://doi.org/10.1111/j.1540-5907.2006.00166.x">https://doi.org/10.1111/j.1540-5907.2006.00166.x</a>.</p>
+<div class="csl-entry">
+Iversen, Torben, and Frances Rosenbluth. 2006. <span>“The Political Economy of Gender: Explaining Cross-National Variation in the Gender Division of Labor and the Gender Voting Gap.”</span> <em>American Journal of Political Science</em> 50 (1): 1–19. <a href="https://doi.org/10.1111/j.1540-5907.2006.00166.x">https://doi.org/10.1111/j.1540-5907.2006.00166.x</a>.
 </div>
-<div>
-<p>Jackman, Simon. 2009. <em>Bayesian Analysis for the Social Sciences</em>. John Wiley; Sons Ltd.</p>
+<div class="csl-entry">
+Jackman, Simon. 2009. <em><span>Bayesian</span> Analysis for the Social Sciences</em>. John Wiley; Sons Ltd.
 </div>
-<div>
-<p>Jiang, Jiming. 2007. <em>Linear and Generalized Linear Mixed Models and Their Applications</em>. Springer New York.</p>
+<div class="csl-entry">
+Jiang, Jiming. 2007. <em>Linear and Generalized Linear Mixed Models and Their Applications</em>. Springer New York.
 </div>
-<div>
-<p>Johnson, Norman L., Samuel Kotz, and N. Balakrishnan. 1994. <em>Continuous Univariate Distributions, Vol. 1</em>. 2nd ed. Wiley Series in Probability and Statistics. Wiley-Interscience.</p>
+<div class="csl-entry">
+Johnson, Norman L., Samuel Kotz, and N. Balakrishnan. 1994. <em>Continuous Univariate Distributions, Vol. 1</em>. 2nd ed. Wiley Series in Probability and Statistics. Wiley-Interscience.
 </div>
-<div>
-<p>———. 1995. <em>Continuous Univariate Distributions, Vol. 2</em>. 2nd ed. Wiley Series in Probability and Statistics. Wiley-Interscience.</p>
+<div class="csl-entry">
+Johnson, Norman L., Samuel Kotz, and N. Balakrishnan. 1995. <em>Continuous Univariate Distributions, Vol. 2</em>. 2nd ed. Wiley Series in Probability and Statistics. Wiley-Interscience.
 </div>
-<div>
-<p>———. 1997. <em>Discrete Multivariate Distributions</em>. 1st ed. Wiley Series in Probability and Statistics. Wiley-Interscience.</p>
+<div class="csl-entry">
+Johnson, Norman L., Samuel Kotz, and N. Balakrishnan. 1997. <em>Discrete Multivariate Distributions</em>. 1st ed. Wiley Series in Probability and Statistics. Wiley-Interscience.
 </div>
-<div>
-<p>Juárez, Miguel A., and Mark F. J. Steel. 2010. “Model-Based Clustering of Non-Gaussian Panel Data Based on Skew-t Distributions.” <em>Journal of Business &amp; Economic Statistics</em> 28 (1): 52–66. <a href="https://doi.org/10.1198/jbes.2009.07145">https://doi.org/10.1198/jbes.2009.07145</a>.</p>
+<div class="csl-entry">
+Juárez, Miguel A., and Mark F. J. Steel. 2010. <span>“Model-Based Clustering of Non-<span>Gaussian</span> Panel Data Based on Skew-<span class="nocase">t</span> Distributions.”</span> <em>Journal of Business <span>&amp;</span> Economic Statistics</em> 28 (1): 52–66. <a href="https://doi.org/10.1198/jbes.2009.07145">https://doi.org/10.1198/jbes.2009.07145</a>.
 </div>
-<div>
-<p>Kass, Robert E., and Adrian E. Raftery. 1995. “Bayes Factors.” <em>Journal of the American Statistical Association</em> 90 (430): 773–95. <a href="https://doi.org/10.1080/01621459.1995.10476572">https://doi.org/10.1080/01621459.1995.10476572</a>.</p>
+<div class="csl-entry">
+Kass, Robert E., and Adrian E. Raftery. 1995. <span>“<span>Bayes</span> Factors.”</span> <em>Journal of the American Statistical Association</em> 90 (430): 773–95. <a href="https://doi.org/10.1080/01621459.1995.10476572">https://doi.org/10.1080/01621459.1995.10476572</a>.
 </div>
-<div>
-<p>King, Gary. 1998. <em>Unifying Political Methodology: The Likelihood Theory of Statistical Inference</em>. UNIV OF MICHIGAN PR.</p>
+<div class="csl-entry">
+King, Gary. 1998. <em>Unifying Political Methodology: The <span>Likelihood</span> Theory of Statistical Inference</em>. UNIV OF MICHIGAN PR.
 </div>
-<div>
-<p>King, Gary, and Langche Zeng. 2001a. “Logistic Regression in Rare Events Data.” <em>Political Analysis</em> 9 (2): 137–63. <a href="http://www.jstor.org/stable/25791637">http://www.jstor.org/stable/25791637</a>.</p>
+<div class="csl-entry">
+King, Gary, and Langche Zeng. 2001a. <span>“Explaining Rare Events in International Relations.”</span> <em>International Organization</em> 55 (3): 693–715. <a href="https://doi.org/10.1162/00208180152507597">https://doi.org/10.1162/00208180152507597</a>.
 </div>
-<div>
-<p>———. 2001b. “Explaining Rare Events in International Relations.” <em>International Organization</em> 55 (3): 693–715. <a href="https://doi.org/10.1162/00208180152507597">https://doi.org/10.1162/00208180152507597</a>.</p>
+<div class="csl-entry">
+King, Gary, and Langche Zeng. 2001b. <span>“Logistic Regression in Rare Events Data.”</span> <em>Political Analysis</em> 9 (2): 137–63. <a href="http://www.jstor.org/stable/25791637">http://www.jstor.org/stable/25791637</a>.
 </div>
-<div>
-<p>Kotz, Samuel, N. Balakrishnan, and Norman L. Johnson. 2000. <em>Continuous Multivariate Distributions, Volume 1: Models and Applications</em>. 2nd ed. Wiley Series in Probability and Statistics. Wiley-Interscience.</p>
+<div class="csl-entry">
+Kotz, Samuel, N. Balakrishnan, and Norman L. Johnson. 2000. <em>Continuous Multivariate Distributions, Volume 1: Models and Applications</em>. 2nd ed. Wiley Series in Probability and Statistics. Wiley-Interscience.
 </div>
-<div>
-<p>Kruschke, John K. 2013. “Posterior Predictive Checks Can and Should Be Bayesian: Comment on Gelman and Shalizi, ‘Philosophy and the Practice of Bayesian Statistics’.” <em>British Journal of Mathematical and Statistical Psychology</em> 66 (1): 45–56. <a href="https://doi.org/10.1111/j.2044-8317.2012.02063.x">https://doi.org/10.1111/j.2044-8317.2012.02063.x</a>.</p>
+<div class="csl-entry">
+Kruschke, John K. 2013. <span>“Posterior Predictive Checks Can and Should Be <span>Bayesian</span>: Comment on <span>Gelman</span> and <span>Shalizi</span>, <span>‘Philosophy and the Practice of <span>Bayesian</span> Statistics’</span>.”</span> <em>British Journal of Mathematical and Statistical Psychology</em> 66 (1): 45–56. <a href="https://doi.org/10.1111/j.2044-8317.2012.02063.x">https://doi.org/10.1111/j.2044-8317.2012.02063.x</a>.
 </div>
-<div>
-<p>———. 2015. <em>Doing Bayesian Data Analysis</em>. Elsevier LTD, Oxford.</p>
+<div class="csl-entry">
+Kruschke, John K. 2015. <em>Doing <span>Bayesian</span> Data Analysis</em>. Elsevier LTD, Oxford.
 </div>
-<div>
-<p>Kucukelbir, A., R. Ranganath, A. Gelman, and David M. Blei. 2015. “Automatic Variational Inference in Stan.” <em>ArXiv E-Prints</em>, June. <a href="https://arxiv.org/abs/1506.03431">https://arxiv.org/abs/1506.03431</a>.</p>
+<div class="csl-entry">
+Kucukelbir, A., R. Ranganath, A. Gelman, and David M. Blei. 2015. <span>“Automatic Variational Inference in <span>Stan</span>.”</span> <em>ArXiv e-Prints</em>, June. <a href="https://arxiv.org/abs/1506.03431">https://arxiv.org/abs/1506.03431</a>.
 </div>
-<div>
-<p>Lax, Jeffrey R., and Justin H. Phillips. 2009. “How Should We Estimate Public Opinion in the States?” <em>American Journal of Political Science</em> 53 (1): 107–21. <a href="https://doi.org/10.1111/j.1540-5907.2008.00360.x">https://doi.org/10.1111/j.1540-5907.2008.00360.x</a>.</p>
+<div class="csl-entry">
+Lax, Jeffrey R., and Justin H. Phillips. 2009. <span>“How Should We Estimate Public Opinion in <span>The States</span>?”</span> <em>American Journal of Political Science</em> 53 (1): 107–21. <a href="https://doi.org/10.1111/j.1540-5907.2008.00360.x">https://doi.org/10.1111/j.1540-5907.2008.00360.x</a>.
 </div>
-<div>
-<p>Lee, Peter M. 2012. <em>Bayesian Statistics: An Introduction</em>. Wiley.</p>
+<div class="csl-entry">
+Lee, Peter M. 2012. <em><span>Bayesian</span> Statistics: An Introduction</em>. Wiley.
 </div>
-<div>
-<p>Leemis, Lawrence M., and Jacquelyn T. McQueston. 2008. “Univariate Distribution Relationships.” <em>The American Statistician</em> 62 (1): 45–53. <a href="https://doi.org/10.1198/000313008X270448">https://doi.org/10.1198/000313008X270448</a>.</p>
+<div class="csl-entry">
+Leemis, Lawrence M., and Jacquelyn T. McQueston. 2008. <span>“Univariate Distribution Relationships.”</span> <em>The American Statistician</em> 62 (1): 45–53. <a href="https://doi.org/10.1198/000313008X270448">https://doi.org/10.1198/000313008X270448</a>.
 </div>
-<div>
-<p>Lindley, D. V. 1986. “Comment.” <em>The American Statistician</em> 40 (1): 6–7. <a href="https://doi.org/10.1080/00031305.1986.10475344">https://doi.org/10.1080/00031305.1986.10475344</a>.</p>
+<div class="csl-entry">
+Lewandowski, Daniel, Dorota Kurowicka, and Harry Joe. 2009. <span>“Generating Random Correlation Matrices Based on Vines and Extended Onion Method.”</span> <em>Journal of Multivariate Analysis</em> 100 (9): 1989–2001. <a href="https://doi.org/10.1016/j.jmva.2009.04.008">https://doi.org/10.1016/j.jmva.2009.04.008</a>.
 </div>
-<div>
-<p>Liu, Chuanhai. 2005. “Robit Regression: A Simple Robust Alternative to Logistic and Probit Regression.” In <em>Applied Bayesian Modeling and Causal Inference from Incomplete-Data Perspectives</em>, 227–38. John Wiley &amp; Sons, Ltd. <a href="https://doi.org/10.1002/0470090456.ch21">https://doi.org/10.1002/0470090456.ch21</a>.</p>
+<div class="csl-entry">
+Lindley, D. V. 1986. <span>“Comment.”</span> <em>The American Statistician</em> 40 (1): 6–7. <a href="https://doi.org/10.1080/00031305.1986.10475344">https://doi.org/10.1080/00031305.1986.10475344</a>.
 </div>
-<div>
-<p>Lopes, Hedibert F., Nicholas G. Polson, and Carlos M. Carvalho. 2012. “Bayesian Statistics with a Smile: A Resampling-Sampling Perspective.” <em>Brazilian Journal of Probability and Statistics</em> 26 (4): 358–71. <a href="http://www.jstor.org/stable/43601224">http://www.jstor.org/stable/43601224</a>.</p>
+<div class="csl-entry">
+Liu, Chuanhai. 2005. <span>“Robit Regression: A Simple Robust Alternative to Logistic and Probit Regression.”</span> In <em>Applied Bayesian Modeling and Causal Inference from Incomplete-Data Perspectives</em>. John Wiley <span>&amp;</span> Sons, Ltd. <a href="https://doi.org/10.1002/0470090456.ch21">https://doi.org/10.1002/0470090456.ch21</a>.
 </div>
-<div>
-<p>Lunn, David, Chris Jackson, Nicky Best, Andrew Thomas, and David Spiegelhalter. 2012. <em>The BUGS Book: A Practical Introduction to Bayesian Analysis</em>. Chapman &amp; Hall/Crc Texts in Statistical Science. CRC Press.</p>
+<div class="csl-entry">
+Lopes, Hedibert F., Nicholas G. Polson, and Carlos M. Carvalho. 2012. <span>“<span>Bayesian</span> Statistics with a Smile: A Resampling-Sampling Perspective.”</span> <em>Brazilian Journal of Probability and Statistics</em> 26 (4): 358–71. <a href="http://www.jstor.org/stable/43601224">http://www.jstor.org/stable/43601224</a>.
 </div>
-<div>
-<p>MacKay, David J. C. 2003. <em>Information Theory, Inference and Learning Algorithms</em>. Cambridge University Pr.</p>
+<div class="csl-entry">
+Lunn, David, Chris Jackson, Nicky Best, Andrew Thomas, and David Spiegelhalter. 2012. <em>The <span>BUGS</span> Book: A Practical Introduction to <span>Bayesian</span> Analysis</em>. Chapman &amp; Hall/CRC Texts in Statistical Science. CRC Press.
 </div>
-<div>
-<p>Marin, Jean-Michel, and Christian P. Robert. 2014. <em>Bayesian Essentials with R</em>. Springer. <a href="https://doi.org/10.1007/978-1-4614-8687-9">https://doi.org/10.1007/978-1-4614-8687-9</a>.</p>
+<div class="csl-entry">
+MacKay, David J. C. 2003. <em>Information Theory, Inference and Learning Algorithms</em>. Cambridge University Pr.
 </div>
-<div>
-<p>McElreath, Richard. 2016. <em>Statistical Rethinking</em>. Apple Academic Press Inc.</p>
+<div class="csl-entry">
+Marin, Jean-Michel, and Christian P. Robert. 2014. <em><span>Bayesian</span> Essentials with <span>R</span></em>. Springer. <a href="https://doi.org/10.1007/978-1-4614-8687-9">https://doi.org/10.1007/978-1-4614-8687-9</a>.
 </div>
-<div>
-<p>Meer, T. W. G. van der, J. W. van Deth, and P. L. H. Scheepers. 2009. “The Politicized Participant: Ideology and Political Action in 20 Democracies.” <em>Comparative Political Studies</em> 42 (11): 1426–57. <a href="https://doi.org/10.1177/0010414009332136">https://doi.org/10.1177/0010414009332136</a>.</p>
+<div class="csl-entry">
+McElreath, Richard. 2016. <em>Statistical Rethinking</em>. Apple Academic Press Inc.
 </div>
-<div>
-<p>Mitchell, T. J., and J. J. Beauchamp. 1988. “Bayesian Variable Selection in Linear Regression.” <em>Journal of the American Statistical Association</em> 83 (404): 1023–32. <a href="https://doi.org/10.1080/01621459.1988.10478694">https://doi.org/10.1080/01621459.1988.10478694</a>.</p>
+<div class="csl-entry">
+Meer, T. W. G. van der, J. W. van Deth, and P. L. H. Scheepers. 2009. <span>“The Politicized Participant: Ideology and Political Action in 20 Democracies.”</span> <em>Comparative Political Studies</em> 42 (11): 1426–57. <a href="https://doi.org/10.1177/0010414009332136">https://doi.org/10.1177/0010414009332136</a>.
 </div>
-<div>
-<p>Morris, C. N. 1986. “Comment.” <em>The American Statistician</em> 40 (1): 7–8. <a href="https://doi.org/10.1080/00031305.1986.10475345">https://doi.org/10.1080/00031305.1986.10475345</a>.</p>
+<div class="csl-entry">
+Mitchell, T. J., and J. J. Beauchamp. 1988. <span>“<span>Bayesian</span> Variable Selection in Linear Regression.”</span> <em>Journal of the American Statistical Association</em> 83 (404): 1023–32. <a href="https://doi.org/10.1080/01621459.1988.10478694">https://doi.org/10.1080/01621459.1988.10478694</a>.
 </div>
-<div>
-<p>Murphy, Kevin P. 2012. <em>Machine Learning</em>. MIT Press Ltd.</p>
+<div class="csl-entry">
+Morris, C. N. 1986. <span>“Comment.”</span> <em>The American Statistician</em> 40 (1): 7–8. <a href="https://doi.org/10.1080/00031305.1986.10475345">https://doi.org/10.1080/00031305.1986.10475345</a>.
 </div>
-<div>
-<p>Ntzoufras, Ioannis. 2009. <em>Bayesian Modeling Using WinBUGS</em>. Wiley Series in Computational Statitistics. Wiley. <a href="https://doi.org/10.1002/9780470434567">https://doi.org/10.1002/9780470434567</a>.</p>
+<div class="csl-entry">
+Murphy, Kevin P. 2012. <em>Machine Learning</em>. MIT Press Ltd.
 </div>
-<div>
-<p>O’Rourke, Kevin H., and Richard Sinnott. 2006. “The Determinants of Individual Attitudes Towards Immigration.” <em>European Journal of Political Economy</em> 22 (4): 838–61. <a href="https://doi.org/10.1016/j.ejpoleco.2005.10.005">https://doi.org/10.1016/j.ejpoleco.2005.10.005</a>.</p>
+<div class="csl-entry">
+Ntzoufras, Ioannis. 2009. <em><span>Bayesian</span> Modeling Using <span>WinBUGS</span></em>. Wiley Series in Computational Statitistics. Wiley. <a href="https://doi.org/10.1002/9780470434567">https://doi.org/10.1002/9780470434567</a>.
 </div>
-<div>
-<p>Park, David K., Andrew Gelman, and Joseph Bafumi. 2004. “Bayesian Multilevel Estimation with Poststratification: State-Level Estimates from National Polls.” <em>Political Analysis</em> 12 (04): 375–85. <a href="https://doi.org/10.1093/pan/mph024">https://doi.org/10.1093/pan/mph024</a>.</p>
+<div class="csl-entry">
+O’Rourke, Kevin H., and Richard Sinnott. 2006. <span>“The Determinants of Individual Attitudes towards Immigration.”</span> <em>European Journal of Political Economy</em> 22 (4): 838–61. <a href="https://doi.org/10.1016/j.ejpoleco.2005.10.005">https://doi.org/10.1016/j.ejpoleco.2005.10.005</a>.
 </div>
-<div>
-<p>Pas, S. L. van der, B. J. K. Kleijn, and A. W. van der Vaart. 2014. “The Horseshoe Estimator: Posterior Concentration Around Nearly Black Vectors.” <em>Electronic Journal of Statistics</em> 8 (2): 2585–2618. <a href="https://doi.org/10.1214/14-ejs962">https://doi.org/10.1214/14-ejs962</a>.</p>
+<div class="csl-entry">
+Park, David K., Andrew Gelman, and Joseph Bafumi. 2004. <span>“<span>Bayesian</span> Multilevel Estimation with Poststratification: State-Level Estimates from National Polls.”</span> <em>Political Analysis</em> 12 (04): 375–85. <a href="https://doi.org/10.1093/pan/mph024">https://doi.org/10.1093/pan/mph024</a>.
 </div>
-<div>
-<p>Piironen, Juho, and Aki Vehtari. 2016. “On the Hyperprior Choice for the Global Shrinkage Parameter in the Horseshoe Prior,” October. <a href="http://arxiv.org/abs/1610.05559v1">http://arxiv.org/abs/1610.05559v1</a>.</p>
+<div class="csl-entry">
+Pas, S. L. van der, B. J. K. Kleijn, and A. W. van der Vaart. 2014. <span>“The Horseshoe Estimator: Posterior Concentration around Nearly Black Vectors.”</span> <em>Electronic Journal of Statistics</em> 8 (2): 2585–618. <a href="https://doi.org/10.1214/14-ejs962">https://doi.org/10.1214/14-ejs962</a>.
 </div>
-<div>
-<p>———. 2017. “Sparsity Information and Regularization in the Horseshoe and Other Shrinkage Priors.” <em>Electron. J. Statist.</em> 11 (2): 5018–51. <a href="https://doi.org/10.1214/17-EJS1337SI">https://doi.org/10.1214/17-EJS1337SI</a>.</p>
+<div class="csl-entry">
+Piironen, Juho, and Aki Vehtari. 2016. <em>On the Hyperprior Choice for the Global Shrinkage Parameter in the Horseshoe Prior</em>. October 18. <a href="https://arxiv.org/abs/1610.05559v1">https://arxiv.org/abs/1610.05559v1</a>.
 </div>
-<div>
-<p>Polson, Nicholas G., and James G. Scott. 2011. “Shrink Globally, Act Locally: Sparse Bayesian Regularization and Prediction.” In <em>Bayesian Statistics</em>, 501–38. Oxford University Press. <a href="https://doi.org/10.1093/acprof:oso/9780199694587.003.0017">https://doi.org/10.1093/acprof:oso/9780199694587.003.0017</a>.</p>
+<div class="csl-entry">
+Piironen, Juho, and Aki Vehtari. 2017. <span>“Sparsity Information and Regularization in the Horseshoe and Other Shrinkage Priors.”</span> <em>Electron. J. Statist.</em> 11 (2): 5018–51. <a href="https://doi.org/10.1214/17-EJS1337SI">https://doi.org/10.1214/17-EJS1337SI</a>.
 </div>
-<div>
-<p>———. 2012. “On the Half-Cauchy Prior for a Global Scale Parameter.” <em>Bayesian Analysis</em> 7 (4): 887–902. <a href="https://doi.org/10.1214/12-ba730">https://doi.org/10.1214/12-ba730</a>.</p>
+<div class="csl-entry">
+Polson, Nicholas G., and James G. Scott. 2011. <span>“Shrink Globally, Act Locally: Sparse <span>Bayesian</span> Regularization and Prediction.”</span> In <em>Bayesian Statistics</em>. Oxford University Press. <a href="https://doi.org/10.1093/acprof:oso/9780199694587.003.0017">https://doi.org/10.1093/acprof:oso/9780199694587.003.0017</a>.
 </div>
-<div>
-<p>Press, S. James. 1986. “Comment.” <em>The American Statistician</em> 40 (1): 9–10. <a href="https://doi.org/10.1080/00031305.1986.10475346">https://doi.org/10.1080/00031305.1986.10475346</a>.</p>
+<div class="csl-entry">
+Polson, Nicholas G., and James G. Scott. 2012. <span>“On the Half-<span>Cauchy</span> Prior for a Global Scale Parameter.”</span> <em>Bayesian Analysis</em> 7 (4): 887–902. <a href="https://doi.org/10.1214/12-ba730">https://doi.org/10.1214/12-ba730</a>.
 </div>
-<div>
-<p>Rabe-Hesketh, Sophia, and Anders Skrondal. 2012. <em>Multilevel and Longitudinal Modeling Using Stata, Volumes I and II</em>. Stata Press. <a href="https://www.amazon.com/Multilevel-Longitudinal-Modeling-Using-Volumes-ebook/dp/B06XWHYLZT?SubscriptionId=0JYN1NVW651KCA56C102&amp;tag=techkie-20&amp;linkCode=xm2&amp;camp=2025&amp;creative=165953&amp;creativeASIN=B06XWHYLZT">https://www.amazon.com/Multilevel-Longitudinal-Modeling-Using-Volumes-ebook/dp/B06XWHYLZT?SubscriptionId=0JYN1NVW651KCA56C102&amp;tag=techkie-20&amp;linkCode=xm2&amp;camp=2025&amp;creative=165953&amp;creativeASIN=B06XWHYLZT</a>.</p>
+<div class="csl-entry">
+Press, S. James. 1986. <span>“Comment.”</span> <em>The American Statistician</em> 40 (1): 9–10. <a href="https://doi.org/10.1080/00031305.1986.10475346">https://doi.org/10.1080/00031305.1986.10475346</a>.
 </div>
-<div>
-<p>Rainey, Carlisle. 2016. “Dealing with Separation in Logistic Regression Models.” <em>Political Analysis</em> 24 (03): 339–55. <a href="https://doi.org/10.1093/pan/mpw014">https://doi.org/10.1093/pan/mpw014</a>.</p>
+<div class="csl-entry">
+Rabe-Hesketh, Sophia, and Anders Skrondal. 2012. <em>Multilevel and Longitudinal Modeling Using <span>Stata</span>, Volumes <span>I</span> and <span>II</span></em>. Stata Press. <a href="https://www.amazon.com/Multilevel-Longitudinal-Modeling-Using-Volumes-ebook/dp/B06XWHYLZT?SubscriptionId=0JYN1NVW651KCA56C102&amp;tag=techkie-20&amp;linkCode=xm2&amp;camp=2025&amp;creative=165953&amp;creativeASIN=B06XWHYLZT">https://www.amazon.com/Multilevel-Longitudinal-Modeling-Using-Volumes-ebook/dp/B06XWHYLZT?SubscriptionId=0JYN1NVW651KCA56C102&amp;tag=techkie-20&amp;linkCode=xm2&amp;camp=2025&amp;creative=165953&amp;creativeASIN=B06XWHYLZT</a>.
 </div>
-<div>
-<p>Ranganath, R., S. Gerrish, and D. M. Blei. 2014. “Black box variational inference.” <em>ArXiv E-Prints</em>, December. <a href="https://arxiv.org/abs/1401.0118">https://arxiv.org/abs/1401.0118</a>.</p>
+<div class="csl-entry">
+Rainey, Carlisle. 2016. <span>“Dealing with Separation in Logistic Regression Models.”</span> <em>Political Analysis</em> 24 (03): 339–55. <a href="https://doi.org/10.1093/pan/mpw014">https://doi.org/10.1093/pan/mpw014</a>.
 </div>
-<div>
-<p>Raudenbush, Stephen W., and Anthony S. Bryk. 2001. <em>Hierarchical Linear Models: Applications and Data Analysis Methods</em>. SAGE PUBN.</p>
+<div class="csl-entry">
+Ranganath, R., S. Gerrish, and D. M. Blei. 2014. <span>“<span class="nocase">Black box variational inference</span>.”</span> <em>ArXiv e-Prints</em>, December. <a href="https://arxiv.org/abs/1401.0118">https://arxiv.org/abs/1401.0118</a>.
 </div>
-<div>
-<p>Robert, Christian P. 2016. “The Expected Demise of the Bayes Factor.” <em>Journal of Mathematical Psychology</em> 72 (June): 33–37. <a href="https://doi.org/10.1016/j.jmp.2015.08.002">https://doi.org/10.1016/j.jmp.2015.08.002</a>.</p>
+<div class="csl-entry">
+Raudenbush, Stephen W., and Anthony S. Bryk. 2001. <em>Hierarchical Linear Models: Applications and Data Analysis Methods</em>. SAGE PUBN.
 </div>
-<div>
-<p>Robert, Christian P., and George Casella. 2004. <em>Monte Carlo Statistical Methods</em>. Springer New York. <a href="https://doi.org/10.1007/978-1-4757-4145-2">https://doi.org/10.1007/978-1-4757-4145-2</a>.</p>
+<div class="csl-entry">
+Robert, Christian P. 2016. <span>“The Expected Demise of the <span>Bayes</span> Factor.”</span> <em>Journal of Mathematical Psychology</em> 72 (June): 33–37. <a href="https://doi.org/10.1016/j.jmp.2015.08.002">https://doi.org/10.1016/j.jmp.2015.08.002</a>.
 </div>
-<div>
-<p>———. 2009. <em>Introducing Monte Carlo Methods with R</em>. Springer. <a href="https://doi.org/10.1007/978-1-4419-1576-4">https://doi.org/10.1007/978-1-4419-1576-4</a>.</p>
+<div class="csl-entry">
+Robert, Christian P., and George Casella. 2004. <em><span>Monte</span> <span>Carlo</span> Statistical Methods</em>. Springer New York. <a href="https://doi.org/10.1007/978-1-4757-4145-2">https://doi.org/10.1007/978-1-4757-4145-2</a>.
 </div>
-<div>
-<p>Scott, James G., and James O. Berger. 2010. “Bayes and Empirical-Bayes Multiplicity Adjustment in the Variable-Selection Problem.” <em>The Annals of Statistics</em> 38 (5): 2587–2619. <a href="https://doi.org/10.1214/10-Aos792">https://doi.org/10.1214/10-Aos792</a>.</p>
+<div class="csl-entry">
+Robert, Christian P., and George Casella. 2009. <em>Introducing <span>Monte</span> <span>Carlo</span> Methods with <span>R</span></em>. Springer. <a href="https://doi.org/10.1007/978-1-4419-1576-4">https://doi.org/10.1007/978-1-4419-1576-4</a>.
 </div>
-<div>
-<p>Smith, Adrian F. M. 1986. “Comment.” <em>The American Statistician</em> 40 (1): 10–10. <a href="https://doi.org/10.1080/00031305.1986.10475347">https://doi.org/10.1080/00031305.1986.10475347</a>.</p>
+<div class="csl-entry">
+Scott, James G., and James O. Berger. 2010. <span>“<span>Bayes</span> and Empirical-<span>Bayes</span> Multiplicity Adjustment in the Variable-Selection Problem.”</span> <em>The Annals of Statistics</em> 38 (5): 2587–619. <a href="https://doi.org/10.1214/10-Aos792">https://doi.org/10.1214/10-Aos792</a>.
 </div>
-<div>
-<p>Smith, A. F. M., and A. E. Gelfand. 1992. “Bayesian Statistics Without Tears: A Sampling/Resampling Perspective.” <em>The American Statistician</em> 46 (2): 84–88. <a href="https://doi.org/10.1080/00031305.1992.10475856">https://doi.org/10.1080/00031305.1992.10475856</a>.</p>
+<div class="csl-entry">
+Smith, A. F. M., and A. E. Gelfand. 1992. <span>“<span>Bayesian</span> Statistics without Tears: A Sampling/Resampling Perspective.”</span> <em>The American Statistician</em> 46 (2): 84–88. <a href="https://doi.org/10.1080/00031305.1992.10475856">https://doi.org/10.1080/00031305.1992.10475856</a>.
 </div>
-<div>
-<p>Snijders, Tom A. B., and Roel Bosker. 2011. <em>Multilevel Analysis</em>. Sage Publications Ltd.</p>
+<div class="csl-entry">
+Smith, Adrian F. M. 1986. <span>“Comment.”</span> <em>The American Statistician</em> 40 (1): 10–10. <a href="https://doi.org/10.1080/00031305.1986.10475347">https://doi.org/10.1080/00031305.1986.10475347</a>.
 </div>
-<div>
-<p>Stan Development Team. 2016. <em>Stan Modeling Language Users Guide and Reference Manual, Version 2.14.0</em>. <a href="https://github.com/stan-dev/stan/releases/download/v2.14.0/stan-reference-2.14.0.pdf">https://github.com/stan-dev/stan/releases/download/v2.14.0/stan-reference-2.14.0.pdf</a>.</p>
+<div class="csl-entry">
+Snijders, Tom A. B., and Roel Bosker. 2011. <em>Multilevel Analysis</em>. Sage Publications Ltd.
 </div>
-<div>
-<p>“Stan Prior Choice Recommendations.” n.d. <a href="https://github.com/stan-dev/stan/wiki/Prior-Choice-Recommendations">https://github.com/stan-dev/stan/wiki/Prior-Choice-Recommendations</a>.</p>
+<div class="csl-entry">
+Stan Development Team. 2016. <em><span>Stan</span> Modeling Language Users Guide and Reference Manual, Version 2.14.0</em>. <a href="https://github.com/stan-dev/stan/releases/download/v2.14.0/stan-reference-2.14.0.pdf">https://github.com/stan-dev/stan/releases/download/v2.14.0/stan-reference-2.14.0.pdf</a>.
 </div>
-<div>
-<p>Steenbergen, Marco R., and Bradford S. Jones. 2002. “Modeling Multilevel Data Structures.” <em>American Journal of Political Science</em> 46 (1): 218–37. <a href="http://www.jstor.org/stable/3088424">http://www.jstor.org/stable/3088424</a>.</p>
+<div class="csl-entry">
+<em><span>Stan</span> Prior Choice Recommendations</em>. n.d. <a href="https://github.com/stan-dev/stan/wiki/Prior-Choice-Recommendations">https://github.com/stan-dev/stan/wiki/Prior-Choice-Recommendations</a>.
 </div>
-<div>
-<p>Stegmueller, Daniel. 2013. “How Many Countries for Multilevel Modeling? A Comparison of Frequentist and Bayesian Approaches.” <em>American Journal of Political Science</em> 57 (3): 748–61. <a href="https://doi.org/10.1111/ajps.12001">https://doi.org/10.1111/ajps.12001</a>.</p>
+<div class="csl-entry">
+Steenbergen, Marco R., and Bradford S. Jones. 2002. <span>“Modeling Multilevel Data Structures.”</span> <em>American Journal of Political Science</em> 46 (1): 218–37. <a href="http://www.jstor.org/stable/3088424">http://www.jstor.org/stable/3088424</a>.
 </div>
-<div>
-<p>Stigler, Stephen M. 1983. “Who Discovered Bayes’s Theorem?” <em>The American Statistician</em> 37 (4): 290–96. <a href="http://www.jstor.org/stable/2682766">http://www.jstor.org/stable/2682766</a>.</p>
+<div class="csl-entry">
+Stegmueller, Daniel. 2013. <span>“How Many Countries for Multilevel Modeling? A Comparison of Frequentist and <span>Bayesian</span> Approaches.”</span> <em>American Journal of Political Science</em> 57 (3): 748–61. <a href="https://doi.org/10.1111/ajps.12001">https://doi.org/10.1111/ajps.12001</a>.
 </div>
-<div>
-<p>———. 2018. “Richard Price, the First Bayesian.” <em>Statistical Science</em> 33 (1): 117–25. <a href="https://doi.org/10.1214/17-STS635">https://doi.org/10.1214/17-STS635</a>.</p>
+<div class="csl-entry">
+Stigler, Stephen M. 1983. <span>“Who Discovered <span class="nocase">Bayes’s</span> Theorem?”</span> <em>The American Statistician</em> 37 (4): 290–96. <a href="http://www.jstor.org/stable/2682766">http://www.jstor.org/stable/2682766</a>.
 </div>
-<div>
-<p>Tibshirani, Robert. 1996. “Regression Shrinkage and Selection via the Lasso.” <em>Journal of the Royal Statistical Society. Series B (Methodological)</em> 58 (1): 267–88. <a href="http://www.jstor.org/stable/2346178">http://www.jstor.org/stable/2346178</a>.</p>
+<div class="csl-entry">
+Stigler, Stephen M. 2018. <span>“<span>Richard</span> <span>Price</span>, the First <span>Bayesian</span>.”</span> <em>Statistical Science</em> 33 (1): 117–25. <a href="https://doi.org/10.1214/17-STS635">https://doi.org/10.1214/17-STS635</a>.
 </div>
-<div>
-<p>Vehtari, Aki, Andrew Gelman, and Jonah Gabry. 2015. “Pareto smoothed importance sampling.” <em>ArXiv E-Prints</em>, July. <a href="https://arxiv.org/abs/1507.02646">https://arxiv.org/abs/1507.02646</a>.</p>
+<div class="csl-entry">
+Tibshirani, Robert. 1996. <span>“Regression Shrinkage and Selection via the <span>Lasso</span>.”</span> <em>Journal of the Royal Statistical Society. Series B (Methodological)</em> 58 (1): 267–88. <a href="http://www.jstor.org/stable/2346178">http://www.jstor.org/stable/2346178</a>.
 </div>
-<div>
-<p>———. 2017. “Practical Bayesian Model Evaluation Using Leave-One-Out Cross-Validation and WAIC.” <em>Statistics and Computing</em> 27 (5): 1413–32. <a href="https://doi.org/10.1007/s11222-016-9696-4">https://doi.org/10.1007/s11222-016-9696-4</a>.</p>
+<div class="csl-entry">
+Vehtari, Aki, Andrew Gelman, and Jonah Gabry. 2015. <span>“<span class="nocase"><span>Pareto</span> smoothed importance sampling</span>.”</span> <em>ArXiv e-Prints</em>, July. <a href="https://arxiv.org/abs/1507.02646">https://arxiv.org/abs/1507.02646</a>.
 </div>
-<div>
-<p>Voeten, Erik. 2008. “The Impartiality of International Judges: Evidence from the European Court of Human Rights.” <em>American Political Science Review</em> 102 (04): 417–33. <a href="https://doi.org/10.1017/s0003055408080398">https://doi.org/10.1017/s0003055408080398</a>.</p>
+<div class="csl-entry">
+Vehtari, Aki, Andrew Gelman, and Jonah Gabry. 2017. <span>“Practical <span>Bayesian</span> Model Evaluation Using Leave-One-out Cross-Validation and <span>WAIC</span>.”</span> <em>Statistics and Computing</em> 27 (5): 1413–32. <a href="https://doi.org/10.1007/s11222-016-9696-4">https://doi.org/10.1007/s11222-016-9696-4</a>.
 </div>
-<div>
-<p>Wechsler, Sergio, Rafael Izbicki, and Luìs Gustavo Esteves. 2013. “A Bayesian Look at Nonidentifiability: A Simple Example.” <em>The American Statistician</em> 67 (2): 90–93. <a href="https://doi.org/10.1080/00031305.2013.778787">https://doi.org/10.1080/00031305.2013.778787</a>.</p>
+<div class="csl-entry">
+Voeten, Erik. 2008. <span>“The Impartiality of International Judges: Evidence from the <span class="nocase">European Court of Human Rights</span>.”</span> <em>American Political Science Review</em> 102 (04): 417–33. <a href="https://doi.org/10.1017/s0003055408080398">https://doi.org/10.1017/s0003055408080398</a>.
 </div>
-<div>
-<p>Weldon, Steven A. 2006. “The Institutional Context of Tolerance for Ethnic Minorities: A Comparative, Multilevel Analysis of Western Europe.” <em>American Journal of Political Science</em> 50 (2): 331–49. <a href="https://doi.org/10.1111/j.1540-5907.2006.00187.x">https://doi.org/10.1111/j.1540-5907.2006.00187.x</a>.</p>
+<div class="csl-entry">
+Wechsler, Sergio, Rafael Izbicki, and Luìs Gustavo Esteves. 2013. <span>“A <span>Bayesian</span> Look at Nonidentifiability: A Simple Example.”</span> <em>The American Statistician</em> 67 (2): 90–93. <a href="https://doi.org/10.1080/00031305.2013.778787">https://doi.org/10.1080/00031305.2013.778787</a>.
 </div>
-<div>
-<p>West, Mike. 1987. “On Scale Mixtures of Normal Distributions.” <em>Biometrika</em> 74 (3): 646–48. <a href="https://doi.org/10.1093/biomet/74.3.646">https://doi.org/10.1093/biomet/74.3.646</a>.</p>
+<div class="csl-entry">
+Weldon, Steven A. 2006. <span>“The Institutional Context of Tolerance for Ethnic Minorities: A Comparative, Multilevel Analysis of <span>Western Europe</span>.”</span> <em>American Journal of Political Science</em> 50 (2): 331–49. <a href="https://doi.org/10.1111/j.1540-5907.2006.00187.x">https://doi.org/10.1111/j.1540-5907.2006.00187.x</a>.
 </div>
-<div>
-<p>Western, Bruce. 1998. “Causal Heterogeneity in Comparative Research: A Bayesian Hierarchical Modelling Approach.” <em>American Journal of Political Science</em> 42 (4): 1233–59. <a href="https://doi.org/10.2307/2991856">https://doi.org/10.2307/2991856</a>.</p>
+<div class="csl-entry">
+West, Mike. 1987. <span>“On Scale Mixtures of Normal Distributions.”</span> <em>Biometrika</em> 74 (3): 646–48. <a href="https://doi.org/10.1093/biomet/74.3.646">https://doi.org/10.1093/biomet/74.3.646</a>.
 </div>
-<div>
-<p>Western, Bruce, and Simon Jackman. 1994. “Bayesian Inference for Comparative Research.” <em>American Political Science Review</em> 88 (02): 412–23. <a href="https://doi.org/10.2307/2944713">https://doi.org/10.2307/2944713</a>.</p>
+<div class="csl-entry">
+Western, Bruce. 1998. <span>“Causal Heterogeneity in Comparative Research: A <span>Bayesian</span> Hierarchical Modelling Approach.”</span> <em>American Journal of Political Science</em> 42 (4): 1233–59. <a href="https://doi.org/10.2307/2991856">https://doi.org/10.2307/2991856</a>.
 </div>
-<div>
-<p>Wickham, Hadley, Dianne Cook, Heike Hofmann, and Andreas Buja. 2010. “Graphical Inference for Infovis.” <em>IEEE Transactions on Visualization and Computer Graphics</em> 16 (6): 973–79. <a href="https://doi.org/10.1109/tvcg.2010.161">https://doi.org/10.1109/tvcg.2010.161</a>.</p>
+<div class="csl-entry">
+Western, Bruce, and Simon Jackman. 1994. <span>“<span>Bayesian</span> Inference for Comparative Research.”</span> <em>American Political Science Review</em> 88 (02): 412–23. <a href="https://doi.org/10.2307/2944713">https://doi.org/10.2307/2944713</a>.
 </div>
-<div>
-<p>Wimmer, G., and G. Altmann. 1999. <em>Thesaurus of Univariate Discrete Probability Distributions</em>. Stamm.</p>
+<div class="csl-entry">
+Wickham, Hadley, Dianne Cook, Heike Hofmann, and Andreas Buja. 2010. <span>“Graphical Inference for Infovis.”</span> <em><span>IEEE</span> Transactions on Visualization and Computer Graphics</em> 16 (6): 973–79. <a href="https://doi.org/10.1109/tvcg.2010.161">https://doi.org/10.1109/tvcg.2010.161</a>.
 </div>
-<div>
-<p>Yu, Keming, and Jin Zhang. 2005. “A Three-Parameter Asymmetric Laplace Distribution and Its Extension.” <em>Communications in Statistics - Theory and Methods</em> 34 (9-10): 1867–79. <a href="https://doi.org/10.1080/03610920500199018">https://doi.org/10.1080/03610920500199018</a>.</p>
+<div class="csl-entry">
+Wimmer, G., and G. Altmann. 1999. <em>Thesaurus of Univariate Discrete Probability Distributions</em>. Stamm.
 </div>
-<div>
-<p>Zorn, Christopher. 2005. “A Solution to Separation in Binary Response Models.” <em>Political Analysis</em> 13 (2): 157–70. <a href="https://doi.org/10.1093/pan/mpi009">https://doi.org/10.1093/pan/mpi009</a>.</p>
+<div class="csl-entry">
+Yao, Yuling, Aki Vehtari, Daniel Simpson, and Andrew Gelman. 2018. <span>“Using Stacking to Average <span>Bayesian</span> Predictive Distributions (with Discussion).”</span> <em>Bayesian Analysis</em> 13 (3): 917–1007. <a href="https://doi.org/10.1214/17-BA1091">https://doi.org/10.1214/17-BA1091</a>.
 </div>
+<div class="csl-entry">
+Yu, Keming, and Jin Zhang. 2005. <span>“A Three-Parameter Asymmetric <span>Laplace</span> Distribution and Its Extension.”</span> <em>Communications in Statistics - Theory and Methods</em> 34 (9-10): 1867–79. <a href="https://doi.org/10.1080/03610920500199018">https://doi.org/10.1080/03610920500199018</a>.
 </div>
+<div class="csl-entry">
+Zorn, Christopher. 2005. <span>“A Solution to Separation in Binary Response Models.”</span> <em>Political Analysis</em> 13 (2): 157–70. <a href="https://doi.org/10.1093/pan/mpi009">https://doi.org/10.1093/pan/mpi009</a>.
 </div>
+</div>
+</div>
+
+
+
 
 
 
@@ -1035,33 +1122,42 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>
-<script src="libs/gitbook-2.6.7/js/lunr.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
 <script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
 <script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
 <script>
 gitbook.require(["gitbook"], function(gitbook) {
 gitbook.start({
-"sharing": false,
-"fontsettings": {
-"theme": "white",
-"family": "sans",
-"size": 2
-},
-"edit": {
-"link": "https://github.com/jrnold/bayesian_notes/edit/master/references.Rmd",
-"text": "Edit"
-},
-"history": {
-"link": null,
-"text": null
-},
-"download": null,
-"toc": {
-"collapse": "section"
-}
+  "sharing": false,
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/jrnold/bayesian_notes/edit/master/references.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "section"
+  }
 });
 });
 </script>
@@ -1072,9 +1168,10 @@ gitbook.start({
     var script = document.createElement("script");
     script.type = "text/javascript";
     var src = "true";
-    if (src === "" || src === "true") src = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML";
-    if (location.protocol !== "file:" && /^https?:/.test(src))
-      src = src.replace(/^https?:/, '');
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
     script.src = src;
     document.getElementsByTagName("head")[0].appendChild(script);
   })();

@@ -1,7 +1,6 @@
-
 # Bayesian Computation
 
-> This is a very complicated case Maude. You know, a lotta ins, a lotta outs, lotta what-have-yous.” — The Dude (*The Big Lebowski*)
+> “This is a very complicated case Maude. You know, a lotta ins, a lotta outs, lotta what-have-yous.” — The Dude (*The Big Lebowski*)
 
 ## How to calculate a posterior?
 
@@ -11,16 +10,16 @@ p(\theta | y) = \frac{p(y | \theta) p(\theta)}{\int_{\theta' \in \Theta} p(y | \
 $$
 However, calculating this quantity is difficult.
 The denominator (marginal likelihood) is an integral.
-Additionally, and function of the distribution, e.g. the mean is $\int \theta p(\theta | y) \,d\theta$ also requires calculating an integral.
+Additionally, any function of the distribution, e.g. the mean is $\int \theta p(\theta | y) \,d\theta$ also requires calculating an integral.
 
 In general there are several strategies for this.
 
-1.  Symbolic/Analytic: in a few cases, the posterior distribution can be derived symbolically and has a closed-form solution that corresponds distribution that can be sampled from. *Conjugate priors* are the most common case of this.
+1.  Symbolic/Analytic: in a few cases, the posterior distribution can be derived symbolically and has a closed-form solution that corresponds to a distribution that can be sampled from. *Conjugate priors* are the most common case of this.
 1.  Functional: find a function that approximates the true posterior. e.g. maximum a posteriori, Laplace/quadratic approximation.
 1.  Grid/Quadrature. approximate the posterior with a discrete distribution evaluated at a fixed set of points.
 1.  Sampling. draw a sample from the posterior.
 
-Additionally, methods an incorporate and combine various parts of these approaches.
+Additionally, methods can incorporate and combine various parts of these approaches.
 
 ## Example: Globe-tossing model
 
@@ -36,13 +35,13 @@ Since it would be hard to directly calculate the area on the globe, you estimate
 is water (`"W"`) or land (`"L"`).
 After 10 spins you have the following sequence of water and land.
 
-```r
+``` r
 smpls <- c("L", "W", "L", "L", "L", "L", "L", "L", "L", "W")
 ```
 
 Given that data, what is your estimate about the proportion of the earth's surface that is water?
 
-```r
+``` r
 y <- sum(smpls == "W")
 n <- length(smpls)
 ```
@@ -63,14 +62,14 @@ We will calculate this posterior distribution in multiple ways.
 For now, save the parameters of this model in some object for later reuse.
 The prior on $\theta$ is,
 
-```r
+``` r
 prior <- list(a = 1, b = 1)
 ```
 
 Since the beta is a conjugate distribution of the binomial likelihood, we 
 can analytically calculate the posterior distribution.
 
-```r
+``` r
 posterior <- list(a = prior$a + y,  b = prior$b + n - y)
 ```
 The posterior distribution is
@@ -86,22 +85,25 @@ tl;dr: Approximate the posterior distribution by taking a grid of points in $\th
 Doesn't work well in large dimensions, or if the grid does not include many points in the area with high posterior density.
 
 
-```r
+``` r
 library("tidyverse")
-#> ── Attaching packages ───────────────────────────────────── tidyverse 1.2.1 ──
-#> ✔ ggplot2 2.2.1     ✔ purrr   0.2.4
-#> ✔ tibble  1.4.2     ✔ dplyr   0.7.4
-#> ✔ tidyr   0.8.0     ✔ stringr 1.3.0
-#> ✔ readr   1.1.1     ✔ forcats 0.3.0
-#> ── Conflicts ──────────────────────────────────────── tidyverse_conflicts() ──
+#> ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+#> ✔ dplyr     1.2.1     ✔ readr     2.2.0
+#> ✔ forcats   1.0.1     ✔ stringr   1.6.0
+#> ✔ ggplot2   4.0.5     ✔ tibble    3.3.1
+#> ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+#> ✔ purrr     1.2.2     
+#> ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
 #> ✖ dplyr::filter() masks stats::filter()
 #> ✖ dplyr::lag()    masks stats::lag()
+#> ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
 grid <- tibble(
   theta = seq(0, 1, length.out = 10),
   prior = dbeta(theta, shape1 = prior$a, shape2 = prior$b),
   likelihood = dbinom(y, size = n, prob = theta)) %>%
   mutate(posterior_unst = prior * likelihood,
          posterior = posterior_unst / sum(posterior_unst))
+
 ```
 
 See @BDA3 [Sec 10.1]
@@ -112,14 +114,12 @@ See @BDA3 [Sec 10.3, 13.3]
 
 ### Maximum A Posteriori
 
-tl;dr: approximate the posterior distribution with a point mass at the
-
 Maximum a posteriori estimation finds value of $\theta$ that maximizes the posterior distribution,
 $$
 \hat{\theta} = \arg\max_{\theta} p(\theta |y) .
 $$
 
-The MAP is best thought of a Bayesian point estimate of the mode of the posterior distribution.
+The MAP is best thought of as a Bayesian point estimate of the mode of the posterior distribution.
 However, unlike (most?) other point estimates it does not require first computing the posterior distribution.
 
 However, we can consider it a functional approximation of the posterior distribution, in which the approximating distribution is a point mass at $\hat{\theta}$.
@@ -129,7 +129,7 @@ Notes:
 -   often the maximum of the posterior is much easier to calculate than the
     entire posterior distribution
 
--   when the prior is improper, $p(\theta | y) \propto p(y | theta)$ and the
+-   when the prior is flat, $p(\theta | y) \propto p(y | \theta)$ and the
     MAP and maximum likelihood (MLE) estimators produce the same point estimate.
 
 ### Laplace Approximation
@@ -143,17 +143,17 @@ The Laplace or quadratic approximation to the posterior distribution uses a norm
 
 $$
 \begin{aligned}[t]
-p(\theta | y) &
-\approx p(\widehat{\theta}) + (\theta - \widehat{\theta}) \left[ \frac{d}{d \theta} p(\theta | y) \right]_{\theta = \hat{\theta}} + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} p(\theta| y) \right]_{\theta = \hat{\theta}} \\
-&= p(\widehat{\theta}) + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} p(\theta| y) \right]_{\theta = \hat{\theta}} \\
+\log p(\theta | y) &
+\approx \log p(\widehat{\theta} | y) + (\theta - \widehat{\theta}) \left[ \frac{d}{d \theta} \log p(\theta | y) \right]_{\theta = \hat{\theta}} + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} \log p(\theta| y) \right]_{\theta = \hat{\theta}} \\
+&= \log p(\widehat{\theta} | y) + \frac{1}{2} (\theta - \hat{\theta})^2 \left[\frac{d^2 }{d \theta^2} \log p(\theta| y) \right]_{\theta = \hat{\theta}} \\
 \end{aligned}
 $$
-where the second term is zero since $\hat{\theta}$ is the maximum of $p(\theta | y)$, $d / d\theta p(\theta | y) = 0$.
+where the second term is zero since $\hat{\theta}$ is the maximum of $p(\theta | y)$, $d / d\theta \log p(\theta | y) = 0$.
 
-The first term $p(\theta)$ is a constant.
+The first term $\log p(\hat{\theta} | y)$ is a constant.
 The second term is proportional to the logarithm of a normal density,
 $$
-p(\theta | y) \approx dnorm\left(\hat{\theta},\left[ - \frac{d^2}{d \theta^2} \log p(\theta | y) \middle|_{\theta = \hat{\theta}} \right] \right)
+p(\theta | y) \approx dnorm\left(\hat{\theta},\left[ - \frac{d^2}{d \theta^2} \log p(\theta | y) \middle|_{\theta = \hat{\theta}} \right]^{-1} \right)
 $$
 
 Extensions of this approach include:
@@ -167,12 +167,12 @@ Extensions of this approach include:
 Rather than deriving the second derivative for the posterior distribution, I will use numerical derivatives in this example.
 The idea is the same, although the numerical derivatives are slower than symbolic derivatives.
 
-Use the R function `optimize` to calculate the maximum of the posterior.
+Use the R function `optim` to calculate the maximum of the posterior.
 We will need to use the option `hessian = TRUE` in order to calculate the second derivatives needed for the variance parameter of the normal distribution.
 
 Write a function that takes a single parameter `par` and returns the log posterior value.
 
-```r
+``` r
 calc_posterior <- function(par) {
   lprior <- dbeta(par, prior$a, prior$b, log = TRUE)
   lpost <- dbinom(y, size = n, prob = par, log = TRUE)
@@ -182,21 +182,21 @@ calc_posterior <- function(par) {
 
 Find $\hat{\theta}$ and the second derivative using `optim`:
 
-```r
+``` r
 ret <- optim(0.5, fn = calc_posterior, hessian = TRUE, method = "Brent",
              lower = 0, upper = 1)
 ```
 
 The Hessian is a matrix of the second partial derivatives, which is what we need.
 
-```r
+``` r
 theta_max <- ret$par
 theta_var <- 1 / drop(ret$hessian)
 ```
 
 Let's plot the value of the Laplace approximation and the true posterior distribution.
 
-```r
+``` r
 tibble(
   theta = ppoints(100),
   approx = dnorm(theta, theta_max, sqrt(theta_var)),
@@ -207,13 +207,11 @@ tibble(
   geom_line(aes(y = actual), colour = "red")
 ```
 
-<img src="bayesian-computation_files/figure-html/unnamed-chunk-10-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="bayesian-computation_files/figure-html/unnamed-chunk-9-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
 ### Variational Inference
 
 tl;dr: approximate the posterior distribution with a simple(r) distribution that is close to the posterior distribution.
-
-TODO
 
 See @Grimmer2011a, @RanganathGerrishBlei2014a, @KucukelbirEtAl2015a, and @BleiKucukelbirMcAuliffe2017a.
 
@@ -221,7 +219,7 @@ See @Grimmer2011a, @RanganathGerrishBlei2014a, @KucukelbirEtAl2015a, and @BleiKu
 
 ### Numerical Integration
 
-Numerical integration calculates a expectation of a function using samples $\theta^1, \dots, \theta^S$ from a distribution $p(\theta)$,
+Numerical integration calculates an expectation of a function using samples $\theta^1, \dots, \theta^S$ from a distribution $p(\theta)$,
 $$
 \E(h(\theta) | y) = \int h(\theta) p(\theta | y) d\theta \approx \frac{1}{S} \sum_{s = 1}^S h(\theta^s) .
 $$
@@ -229,7 +227,7 @@ The estimation error improves with the number of (independent) samples.
 
 Deterministic numerical integration is based on evaluating $h(\theta) p(\theta | y)$ at a set of points $\theta^1, \dots, \theta^S$.
 $$
-\E(h(\theta) | y) = \int h(\theta) p(\theta | y) \approx \frac{1}{S} w_s h(\theta^s) p(\theta^s | y) ,
+\E(h(\theta) | y) = \int h(\theta) p(\theta | y) \, d\theta \approx \sum_{s = 1}^S w_s h(\theta^s) p(\theta^s | y) ,
 $$
 with weights $w_s$ for the volume of each point.
 The accuracy of this method can improve with smarter choices of the grid and also better interpolation between points.
@@ -248,7 +246,7 @@ We can draw a sample as follows,
     function for $X$.
 
 
-```r
+``` r
 p <- runif(100)
 post_inverse <- qbeta(p, shape1 = posterior$a, shape2 = posterior$b)
 
@@ -256,16 +254,16 @@ ggplot(tibble(x = post_inverse), aes(x = x)) +
   geom_density()
 ```
 
-<img src="bayesian-computation_files/figure-html/unnamed-chunk-11-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="bayesian-computation_files/figure-html/unnamed-chunk-10-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
 1.  This generally only works on a univariate distribution
 
-1.  We would have to CDF of the posterior distribution analytically, but in
+1.  We would have to know the CDF of the posterior distribution analytically, but in
     hard problems that is something we don't know.
 
 ### Direct approximation
 
-Compute the target density at the set of of evenly spaced values $\theta_1, \dots, \theta_S$ that cover (most of) the parameter space for $\theta$.
+Compute the target density at the set of evenly spaced values $\theta_1, \dots, \theta_S$ that cover (most of) the parameter space for $\theta$.
 
 Approximate $p(\theta | y)$ by the density at these values with
 $$
@@ -279,9 +277,9 @@ approximation with weights proportional to the $p(\theta_s | y)$.
 #### Example
 
 In the water example, there is no reason to do this.
-However, there could be cases where it is possible to calculate the
 
-```r
+
+``` r
 theta_grid <- seq(0, 1, length.out = 512)
 w <- (dbeta(theta_grid, prior$a, prior$b) *
       dbinom(y, size = n, prob = theta_grid))
@@ -289,9 +287,9 @@ theta_direct <- sample(theta_grid, size = 512, replace = TRUE, prob = w)
 ```
 
 
-```r
+``` r
 mean(theta_direct)
-#> [1] 0.254
+#> [1] 0.25
 ```
 
 ### Rejection sampling
@@ -311,13 +309,10 @@ Suppose there is a positive function $g(\theta)$ for all $\theta$ for which $p(\
 The algorithm proceeds as follows
 
 1.  Sample $\theta$ at random from the probability proportional to $g(\theta)$
-1.  With probability $p(\theta | y) / M g(\theta)$ accept $\theta$ as a draw from $p$. If rejected, return to 1.
+1.  With probability $p(\theta | y) / (M g(\theta))$ accept $\theta$ as a draw from $p$. If rejected, return to 1.
 
 Need to choose $M$ so that the probability in step 2 is not greater than 1.
-This can be $M =  \max p(\theta | y)$.
-But in general, the efficiency of the algorithm depends on $M$, but it may be hard to find a good value.
-
-Since the probability of success is $1 / M$, the expected number of draws from proposal density to get a single draw from the
+In general, the efficiency of the algorithm depends on $M$, but it may be hard to find a good value.
 
 The ideal case is that the approximate density $g(\theta)$ is roughly proportional to $p(\theta | y)$.
 
@@ -336,11 +331,11 @@ Suppose that we want to know $\E(h(\theta) | y)$ but cannot directly sample from
 However, we can sample from a distribution $g(\theta)$.
 Then,
 $$
-\E(h(\theta | y)) = \frac{\int h(\theta) q(\theta | y) d\theta}{\int q(\theta | y) d\theta} = \frac{\int \left[h(\theta) q(\theta | y) / g(\theta) \right] g(\theta) d\theta}{\int \left[ q(\theta | y) / g(\theta) \right] g(\theta) d\theta}  
+\E(h(\theta) | y) = \frac{\int h(\theta) q(\theta | y) d\theta}{\int q(\theta | y) d\theta} = \frac{\int \left[h(\theta) q(\theta | y) / g(\theta) \right] g(\theta) d\theta}{\int \left[ q(\theta | y) / g(\theta) \right] g(\theta) d\theta}  
 $$
 This can be estimated using $S$ draws $\theta^1, \dots, \theta^S$ from $g(\theta)$,
 $$
-\frac{\frac{1}{S} \sum_{s = 1}^s h(\theta^s) w(\theta^s)}{\frac{1}{S} \sum_{s = 1}^S w(\theta^s)} ,
+\frac{\frac{1}{S} \sum_{s = 1}^S h(\theta^s) w(\theta^s)}{\frac{1}{S} \sum_{s = 1}^S w(\theta^s)} ,
 $$
 where
 $$
@@ -350,7 +345,7 @@ are called the *importance ratios* or *importance weights*.
 
 -   use the same set of random draws for the numerator and denominator to reduce sampling error.
 
--   worst case: importance ratio are small with high probability, but with a
+-   worst case: importance ratios are small with high probability, but with a
     low probability are very high. This occurs when the $q$ has wide tails
     relative to $g$. Can use a $t_4$ distribution as a proposal distribution for
     a normal distribution, but not a normal distribution for a proposal
@@ -365,7 +360,7 @@ S_{eff} = \frac{1}{\sum_{s = 1}^S (\tilde{w}(\theta^s))^2} .
 $$
 where $\tilde{w}$ are the normalized weights,
 $$
-\tilde{w}(\theta^s) = \frac{w(\theta^S)}{\sum_{s' = 1}^S w(\theta^{s'})}.
+\tilde{w}(\theta^s) = \frac{w(\theta^s)}{\sum_{s' = 1}^S w(\theta^{s'})}.
 $$
 
 The **loo** package uses a method to smooth these importance weights as well as diagnostics for overly large sample weights [@VehtariGelmanGabry2015a;@VehtariGelmanGabry2017a].
@@ -384,7 +379,7 @@ Sampling *without replacement* helps to prevent a degenerate case where all or m
 
 If the proposal distribution is the prior, then the weights are proportional to the likelihood,
 $$
-w(\theta^S) = \frac{p(\theta | y)}{p(\theta)} = \frac{p(y | \theta) p(\theta)}{p(\theta)} = p(y | \theta)
+w(\theta^s) = \frac{p(\theta | y)}{p(\theta)} = \frac{p(y | \theta) p(\theta)}{p(\theta)} = p(y | \theta)
 $$
 
 Other notes
@@ -398,8 +393,8 @@ Other notes
 -   To update a model when a similar posterior is available. E.g. the posterior
     distribution for leave-one-out cross validation [@VehtariGelmanGabry2015a].
     The distribution $p(\theta | y_{-i})$ is likely to be similar to $p(\theta | y)$,
-    so if we have already calculated $p(\theta | y)$ we can use the later as the
-    proposal distribution for $p(\theta | y)$.
+    so if we have already calculated $p(\theta | y)$ we can use the latter as the
+    proposal distribution for $p(\theta | y_{-i})$.
 
 See @BDA3 [Sec 10.4], @GelfandSmith1990a, @LopesPolsonCarvalho2012a, and
 @SmithGelfand1992a for more on importance sampling.
@@ -408,7 +403,7 @@ See @BDA3 [Sec 10.4], @GelfandSmith1990a, @LopesPolsonCarvalho2012a, and
 
 Use the prior as the proposal distribution.
 
-```r
+``` r
 S <- 512
 theta <- rbeta(S, prior$a, prior$b)
 w <- dbinom(y, size = n, prob = theta)
@@ -416,26 +411,26 @@ w <- dbinom(y, size = n, prob = theta)
 
 The mean value of the posterior is
 
-```r
+``` r
 sum(theta * w) / sum(w)
-#> [1] 0.246
+#> [1] 0.259
 ```
 The effective sample size of this sample is,
 
-```r
+``` r
 w_tilde <- w / sum(w)
 1 / sum(w_tilde ^ 2)
-#> [1] 215
+#> [1] 201
 ```
 
 Finally, to draw a new sample from this, we can draw without replacement (works if the new sample size is much smaller than the original),
 
-```r
-post_sir1 <- sample(theta, size = S / 2, replace = TRUE, prob = w)
+``` r
+post_sir1 <- sample(theta, size = S / 2, replace = FALSE, prob = w)
 ```
 or with replacement,
 
-```r
+``` r
 post_sir2 <- sample(theta, size = S, replace = TRUE, prob = w)
 ```
 depending on our purposes.
@@ -451,7 +446,7 @@ The *Metropolis-Hastings* algorithm is a family of MCMC methods useful for sampl
 1.  Draw a starting value $\theta^0$ for which $p(\theta^0 | y) > 0$.
     This can be specified manually or sampled from a crude approximation.
 
-1.  For iterations *t = 1, 2, ...$:
+1.  For iterations $t = 1, 2, \dots$:
 
     <!-- lint disable no-inline-padding -->
 
@@ -469,7 +464,7 @@ The *Metropolis-Hastings* algorithm is a family of MCMC methods useful for sampl
         $$
         \theta^t =
         \begin{cases}
-        \theta^* & \text{with probability } \min(r, 1)
+        \theta^* & \text{with probability } \min(r, 1) \\
         \theta^{t - 1} & \text{otherwise.}
         \end{cases}
         $$
@@ -477,7 +472,7 @@ The *Metropolis-Hastings* algorithm is a family of MCMC methods useful for sampl
 Thus the transition distribution $T_t(\theta^t | \theta^{t - 1})$ is a mixture distribution of
 
 1.  point mass at $\theta^t = \theta^{t - 1}$
-1.  jumping distribution $J_t(\theta^t | \theta^{t - 1}),
+1.  jumping distribution $J_t(\theta^t | \theta^{t - 1})$,
 
 with the weights adjusting for the acceptance rates.
 
@@ -487,17 +482,14 @@ The main requirements for this algorithm are
 1.  Be able to calculate the density ratio $r$, usually meaning that both $p(\theta^* | y)$ and $p(\theta^{t - 1} | y)$ must be able to be calculated for all $\theta$.
 
 The jumping distribution can be asymmetric.
-However, it if is symmetric (Metropolis algorithm), then the ratio acceptance ratio simplifies to,
+However, if it is symmetric (Metropolis algorithm), then the acceptance ratio simplifies to,
 $$
 r = \frac{p(\theta^* | y)}{p(\theta^{t - 1} | y)} .
 $$
 
 Notes:
 
--   For this to work the Markov chain this produces must have stationary
-    distribution that [@BDA3, p. 279].
-
--   MH is similar is like a stochastic optimization algorithm. Instead of
+-   MH is like a stochastic optimization algorithm. Instead of
     **always** moving towards the region of higher density, it only stochastically
     moves towards the region of higher density. It tunes how often it moves
     towards the region of higher density in order to ensure that it samples
@@ -505,7 +497,7 @@ Notes:
 
 -   MH is similar to a dynamic form of rejection sampling or importance sampling.
     However, whereas those methods have a static proposal distribution, the
-    jumping distribution, while fixed in its parameters, of the HM algorithm
+    jumping distribution, while fixed in its parameters, of the MH algorithm
     is re-centered around the last draw, so it can move to areas of higher density.
 
 When does MH not work well?
@@ -528,9 +520,9 @@ Suppose that the parameter vector $\theta$ can be divided into $d$ subvectors.
             $$
             \theta_{j}^t \sim p(\theta_j | \theta^{t - 1}_{-j}, y),
             $$
-            where $\theta^{t - 1}_{-j}$ has consists of updated parameters for all parameters preceding $j$ and the previous iteration's values for all succeeding parameters,
+            where $\theta^{t - 1}_{-j}$ consists of updated parameters for all parameters preceding $j$ and the previous iteration's values for all succeeding parameters,
             $$
-            \theta_{-j}^{t - 1} = \left(\theta_1^t, \dots, \theta_{j - 1}^t, \theta_{j - 1}^{t - 1}, \dots, \theta_d^{t - 1}\right) .
+            \theta_{-j}^{t - 1} = \left(\theta_1^t, \dots, \theta_{j - 1}^t, \theta_{j + 1}^{t - 1}, \dots, \theta_d^{t - 1}\right) .
             $$
 
 -   Gibbs sampler is a special case of MH algorithm. It is appealing because the use of full-conditional distributions means that draws are **never** rejected.
@@ -540,9 +532,7 @@ Suppose that the parameter vector $\theta$ can be divided into $d$ subvectors.
 
 -   It can be difficult to derive the full-conditional distributions in many cases.
 
-#### Hamiltonian Monte Carlo (HMC)
-
-##### Assessing Convergence
+#### Assessing Convergence
 
 Iterative simulation methods have two additional issues above and beyond those of simulations [@BDA3, p. 282]:
 
@@ -562,7 +552,7 @@ How to monitor and assess iterative simulation
     approximately equal will the multiple chains appear to be sampling from the same distribution.
 
 1.  Require a certain level of efficiency in the output in terms of acceptable sample size.
-    If that that efficiency is too costly to obtain, it may require tweaking the model
+    If that efficiency is too costly to obtain, it may require tweaking the model
     or the algorithm to be more efficient. See @BDA3 [Ch. 12] for methods to speed up MCMC.
 
 ### Discarding early iterations
@@ -570,17 +560,16 @@ How to monitor and assess iterative simulation
 Because iterative algorithms may take time to find the typical set of the target distribution, sometimes the early iterations are discarded.
 
 In Gibbs sampling, it is common to have a "burn-in" period which is discarded.
-The algorithm is theoretically still sampling from the posterior distribution, but in the burn-in period it may not have wandered into the typical yet and thus those draws are unrepresentative.
+The algorithm is theoretically still sampling from the posterior distribution, but in the burn-in period it may not have wandered into the typical set yet and thus those draws are unrepresentative.
 
 In HMC methods, there is a "warmup" period of each chain.
 In this period the algorithm is **not** sampling using a method guaranteed to draw a sample from the posterior distribution.
 Instead it is searching for values of the *tuning-parameters* of the algorithm.
-Only after these turning-parameters are set are samples used for analysis.
+Only after these tuning-parameters are set are samples used for analysis.
 This is similar to the burn-in period of Gibbs sampling in that those iterations are discarded.
-However, it is serving a fundamentally different role in that the
 
 Generally, the issue with MCMC algorithms is not in finding the typical set.
-In application, they tend to find typical set quickly (FIND CITE -- Jackman?).
+In application, they tend to find the typical set quickly.
 Generally, the larger issue is that the draws are correlated and it may take a long time to explore the posterior distribution.
 
 See @BDA3 [p. 282].
@@ -593,7 +582,6 @@ In Bayesian stats, the mean of a probability density $p(\theta)$ is
 $$
 \mu = \int_{\Theta} \theta p(\theta) \, d \theta .
 $$
-Except for cases in which the distribution $p(\theta)$ has a known form (not the case for most applied models) for functional form of the integral isn't known, but $p(\theta)$ is
 
 The Monte Carlo estimate of $\mu$ is.
 
@@ -601,13 +589,13 @@ The Monte Carlo estimate of $\mu$ is.
 
 -   Estimate $\hat{\mu}$ with
     $$
-    \hat{\mu} = \frac{1}{N} \sum_{n = 1}^N \theta^{(N)} .
+    \hat{\mu} = \frac{1}{N} \sum_{n = 1}^N \theta^{(n)} .
     $$
 
 If $p(\theta)$ has finite mean and variance, the law of large numbers ensures
 that the Monte Carlo estimate converges to the true value
 $$
-\lim_{N \to \infty} \hat\mu \to \mu
+\lim_{N \to \infty} \hat\mu = \mu
 $$
 and the estimation error is governed by the CLT,
 $$
@@ -617,18 +605,18 @@ $$
 **Example:** The mean of $Y = X^2$ where $X \sim \dnorm(0, 1)$.
 Draw a sample from $Y$,
 
-```r
+``` r
 x <- rnorm(1024, 0, 1) ^ 2
 ```
-The Monte Carlo estimates of the mean is
+The Monte Carlo estimate of the mean is
 
-```r
+``` r
 mean(x)
-#> [1] 1.07
+#> [1] 1.04
 ```
 with standard error,
 
-```r
+``` r
 sd(x) / sqrt(length(x))
-#> [1] 0.0486
+#> [1] 0.0456
 ```

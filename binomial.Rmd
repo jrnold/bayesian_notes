@@ -41,7 +41,7 @@ $$
 
 Depending on the [link function](#link-functions), these are  logit and probit models that appear in the literature.
 
-## Link Functions {link-function}
+## Link Functions {#link-functions}
 
 The parameter $\pi \in (0, 1)$ is often modeled with a link function and a linear predictor.
 $$
@@ -54,7 +54,7 @@ There are several common link functions, but they all have to map $R \to (0, 1)$
     $$
     \pi_i = \logistic(x_i\T \beta) = \frac{1}{1 + \exp(- x_i\T\beta)} .
     $$
-    Stan function `r stanfunc("softmax")`.
+    Stan function `r stanfunc("inv_logit")`.
 
 -   **Probit:** The CDF of the normal distribution.
     $$
@@ -81,7 +81,7 @@ make.link("cloglog")$linkinv(0)
 
 [^cloglog]: @BeckKatzTucker1998a show that the cloglog link function can be derived from a grouped duration model with binary response variables.
 
-```{r fig.caption="Plot of common binomial link functions"}
+```{r fig.cap="Plot of common binomial link functions"}
 map(c("logit", "probit", "cauchit", "cloglog"),  make.link) %>%
 map_df(
   function(link) {
@@ -124,8 +124,6 @@ You can load it with
 ```{r}
 data("turnout", package = "ZeligData")
 ```
-
-### Stan
 
 A general Stan model for estimating logit models is:
 ```{r include=FALSE}

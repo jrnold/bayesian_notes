@@ -23,7 +23,7 @@ This is less an annotated bibliography and more of a citation and link dump whil
 
 -   Albert (2009) *Bayesian Computation with R* [@Albert2009a]
 
--   Jackman (2009) *Bayesian Analysis for the Social Sciences* [@Jackman2009a] Covers commonly used models in the social sciences. Largely covers Gibbs sampling methods and
+-   Jackman (2009) *Bayesian Analysis for the Social Sciences* [@Jackman2009a] Covers commonly used models in the social sciences.
 
 -   Hoff (2009) *A First Course in Bayesian Statistical Methods* [@Hoff2009a]
 
@@ -44,23 +44,11 @@ This is less an annotated bibliography and more of a citation and link dump whil
     [@MacKay2003a] On information theory, but combines it with Bayesian statistics, and is ultimately about learning and evidence.
     Lectures from the course are available [here](http://videolectures.net/course_information_theory_pattern_recognition/).
 
--   Gelman and Hill (2007) *Data Analysis Using Regression and Multilevel/Hierarchical Models* [@GelmanHill2007a]
-
--   Gelman, Carlin, Stern, Dunson, Vehtari, and Rubin (2013) *Bayesian Data Analysis* 3rd ed.
-
--   Jackman, Simon. 2009. *Bayesian Analysis for the Social Sciences* [@Jackman2009a]
-
 -   Lynch, Scott M. 2007. *Introduction to Applied Bayesian Statistics and Estimation for Social Scientists*
 
 -   Lunn, Jackson, Best, Thomas, and Spiegelhalter (2012) *The BUGS Book: A Practical Introduction to Bayesian Analysis* [@LunnJacksonBestEtAl2012a]
 
--   Peter Hoff. 2009. *A First Course in Bayesian Statistical Methods* [@Hoff2009a]
-
 -   Congdon. 2014. Applied Bayesian Modeling.
-
--   Marin and Robert. 2014. [Bayesian Essentials with R.](http://www.springer.com/us/book/9781461486862)
-
--   Robert and Casella. *Introducing Monte Carlo Methods with R* [@RobertCasella2009a]
 
 ## Syllabi
 
@@ -77,8 +65,6 @@ This is less an annotated bibliography and more of a citation and link dump whil
 -   Lopes. 2016. Bayesian Statistical Learning: Readings in Statistics and Econometrics. [syllabus](http://hedibert.org/current-teaching/).
 -   Lopes. 2012 [Simulation-based approaches to modern Bayesian econometrics](http://hedibert.org/simulation-based-approaches-to-modern-bayesian-econometrics/). Short course.
 -   Lopes. 2015. Bayesian Econometrics. [syllabus](http://hedibert.org/current-teaching/).
-
-## Topics
 
 ## Bayes' Theorem
 
@@ -309,7 +295,7 @@ Diagrams in the style of Kruschke's *Doing Bayesian Analysis*:
 
 -   Gelman, Andrew (2003) "[A Bayesian Formulation of Exploratory Data Analysis and Goodness-of-fit Testing](https://dx.doi.org/10.1111/j.1751-5823.2003.tb00203.x)" *International Statistical Review*
 -   Gelman, Meng, Stern (1996) "Posterior Predictive Fitness Via Realized Discrepancies"
--   Kruschke. Posterior predictive checks can and should be Bayesian: Comment on Gelman and Shalizi, ‘Philosophy and the practice of Bayesian statistics
+-   Kruschke. Posterior predictive checks can and should be Bayesian: Comment on Gelman and Shalizi, ‘Philosophy and the practice of Bayesian statistics’
 -   [Confusions about posterior predictive checks](http://andrewgelman.com/2009/02/07/confusions_abou/)
 -   Gabry, Jonah. [Graphical posterior predictive checks using the bayesplot package](https://cran.r-project.org/web/packages/bayesplot/vignettes/graphical-ppcs.html)
 
@@ -398,7 +384,6 @@ Diagrams in the style of Kruschke's *Doing Bayesian Analysis*:
 -   pay attention to Ch 1, 8. skim the rest. know where to look for help.
 -   Ch 28. Optimizing Stan Code for Efficiency (Neal's funnel, reparameterization, vectorization)
 -   Ch 22. Reparameterization and change of variables
--   Ch 23. Customized
 -   Ch 24. User-defined functions
 -   Ch 25. problematic posteriors
 -   Ch 29. Bayesian Data Analysis

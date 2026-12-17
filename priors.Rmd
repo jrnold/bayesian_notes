@@ -4,8 +4,6 @@
 
 ## Levels of Priors
 
-The levels of 
-
 1.  Flat prior
 1.  Vague but proper prior, e.g. $\dnorm(. | 0, 1e6)$
 1.  Weakly informative prior, but very weak $\dnorm(0, 10)$
@@ -35,7 +33,6 @@ DiagrammeR::grViz("diagrams/conjugate_beta.gv")
 [^conjugate]: Based on John Cook's a [Diagram of Conjugate Prior distributions](https://www.johndcook.com/blog/conjugate_prior_diagram/).
 
 The table in the Wikipedia page for [Conjugate priors](https://en.wikipedia.org/wiki/Conjugate_prior#cite_note-beta-interp-4) is as complete as any out there.
-@Fink1997a for a compendium of references.
 Also see [Distributions] for more information about probability distributions.
 
 ### Binomial-Beta
@@ -194,7 +191,7 @@ Improper priors can be used, because in some cases, the posterior distribution c
 
 | Prior    | Posterior |
 | -------- | --------- |
-| Improper | ?         |
+| Improper |           |
 | Proper   | Proper    |
 
 One common case of this is a linear regression model with improper priors.
@@ -213,7 +210,7 @@ p(\beta, \sigma | y, X) =
 \begin{cases}
 y &\sim \dnorm(X \beta, \sigma^{2} I) \\
 \beta & \sim \dnorm(\mu_\beta, \Sigma_\beta) \\
-\gamma &\sim p(\gamma)
+\sigma &\sim p(\sigma)
 \end{cases}
 $$
 then we can estimate $p(\beta, \sigma | y, X)$ even if the number of
@@ -243,10 +240,8 @@ parameter to its constrained scale.
 ## Hyperpriors and Hyperparameters
 
 A hyperparameter is a parameter in a prior.
-A hyperprior is a term for a prior on
 
 Consider the case of a binomial likelihood with a beta prior on the proportion parameter $\theta$.
-The observed value of $n$ and the $N$
 $$
 \begin{aligned}[t]
 p(n | \theta) &\sim \dBinom(N, \theta) && \text{likelihood for } n \\

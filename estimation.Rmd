@@ -26,9 +26,9 @@ An estimator is a **Bayes estimator** if it minimizes the Bayes risk over all es
 | Estimator       |  Loss Function                                                                                                                                                                           |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Mean            |  $(\theta - \hat{\theta})^2$                                                                                                                                                             |
-| Median          |  $|\theta - \hat{\theta}|$                                                                                                                                                               |
-| $p$-Quantile    |  $\begin{cases} p | \theta - \hat{\theta} | & \text{for } \theta - \hat{\theta} \geq 0 \\ (1 - p) |\theta - \hat{\theta} | & \text{for } \theta - \hat{\theta} < 0  \end{cases}$  |
-| Mode            |  $\begin{cases} 0 & \text{for } | \theta - \hat{\theta} | < \epsilon \\ 1 | & \text{for } |\theta - \hat{\theta}| > \epsilon \end{cases}$                                                            |
+| Median          |  $\lvert\theta - \hat{\theta}\rvert$                                                                                                                                                   |
+| $p$-Quantile    |  $\begin{cases} p \lvert \theta - \hat{\theta} \rvert & \text{for } \theta - \hat{\theta} \geq 0 \\ (1 - p) \lvert \theta - \hat{\theta} \rvert & \text{for } \theta - \hat{\theta} < 0  \end{cases}$  |
+| Mode            |  $\begin{cases} 0 & \text{for } \lvert \theta - \hat{\theta} \rvert < \epsilon \\ 1 & \text{for } \lvert \theta - \hat{\theta} \rvert > \epsilon \end{cases}$                                                            |
 
 <!--lint enable table-cell-padding table-pipe-alignment  -->
 
@@ -37,18 +37,6 @@ $$
 \hat{\theta}_{\text{mode}} = \arg \max_{\theta} p(\theta | y) .
 $$
 This is called **maximum a posteriori** (MAP) estimation.
-
-Given a estimation could be used by including that loss function into that function,
-$$
-\hat\theta = \arg \min_{\theta^*} \int L(\theta, \theta^*) p(\theta) \,d\theta .
-$$
-However, since that still requires integrating over the distribution of $\theta$.
-In cases where the form of $p(\theta)$ is known, this may have a closed form.
-In the cases of most posterior distributions, this would require some sort of approximation of the distribution of $p(\theta)$.
-
-$$
-p(\theta | )
-$$
 
 ## Credible Intervals
 
@@ -101,10 +89,6 @@ quantile(rnorm(100), prob = c( (1 - p) / 2, 1 - (1 - p) / 2))
 There are multiple functions in multiple packages that calculate the HPD interval.
 `coda::HPDinterval`.
 
-### Compared to confidence intervals
-
-TODO
-
 ## Bayesian Decision Theory
 
 One aspect of Bayesian inference is that it separates *inference* from *decision*.
@@ -125,6 +109,3 @@ If we only have a sample of size $S$ from $p(\theta)$ (as in a posterior distrib
 $$
 a^* = \arg \min_{a \in \mathcal{A}} \sum_{s = 1}^S L(a, \theta_s) .
 $$
-
-The introductions of the [Talking Machines](https://www.thetalkingmachines.com/episodes/data-science-africa-dina-machuve) episodes [The Church of Bayes and Collecting Data](https://www.thetalkingmachines.com/episodes/church-bayes-and-collecting-data)
-and have a concise discussion by Neil Lawrence on the pros and cons of Bayesian decision making.

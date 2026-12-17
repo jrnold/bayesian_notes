@@ -105,16 +105,6 @@ In Stan, the Poisson distribution has two implementations:
 
 Also, `rstanarm` supports the [Poisson](https://cran.r-project.org/web/packages/rstanarm/vignettes/count.html).
 
-## Example
-
-A regression model of bilateral sanctions for the period 1939 to 1983.
-The outcome variable is the number of countries imposing sanctions.
-```{r}
-data("sanction", package = "Zelig")
-```
-
-TODO
-
 ## Negative Binomial
 
 The [Negative Binomial](https://en.wikipedia.org/wiki/Negative_binomial_distribution) model is also used for unbounded count data,
@@ -150,7 +140,7 @@ $$
 \end{aligned}
 $$
 
-In Stan, there are multiple parameterizations of the
+In Stan, there are multiple parameterizations of the negative binomial distribution:
 
 -   `neg_binomial_lpdf(y | alpha, beta)` with shape parameter `alpha` and inverse scale parameter `beta`.
 -   `neg_binomial_2_lpdf(y | mu, phi)` with mean `mu` and over-dispersion parameter `phi`.
@@ -159,8 +149,6 @@ In Stan, there are multiple parameterizations of the
 Also, `rstanarm` supports Poisson and [negative binomial models](https://cran.r-project.org/web/packages/rstanarm/vignettes/count.html).
 
 -   @BDA3 [Ch 16]
-
-## Multinomial / Categorical Models
 
 ## Gamma Regression
 
@@ -201,7 +189,7 @@ In Stan:
 
 -   `beta(y | alpha, beta)` with positive prior successes plus one, $\alpha > 0$, and negative prior failures plus one, $\beta > 0$. Then $\E(Y) = \alpha / (\alpha + \beta)$ and $\Var(Y) = \alpha\beta / ((\alpha + \beta)^2 (\alpha + \beta + 1))$.
 
-**rstanarm** function `r rdoc("rstasnarm", "stan_betareg")`
+**rstanarm** function `r rdoc("rstanarm", "stan_betareg")`
 
 See:
 

@@ -84,15 +84,16 @@ $$
 Note that if a random variable $X$ is distributed inverse-gamma, it is equivalent
 to $1 / X$ being distributed gamma. In this example,
 $$
-\dinvgamma(\lambda^2 | \nu / 2, \nu / 2) = \dgamma\left(\frac{1}{\lambda^2} \middle| \nu / 2, \nu / 2\right) =  
+\dinvgamma(\lambda^2 | \nu / 2, \nu / 2) = \dgamma\left(\frac{1}{\lambda^2} \middle| \nu / 2, \nu / 2\right) .
 $$
 
 **Example:** Simulate Student-$t$ distribution with $\nu$ degrees of freedom as a scale mixture of normal. For $s \in 1:S$,
 
 1.  Simulate $z_s \sim \dgamma(\nu / 2, \nu / 2)$
-1.  $x_s = 1 / \sqrt{z_s}$ is a draw from $\dt(\nu, 0, 1)$.
+1.  Simulate $\epsilon_s \sim \dnorm(0, 1)$
+1.  $x_s = \epsilon_s / \sqrt{z_s}$ is a draw from $\dt(\nu, 0, 1)$.
 
-When using R, ensure that you are using the correct parameterization of the gamma distribution. **Left to reader**
+When using R, ensure that you are using the correct parameterization of the gamma distribution.
 
 We can also model heteroskedasticity by placing a prior distribution on the variances.
 
@@ -110,14 +111,14 @@ Suppose $1 / \lambda_i^2$ is distributed with a specific gamma distribution,
 $$
 1 / \lambda_i^2 \sim \dgamma(d / 2, d / 2) .
 $$
-This 
+
 $$
-\dt(y_i | \nu, \mu_i, \omega) = \int \dnorm(y | \mu_i, \omega^2 \lambda^2) \dinvgamma(\nu / 2, \nu / 2)  d  \lambda^2
+\dt(y_i | \nu, \mu_i, \omega) = \int \dnorm(y | \mu_i, \omega^2 \lambda^2) \dinvgamma(\lambda^2 | \nu / 2, \nu / 2)  d  \lambda^2
 $$
 
 This is equivalent to a regression model with Student-t errors.
 $$
-y_i \sim \dt\left(d, ., \omega \right) .
+y_i \sim \dt\left(d, \mu_i, \omega \right) .
 $$
 Thus, "robust" regression models with Student-$t$ errors can be derived from a particular model of heteroskedastic normal errors.
 
@@ -126,7 +127,6 @@ The Stan model that estimates this is `lm_student_t_1.stan`:
 print_stanmodel("stan/lm_student_t_1.stan")
 ```
 
-We could also apply other prior distributions to the 
 Another flexible model of heteroskedasticity is to apply a Dirichlet model to the local scales,
 $$
 \begin{aligned}[t]

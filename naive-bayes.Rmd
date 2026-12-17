@@ -104,7 +104,7 @@ The MAP estimator for the prior probability of class $y$ is
 $$
 \hat{\pi}_j = \frac{ \sum_i I(y_i = j) + 1}{n + J} .
 $$
-This is the number of documents in class $j$ divided by the total number of documents in the training data.
+This is the number of documents in class $j$ plus one, divided by the total number of documents in the training data plus $J$.
 
 Calculate the proportion of documents written by Hamilton and Madison:
 ```{r}
@@ -222,10 +222,6 @@ ggplot(predictions, aes(x = number, colour = author, y = p_author_doc)) +
     $$
     \hat{\lambda}^{(j)}_k = \frac{\sum_i I(y_i = j) x_k + 1}{\sum_i I(y_i = j) w_i + K}
     $$
-    So,
-    $$
-    p(x_k | y) = \mathrm{Poisson}(\lambda_k) + \mathrm{Poisson}(w) .
-    $$
 
 -   Instead of a multinomial model for $p(x | y)$ use independent binomial distributions for each $p(x_k | y, \lambda)$,
     $$
@@ -239,7 +235,7 @@ ggplot(predictions, aes(x = number, colour = author, y = p_author_doc)) +
 
 -   Instead of a multinomial model for $p(x | y)$ use independent Poisson distributions for each $p(x_k | y)$,
     $$
-    p(x_k | w, \theta) = \mathrm{Poisson}(w * \lambda^{-1})
+    p(x_k | w, \theta) = \mathrm{Poisson}(w \theta_k)
     $$
     The parameter $\theta$ is the rate at which the word $k$ is used in text.
     A MAP estimator for $\theta_k^{(j)}$ is,

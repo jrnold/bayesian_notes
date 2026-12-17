@@ -1,23 +1,25 @@
-
 # Shrinkage and Hierarchical Models
 
 
-```r
+``` r
 library("tidyverse")
 library("rstan")
+#> Warning: package 'rstan' was built under R version 4.6.2
+#> Warning: package 'StanHeaders' was built under R version 4.6.2
 library("loo")
+library("broom.mixed")
 ```
 
 ## Hierarchical Models
 
 -   *Hierarchical models:* often groups of parameters, $\{\theta_1, \dots, \theta_J\}$, are related.
--   E.g. countries, states, counties, years, etc. Even the regression coefficients, $\beta_1, \dots, \beta_k$ seen the in the [Shrinkage and Regularization] chapter.
+-   E.g. countries, states, counties, years, etc. Even the regression coefficients, $\beta_1, \dots, \beta_k$ seen in the [Shrinkage and Regularization] chapter.
 -   We can treat those $\theta_j$ as drawn from a *population distribution*, $\theta_j \sim p(\theta)$.
 -   The prior distribution $p(\theta)$ is called a *hyperprior* and its parameters are *hyperparameters*
 
 *Exchangeability:*
 
--   parameters $(\theta_1, \dots, \theta_J)$ are *exchangeable* if $p(\theta_1, \dots, \theta_J)$ don't depend on the indexes.
+-   parameters $(\theta_1, \dots, \theta_J)$ are *exchangeable* if $p(\theta_1, \dots, \theta_J)$ doesn't depend on the indexes.
 -   i.i.d. models are a special case of exchangeability.
 
 ## Baseball Hits
@@ -27,9 +29,9 @@ The goal was to predict the batting average of these 18 players from their first
 
 The following example is based on @CarpenterGabryGoodrich2017a and the **[rstanarm](https://cran.r-project.org/package=rstanarm)** vignette [Hierarchical Partial Pooling for Repeated Binary Trials](https://cran.r-project.org/web/packages/rstanarm/vignettes/pooling.html).
 
-The hitting data used in @EfronMorris1975a is included in **[rstanarm](https://cran.r-project.org/package=rstanarm)** as [rstanarm](https://www.rdocumentation.org/packages/rstanarm/topics/bball1970):
+The hitting data used in @EfronMorris1975a is included in **[rstanarm](https://cran.r-project.org/package=rstanarm)** as [bball1970](https://www.rdocumentation.org/packages/rstanarm/topics/bball1970):
 
-```r
+``` r
 data("bball1970", package = "rstanarm")
 bball1970 <-
   mutate(bball1970,
@@ -55,7 +57,7 @@ where $\mu_i \in (0, 1)$ is the player-specific batting average.
 Priors will be placed on the log-odds parameter, $\eta \in \R$,
 $$
 \begin{aligned}[t]
-\mu_i &\sim \frac{1}{1 + \exp(-\eta_i)} . \\
+\mu_i &= \frac{1}{1 + \exp(-\eta_i)} . \\
 \end{aligned}
 $$
 
@@ -71,7 +73,7 @@ This example considers three ways of modeling $\mu_i$:
     $$
     On the log odds scale, this places 95% of the probability mass between 0.7 and 99.3 on the proportion scale.
 
-1.  **Non-pooled:** Each players (log-odds) batting average is independent, with each assigned a separate weak prior.
+1.  **Non-pooled:** Each player's (log-odds) batting average is independent, with each assigned a separate weak prior.
     $$
     \begin{aligned}[t]
     \eta_i &\sim \dnorm(0, 2.5)
@@ -87,7 +89,7 @@ This example considers three ways of modeling $\mu_i$:
     $$
 
 
-```r
+``` r
 bball1970_data <- list(
   N = nrow(bball1970),
   k = bball1970$AB,
@@ -98,43 +100,43 @@ bball1970_data <- list(
 ```
 Create a list to store models:
 
-```r
+``` r
 models <- list()
 ```
 
 
-```r
+``` r
 models[["nopool"]] <- stan_model("stan/binomial-no-pooling.stan")
 ```
 
 ```
 /* Binomial Model (No pooling)
-
   A binomial model for $i = 1, \dots, N$, no pooling:
   $$
   p(y_i | n_i, \mu_i) &\sim \mathsf{Binomial}(y_i | n_i, \mu_i) \\
   \mu_i &= \logit^{-1}(\eta_i) \\
   p(\eta_i) &\sim \mathsf{Normal}^+(0, 10)
   $$
-
 */
 data {
   int N;
-  int y[N];
-  int k[N];
+  array[N] int y;
+  array[N] int k;
   // new data
-  int y_new[N];
-  int k_new[N];
+  array[N] int y_new;
+  array[N] int k_new;
 }
 parameters {
   vector[N] eta;
 }
 model {
   eta ~ normal(0., 10.);
+  //  y ~ binomial(inv_logit(eta));
+  // binomial_logit
   y ~ binomial_logit(k, eta);
 }
 generated quantities {
-  int y_rep[N];
+  array[N] int y_rep;
   vector[N] log_lik;
   vector[N] log_lik_new;
   vector<lower = 0., upper = 1.>[N] mu;
@@ -148,13 +150,12 @@ generated quantities {
 ```
 
 
-```r
+``` r
 models[["pool"]] <- stan_model("stan/binomial-complete-pooling.stan")
 ```
 
 ```
 /* Binomial Model
-
   A binomial model for $i = 1, \dots, N$, with complete pooling
   $$
   \begin{aligned}[t]
@@ -163,15 +164,14 @@ models[["pool"]] <- stan_model("stan/binomial-complete-pooling.stan")
   p(\eta) &\sim \mathsf{Normal}^+(0, 10)
   \end{aligned}
   $$
-
 */
 data {
   int N;
-  int y[N];
-  int k[N];
+  array[N] int y;
+  array[N] int k;
   // new data
-  int y_new[N];
-  int k_new[N];
+  array[N] int y_new;
+  array[N] int k_new;
 }
 parameters {
   real eta;
@@ -181,7 +181,7 @@ model {
   y ~ binomial_logit(k, eta);
 }
 generated quantities {
-  int y_rep[N];
+  array[N] int y_rep;
   vector[N] log_lik;
   vector[N] log_lik_new;
   real<lower = 0., upper = 1.> mu;
@@ -195,13 +195,12 @@ generated quantities {
 ```
 
 
-```r
+``` r
 models[["partial"]] <- stan_model("stan/binomial-partial-pooling.stan")
 ```
 
 ```
 /* Binomial Model
-
   A binomial model for $i = 1, \dots, N$, with partial pooling
   $$
   \begin{aligned}[t]
@@ -212,15 +211,14 @@ models[["partial"]] <- stan_model("stan/binomial-partial-pooling.stan")
   p(alpha) & \sim \mathsf{Normal}(0, 2.5) \\
   \end{aligned}
   $$
-
 */
 data {
   int N;
-  int y[N];
-  int k[N];
+  array[N] int y;
+  array[N] int k;
   // new data
-  int y_new[N];
-  int k_new[N];
+  array[N] int y_new;
+  array[N] int k_new;
 }
 parameters {
   vector[N] eta;
@@ -234,7 +232,7 @@ model {
   y ~ binomial_logit(k, eta);
 }
 generated quantities {
-  int y_rep[N];
+  array[N] int y_rep;
   vector[N] log_lik;
   vector[N] log_lik_new;
   vector<lower = 0., upper = 1.>[N] mu;
@@ -249,7 +247,7 @@ generated quantities {
 
 Draw a sample for all three models:
 
-```r
+``` r
 fits <- map(models, sampling, data = bball1970_data,
             refresh = -1) %>%
   set_names(names(models))
@@ -257,7 +255,7 @@ fits <- map(models, sampling, data = bball1970_data,
 
 For each model calculate the posterior mean of $\mu$ for each player:
 
-```r
+``` r
 bball1970 <-
   map2_df(names(fits), fits,
      function(nm, fit) {
@@ -277,7 +275,7 @@ bball1970 <-
 ```
 The partially pooled estimates are shrunk towards the overall average, and are between the no-pooling and pooled estimates.
 
-```r
+``` r
 select(bball1970,
        Player, nopool, partial, pool) %>%
   mutate(Player = factor(Player, levels = Player)) %>%
@@ -288,10 +286,10 @@ select(bball1970,
   labs(x = "", y = expression(mu))
 ```
 
-<img src="hierarchical_files/figure-html/unnamed-chunk-13-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="hierarchical_files/figure-html/unnamed-chunk-12-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 We can plot the actual batting averages (`BatAvg1` and `BatAvg2`) and the model estimates:
 
-```r
+``` r
 select(bball1970,
        Player, nopool, partial, pool, BatAvg1, BatAvg2) %>%
   mutate(Player = factor(Player, levels = Player)) %>%
@@ -301,16 +299,16 @@ select(bball1970,
   labs(x = expression(mu), y = "")
 ```
 
-<img src="hierarchical_files/figure-html/unnamed-chunk-14-1.png" width="70%" style="display: block; margin: auto;" />
-The estimates of the no-pooling model is almost exactly the same as `BatAvg1`.
+<img src="hierarchical_files/figure-html/unnamed-chunk-13-1.png" alt="" width="70%" style="display: block; margin: auto;" />
+The estimates of the no-pooling model are almost exactly the same as `BatAvg1`.
 The out-of-sample batting averages `BatAvg2` show regression to the mean.
 
 For these models, compare the overall out-of-sample performance by calculating the actual average out-of-sample log-pointwise predictive density (lppd), and the expected lppd using LOO-PSIS.
 The LOO-PSIS estimates of the out-of-sample lppd are optimistic.
 However, they still show the pooling and partial estimates as superior to the no-pooling estimates.
-The actual out-of-sample average lppd for the partial pooled model is the best fitting.
+The actual out-of-sample average lppd for the partially pooled model is the best fitting.
 
-```r
+``` r
 map2_df(names(fits), fits,
      function(nm, fit) {
       loo <- loo(extract_log_lik(fit, "log_lik"))
@@ -319,20 +317,20 @@ map2_df(names(fits), fits,
              loo = loo$elpd_loo / bball1970_data$N,
              ll_out = mean(log(colMeans(exp(ll_new)))))
      })
-#> # A tibble: 3 x 3
+#> # A tibble: 3 × 3
 #>   model     loo ll_out
 #>   <chr>   <dbl>  <dbl>
-#> 1 nopool  -3.23  -4.62
-#> 2 pool    -2.58  -4.06
-#> 3 partial -2.59  -4.00
+#> 1 nopool  -3.13  -4.61
+#> 2 pool    -2.57  -4.06
+#> 3 partial -2.58  -4.01
 ```
 
 To see why this is the case, plot the average errors for each observation in- and out-of-sample.
 In-sample for the no-pooling model is zero, but it over-estimates (under-estimates) the players with the highest (lowest) batting averages in their first 45 at bats---this is regression to the mean.
-In sample, the partially pooling model shrinks the estimates towards the mean and reducing error.
+In sample, the partially pooled model shrinks the estimates towards the mean and reduces error.
 Out of sample, the errors of the partially pooled model are not much different than the no-pooling model, except that the extreme observations have lower errors.
 
-```r
+``` r
 select(bball1970,
        Player, nopool, partial, pool, BatAvg1, BatAvg2) %>%
   mutate(Player = as.integer(factor(Player, levels = Player))) %>%
@@ -347,9 +345,14 @@ select(bball1970,
   geom_line() +
   facet_wrap(~ sample, ncol = 1) +
   theme(legend.position = "bottom")
+#> Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
+#> ℹ Please use `linewidth` instead.
+#> This warning is displayed once per session.
+#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+#> generated.
 ```
 
-<img src="hierarchical_files/figure-html/unnamed-chunk-16-1.png" width="70%" style="display: block; margin: auto;" />
+<img src="hierarchical_files/figure-html/unnamed-chunk-15-1.png" alt="" width="70%" style="display: block; margin: auto;" />
 
 
 Extensions:

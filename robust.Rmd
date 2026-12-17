@@ -15,6 +15,7 @@ library("bayz")
 library("loo")
 library("jrnold.bayes.notes")
 library("recipes")
+library("broom.mixed")
 ```
 
 ## Wide Tailed Distributions
@@ -118,7 +119,6 @@ A Stan model that implements this scale mixture of normal distribution represent
 print_stanmodel("stan/lm_student_t_2.stan")
 ```
 
-Another reparameterization of these models that is useful computationally is 
 The variance of the Student-t distribution is a function of the scale and the degree-of-freedom parameters. 
 Suppose $X \sim \dt(\nu, \mu, \sigma)$, then
 $$
@@ -139,9 +139,8 @@ $$
 
 ### Examples
 
-Estimate some examples with known outliers and compare to using a normal
-See the data examples `income_ineq`, `unionization`, and `econ_growth` in the
-associated **jrnold.bayes.notes** package.
+The data examples `income_ineq`, `unionization`, and `econ_growth` in the
+associated **jrnold.bayes.notes** package have known outliers.
 
 ```{r}
 data("econ_growth", package = "jrnold.bayes.notes")
@@ -164,6 +163,7 @@ union_data <- lst(
   scale_alpha = 10,
   scale_beta =rep(2.5, K),
   loc_sigma = 1,
+  rate_sigma = 1,
   use_y_rep = 1,
   use_log_lik = 1,
   d = 4
@@ -189,6 +189,7 @@ econ_growth_data <- lst(
   scale_alpha = 10,
   scale_beta =rep(2.5, K),
   loc_sigma = 1,
+  rate_sigma = 1,
   use_y_rep = 1,
   use_log_lik = 1,
   d = 4
@@ -273,7 +274,7 @@ ggplot() +
 ## Robit
 
 The "robit" is a "robust" binary model.[@GelmanHill2007a, p. 125; @Liu2005a]
-For the link-function the robit uses the CDF of the Student-t distribution with $d$ degrees of freedom.
+For the link-function the robit uses the CDF of the Student-t distribution with $\nu$ degrees of freedom.
 $$
 \begin{aligned}[t]
 y_i &\sim \dBinom \left(n_i, \pi_i \right) \\
@@ -281,9 +282,9 @@ y_i &\sim \dBinom \left(n_i, \pi_i \right) \\
 \eta_i &= \alpha + X \beta
 \end{aligned}
 $$
-Since the variance of a random variable distributed Student-$t$ is $d / (d - 2)$, the scale fixes the variance of the distribution at 1.
-Fixing the variance of the Student-$t$ distribution is not necessary if $d$ is fixed, but is necessary if $d$ were modeled as a parameter.
-Where $\nu$ is given a low degrees of freedom $\nu \in [3, 7]$, or a prior distribution.
+Since the variance of a random variable distributed Student-$t$ is $\nu / (\nu - 2)$, the scale fixes the variance of the distribution at 1.
+Fixing the variance of the Student-$t$ distribution is not necessary if $\nu$ is fixed, but is necessary if $\nu$ were modeled as a parameter.
+The degrees of freedom $\nu$ is either fixed at a low value, $\nu \in [3, 7]$, or given a prior distribution.
 
 ## Quantile regression
 

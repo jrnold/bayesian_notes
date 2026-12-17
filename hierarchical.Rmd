@@ -4,6 +4,7 @@
 library("tidyverse")
 library("rstan")
 library("loo")
+library("broom.mixed")
 ```
 
 ## Hierarchical Models

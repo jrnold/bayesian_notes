@@ -1,17 +1,18 @@
-
 # Rare Events
 
 ## Prerequisites {-}
 
 
-```r
+``` r
 library("rstan")
+#> Warning: package 'rstan' was built under R version 4.6.2
+#> Warning: package 'StanHeaders' was built under R version 4.6.2
 library("tidyverse")
 ```
 
 ## Introduction
 
-There are two issues when estimating model with a binary outcomes and rare events.
+There are two issues when estimating models with binary outcomes and rare events.
 
 1.  Bias due to an effective small sample size: The solution to this is the same as
     quasi-separation, a weakly informative prior on the coefficients, 
@@ -24,7 +25,7 @@ There are two issues when estimating model with a binary outcomes and rare event
 
 ## Finite-Sample Bias
 
-The finite-sample size bias can handled by the use of weakly informative priors
+The finite-sample size bias can be handled by the use of weakly informative priors
 as discussed in the chapter on separation.
 The current best-practice in Stan is to use the following weakly informative priors
 for the intercept and coefficients:
@@ -51,10 +52,10 @@ The reason this works well, is that if there are few 1's, additional 0's have li
 1.  Prior correction
 1.  Weighting observations
 
-The *prior correction* model adjust the intercept of the logit model to account for the difference between the sample and population proportions.
+The *prior correction* model adjusts the intercept of the logit model to account for the difference between the sample and population proportions.
 Note that
 $$
-\pi_i = \frac{1}{1 + \exp(-\alpha + \mat{X} \beta)}
+\pi_i = \frac{1}{1 + \exp(-\alpha - \mat{X} \beta)}
 $$
 An unbalanced sample only affects the intercept.
 If $\alpha$ is the intercept estimated on the sample, the prior corrected intercept $\tilde{\alpha}$ is,
@@ -76,7 +77,9 @@ y_i& \sim \dbernoulli(\pi_i) \\
 \end{aligned}
 $$
 This is implemented in `relogit1.stan`:
-<!--html_preserve--><pre class="stan">
+
+```{=html}
+<pre class="stan">
 <code>// relogit1.stan
 // Rare-Events Logit Model with Prior Correction
 data {
@@ -85,7 +88,7 @@ data {
   // response
   // vectors are only real numbers
   // need to use an array
-  int<lower = 0, upper = 1> y[N];
+  array[N] int<lower = 0, upper = 1> y;
   // need to pass mean of y since it is hard to cast integer to real types
   // in stan
   real y_mean;
@@ -146,7 +149,9 @@ generated quantities {
     log_lik[i] = bernoulli_lpmf(y[i] | inv_logit(eta[i]));
   }
 }</code>
-</pre><!--/html_preserve-->
+</pre>
+```
+
 
 The *weighted likelihood* model weights the contributions of each observation to the likelihood with its probability of selection.
 As before, let $\mean{y}$ be the sample proportion of 1s in outcome, and 
@@ -169,7 +174,9 @@ $$
 In Stan, this can be implemented by directly weighting the log-posterior contributions of each observation.
 
 This is implemented in `relogit2.stan`:
-<!--html_preserve--><pre class="stan">
+
+```{=html}
+<pre class="stan">
 <code>// relogit2.stan
 // Rare-Events Logit Model with Prior Correction
 data {
@@ -178,7 +185,7 @@ data {
   // response
   // vectors are only real numbers
   // need to use an array
-  int<lower = 0, upper = 1> y[N];
+  array[N] int<lower = 0, upper = 1> y;
 
   // number of columns in the design matrix X
   int K;
@@ -245,7 +252,9 @@ generated quantities {
     log_lik[i] = bernoulli_lpmf(y[i] | inv_logit(eta[i]));
   }
 }</code>
-</pre><!--/html_preserve-->
+</pre>
+```
+
 
 ## Questions
 
@@ -258,9 +267,9 @@ generated quantities {
     Incorporate that uncertainty into the model by making $\tau$ a parameter
     and giving it a prior distribution.
 
--   In the prior correction method, instead of adjust the intercept prior to 
+-   In the prior correction method, instead of adjusting the intercept prior to
     sampling, it could be done after sampling. Calculate the corrected intercept
-    to the generated quantities block. Does it change the estimates? Does it
+    in the generated quantities block. Does it change the estimates? Does it
     change the efficiency of sampling?
 
 See the example for [`Zelig-relogit`](http://docs.zeligproject.org/en/latest/zelig-relogit.html)

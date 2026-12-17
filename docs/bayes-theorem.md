@@ -1,4 +1,3 @@
-
 # Bayes Theorem
 
 This document contains a discussion and several examples of Bayes' Theorem.
@@ -6,7 +5,7 @@ This document contains a discussion and several examples of Bayes' Theorem.
 ## Prerequisites {-}
 
 
-```r
+``` r
 library("tidyverse")
 library("babynames")
 ```
@@ -22,13 +21,13 @@ where $\Pr(B) \neq 0$.
 For discrete random variables $X$ which takes values in the set $\mathcal{X}$ and $Y$ which takes values in the set $\mathcal{Y}$,
 Bayes' Theorem can be written as,
 $$
-p_{Y|X}(X = x|Y = y) = \frac{p_{Y|X}(Y = y|X = x) p_X(X = x)}{p_Y(Y = y)} = \frac{p_{Y|X}(Y = y|X = x) p_X(X = x)}{\sum_{x \in \mathcal{x}} p_{Y|X}(Y = y|X = x) p_X(X = x)}
+p_{X|Y}(X = x|Y = y) = \frac{p_{Y|X}(Y = y|X = x) p_X(X = x)}{p_Y(Y = y)} = \frac{p_{Y|X}(Y = y|X = x) p_X(X = x)}{\sum_{x \in \mathcal{X}} p_{Y|X}(Y = y|X = x) p_X(X = x)}
 $$
 
-For continuous random variables $X$ with support $X$ and $Y$ with support $\mathcal{Y}$,
+For continuous random variables $X$ with support $\mathcal{X}$ and $Y$ with support $\mathcal{Y}$,
 Bayes' Theorem can be written as,
 $$
-  p_{Y|X}(x|Y = y) = \frac{p_{Y|X = x}(y) p_X(x)}{p_Y(y)} = \frac{p_{Y|X = x}(y) p_X(x)}{\int_{x \in \mathcal{x}} p_{Y|X = x}(y) p_X(x) dx}
+  p_{X|Y}(x|Y = y) = \frac{p_{Y|X = x}(y) p_X(x)}{p_Y(y)} = \frac{p_{Y|X = x}(y) p_X(x)}{\int_{x \in \mathcal{X}} p_{Y|X = x}(y) p_X(x) dx}
 $$
 Though there are deeper differences between discrete and continuous probability theory, the primary difference in the equations for Bayes' Theorem with discrete or continuous random variables is whether summation or integration is used to calculate the marginal likelihood.
 
@@ -41,7 +40,7 @@ Though there are deeper differences between discrete and continuous probability 
 > You are then asked to estimate the likelihood that the hit-and-run accident involved a green taxi-cab (all else being equal).[^taxicab]
 
 What is the probability that the taxi-cab involved in the hit and run is blue?
-It is 85%, since we have no other information.
+It is 15%, since we have no other information.
 
 > You are then told that an eyewitness had identified the cab as a blue cab.
 > But when her ability to identify cabs under appropriate visibility conditions was tested, she was wrong 20% of the time.
@@ -55,7 +54,7 @@ $$
 \Pr(H_B | W_B) = \frac{\Pr(W_B | H_B) \Pr(H_B)}{\Pr(W_B)} = \frac{\Pr(W_B | H_B) \Pr(H_B)}{\Pr(W_B | H_B) \Pr(H_B) + \Pr(W_B | H_G) \Pr(H_G)}.
 $$
 
-The prior probabilities of the color of the cab come are the proportions of cabs in the city,
+The prior probabilities of the color of the cab are the proportions of cabs in the city,
 $$
 \begin{aligned}
 \Pr(H_B) &= 0.15 ,\\
@@ -81,7 +80,7 @@ $$
 
 To calculate the posterior distribution, put the prior and likelihoods into a table.
 
-```r
+``` r
 cabs <- tribble(
 ~ color, ~ prior, ~ likelihood,
 "blue",      0.15,        0.8,
@@ -91,13 +90,13 @@ cabs <- tribble(
 
 Calculate the marginal probability.
 
-```r
+``` r
 cabs %>%
 mutate(
 marginal = sum(likelihood * prior),
 posterior = likelihood * prior / marginal
 )
-#> # A tibble: 2 x 5
+#> # A tibble: 2 × 5
 #>   color prior likelihood marginal posterior
 #>   <chr> <dbl>      <dbl>    <dbl>     <dbl>
 #> 1 blue   0.15        0.8     0.29     0.414
@@ -111,14 +110,14 @@ $$
 p(H_B) = p(H_G) = 0.5 .
 \end{aligned}
 $$
-    Suppose the witness reports that a blue cab hit the citizen, what is the probability that the cab committing the hit and run was blue.
+    Suppose the witness reports that a blue cab hit the citizen, what is the probability that the cab committing the hit and run was blue?
 
 1.  A common answer to this question is "blue". This mistake is often due to
-ignoring the prior probability of an event, and interpreting $P(H_B | W_B) = P(W_B | H_B)$. This is called the [base-rate fallacy](https://en.wikipedia.org/wiki/Base_rate_fallacy)?
+ignoring the prior probability of an event, and interpreting $P(H_B | W_B) = P(W_B | H_B)$. This is called the [base-rate fallacy](https://en.wikipedia.org/wiki/Base_rate_fallacy).
     What prior does the base-rate fallacy correspond to?
     In other words, what prior is needed such that $\Pr(H_B | W_B) = \Pr(W_B | H_B)$.
 
-1.  Suppose that there was was perfectly reliable video evidence of the hit and run, such that $\Pr(W_B | H_B) = 1$ and $\Pr(W_B | H_G) = 0$.
+1.  Suppose that there was perfectly reliable video evidence of the hit and run, such that $\Pr(W_B | H_B) = 1$ and $\Pr(W_B | H_G) = 0$.
 What is the probability that the cab committing the hit and run was blue?
 
 1.  Suppose that the witness reports that the cab was "yellow".
@@ -135,33 +134,33 @@ What is the probability that the cab committing the hit and run was blue?
 1.  There have been various proposals to quantify what is meant by
     "[beyond a reasonable doubt](https://doi.org/10.1093/lpr/mgl015)".
     But for the purpose of this question, let's suppose that beyond a
-    reasonable doubt is a probability greater or equal to 0.8. What
+    reasonable doubt is a probability greater than or equal to 0.8. What
     level of accuracy is required from the witness to meet the
     reasonable doubt standard?
 
 ## Why most research findings are false
 
-Consider this simplified mode of scientific research.
+Consider this simplified model of scientific research.
 Let $H$ ($\lnot H$) be the event that a hypothesis is true (false).
 Let $D$ ($\lnot D$) be the result of a hypothesis test of $H$.[^ioannidis]
 
-Suppose that the test uses statistical significance level of $\alpha = 0.05$
+Suppose that the test uses statistical significance level of $\alpha = 0.05$.
 Since statistical significance controls the presence of type I error,
 $$
-P(H | \lnot D) = \alpha = 0.05
+P(D | \lnot H) = \alpha = 0.05
 $$
 
-```r
+``` r
 alpha <- 0.05
 ```
 
 Suppose that the test uses a power level of $\beta = 0.8$.
 Since power is $1 - \Pr(\text{Type II error})$,
 $$
-\Pr(H | D) = \beta = 0.8
+\Pr(D | H) = \beta = 0.8
 $$
 
-```r
+``` r
 beta <- 0.8
 ```
 
@@ -185,7 +184,7 @@ $$
 $$
 
 
-```r
+``` r
 p_theta <- 0.1
 science <- tribble(
   ~ theta,     ~ x,       ~ prior, ~ likelihood,
@@ -199,25 +198,25 @@ science <- tribble(
 Calculate the posterior probability for each value of `theta`,
 for the different cases of `x`:
 
-```r
+``` r
 group_by(science, x) %>%
   mutate(marginal   = sum(likelihood * prior),
          posterior = likelihood * prior / marginal
   ) %>%
   arrange(x)
-#> # A tibble: 4 x 6
+#> # A tibble: 4 × 6
 #> # Groups:   x [2]
 #>   theta x     prior likelihood marginal posterior
 #>   <lgl> <lgl> <dbl>      <dbl>    <dbl>     <dbl>
-#> 1 TRUE  FALSE   0.1      0.200    0.875    0.0229
-#> 2 FALSE FALSE   0.9      0.95     0.875    0.977 
-#> 3 TRUE  TRUE    0.1      0.8      0.125    0.64  
-#> 4 FALSE TRUE    0.9      0.05     0.125    0.36
+#> 1 TRUE  FALSE   0.1       0.2     0.875    0.0229
+#> 2 FALSE FALSE   0.9       0.95    0.875    0.977 
+#> 3 TRUE  TRUE    0.1       0.8     0.125    0.64  
+#> 4 FALSE TRUE    0.9       0.05    0.125    0.36
 ```
 
 ### Questions
 
-1.  $p$-value hacking is a process by which a research ensures that their test has a statistically significant result? What term does this affect? If you know a study was p-value hacked, what is the posterior distribution
+1.  $p$-value hacking is a process by which a researcher ensures that their test has a statistically significant result. What term does this affect?
 
 1.  Suppose a paper finds support for a novel and counter-intuitive theory. What parameter would that affect? Would it result in a higher or lower posterior probability?
 
@@ -233,28 +232,20 @@ group_by(science, x) %>%
 
 1.  Given the original parameters, how many times would you have to replicate a study to get $P(H | D_1, \dots, D_k) \geq 0.95$?
 
-1.  Suppose you run a study twice. Does $P(H | D_1, \lnot D_2) = P(H | D_1, \lnot D_2)$? In other words, does the order in which evidence is received matter?
+1.  Suppose you run a study twice. Does $P(H | D_1, \lnot D_2) = P(H | \lnot D_1, D_2)$? In other words, does the order in which evidence is received matter?
 
 1.  A study produces a statistically significant result, with a $p$-value of 0.01. The PI explains the results to the press saying that there is only a 1% chance that the findings are false. Is that interpretation of the p-value correct? If not, why not?
-
-1.  Calculate the [Kullback-Leibler](https://en.wikipedia.org/wiki/Kullback%E2%80%93Leibler_divergence) divergence between  
-    $$
-    KL(\Pr(H|D) || \Pr(H)) = \sum \Pr(H | D) \log \frac{\Pr(H | D)}
-    $$
-
-Which event has more information, $D$ or $\lnot D$?
 
 ## Measurement Error and Rare Events in Surveys
 
 Suppose a survey includes 20,000 respondents.[^cces]
 Of them 19,500 are citizens and 500 are not.
 Suppose that 99.9% of the time, the survey question response is correct (citizens respond that they are citizens, and non-citizens respond that they are non-citizens).
-The survey against voting records, which provides the estimate $P(v = 1 | c = 0) = 0.7$
 
 What is the probability of being a non-citizen given that a person reported being a non-citizen?
 
 
-```r
+``` r
 sample_size <- 20000
 non_citizens <- 500
 p_non_citizen <- non_citizens / 20000
@@ -268,13 +259,13 @@ tribble(
   FALSE,     TRUE, 1 - prior_citizen,      accuracy,
   FALSE,    FALSE, 1 - prior_citizen,  1 - accuracy
 )
-#> # A tibble: 4 x 4
+#> # A tibble: 4 × 4
 #>   citizen_reported citizen prior likelihood
 #>   <lgl>            <lgl>   <dbl>      <dbl>
-#> 1 TRUE             TRUE      0.5      0.999
-#> 2 TRUE             FALSE     0.5      0.001
-#> 3 FALSE            TRUE      0.5      0.999
-#> 4 FALSE            FALSE     0.5      0.001
+#> 1 TRUE             TRUE      0.5    0.999  
+#> 2 TRUE             FALSE     0.5    0.00100
+#> 3 FALSE            TRUE      0.5    0.999  
+#> 4 FALSE            FALSE     0.5    0.00100
 ```
 
 1.  Given a respondent responded that they were a non-citizen, what is the probability that they are actually a non-citizen?
@@ -294,9 +285,9 @@ it affect the results?
 
 1.  What is the implication for studying rare events, such as non-citizen voting using surveys (not designed for that)?
 
-[^ioannidis]: This example is derived from Ioannides, John P. A. (2005) "[Why Most Published Research Findings Are False](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124)", *PLOS Medicine*.
+[^ioannidis]: This example is derived from Ioannidis, John P. A. (2005) "[Why Most Published Research Findings Are False](http://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124)", *PLOS Medicine*.
 
-[^taxicab]: Example from Tversky, D. Kahneman, Evidential impact of base rates, in *Judgment under uncertainty: Heuristics and biases*, D. Kahneman, P. Slovic, A. Tversky (editors), Cambridge University Press, 1982.
+[^taxicab]: Example from A. Tversky, D. Kahneman, Evidential impact of base rates, in *Judgment under uncertainty: Heuristics and biases*, D. Kahneman, P. Slovic, A. Tversky (editors), Cambridge University Press, 1982.
 
 [^cces]: This example is from Stephen Ansolabehere,
 Samantha Luks, Brian F. Schaffner, [The Perils of Cherry Picking Low Frequency Events in Large Sample Surveys](https://cces.gov.harvard.edu/news/perils-cherry-picking-low-frequency-events-large-sample-surveys).

@@ -1,4 +1,3 @@
-
 ---
 output: html_document
 editor_options:
@@ -14,13 +13,15 @@ There are two parts of checking a Bayesian model:
 
 This chapter covers the former.
 
-Also see the **[bayesplot](https://cran.r-project.org/package=bayesplot)** vignette [Visual MCMC diagnostics using the bayesplot package](https://cran.r-project.org/web/packages/bayesplot/vignettes/MCMC-diagnostics.html), which though specific to the provides, provides a good overview of these diagnostics.
+Also see the **[bayesplot](https://cran.r-project.org/package=bayesplot)** vignette [Visual MCMC diagnostics using the bayesplot package](https://cran.r-project.org/web/packages/bayesplot/vignettes/MCMC-diagnostics.html), which provides a good overview of these diagnostics.
 
 ## Prerequisites {-}
 
 
-```r
+``` r
 library("rstan")
+#> Warning: package 'rstan' was built under R version 4.6.2
+#> Warning: package 'StanHeaders' was built under R version 4.6.2
 library("tidyverse")
 ```
 
@@ -33,7 +34,7 @@ library("tidyverse")
 ## Convergence Diagnostics
 
 Under certain conditions, MCMC algorithms will draw a sample from the target posterior distribution after it has converged to equilibrium.
-However, since in practice, any sample is finite, there is no guarantee about whether its converged, or is close enough to the posterior distribution.
+However, since in practice, any sample is finite, there is no guarantee about whether it has converged, or is close enough to the posterior distribution.
 
 In general there is no way to prove that the sampler has converged [^converge].
 However, there are several statistics that indicate that a sampler has not converged.
@@ -50,9 +51,7 @@ Additionally, the split $\hat{R}$ tests for convergence by splitting the chain i
 
 See @Stan2016a [Sec 28.2] for the equations to calculate these.
 
-**TODO:** Examples of passing and non-passing $\hat{R}$ chains using fake data generated from known functions with a given autocorrelation.
-
-**Rule of Thumb:** The rule of thumb is that R-hat values for all less than 1.1 [source](https://cran.r-project.org/web/packages/rstanarm/vignettes/rstanarm.html).
+**Rule of Thumb:** The rule of thumb is that R-hat values for all parameters are less than 1.1 [source](https://cran.r-project.org/web/packages/rstanarm/vignettes/rstanarm.html).
 Note that **all** parameters must show convergence.
 This is a necessary but not sufficient condition for convergence.
 
@@ -64,18 +63,17 @@ This is a necessary but not sufficient condition for convergence.
 
 ## Autocorrelation, Effective Sample Size, and MCSE
 
-MCMC samples are dependent.  This does not effect the validity of inference on the posterior if the samplers has time to explore the posterior distribution, but it does affect the efficiency of the sampler.
+MCMC samples are dependent.  This does not affect the validity of inference on the posterior if the sampler has time to explore the posterior distribution, but it does affect the efficiency of the sampler.
 
-In other words, highly correlated MCMC samplers requires more samples to produce the same level of Monte Carlo error for an estimate.
+In other words, highly correlated MCMC samplers require more samples to produce the same level of Monte Carlo error for an estimate.
 
 ### Effective Sample Size
 
 The effective sample size (ESS) measures the amount by which autocorrelation in samples increases uncertainty (standard errors) relative to an independent sample.
-Suppose that the $\rho^2_t$ is the ACF function of a sample of size $N$, the effective sample size, $N_eff$, is
+Suppose that the $\rho_t$ is the ACF function of a sample of size $N$, the effective sample size, $N_{eff}$, is
 $$
-N_{eff} = \frac{N}{\sum_{t = -\infty}^\infty \rho_t} = \frac{N}{1 + 2 \sum_{t = -\infty}^\infty \rho_t}.
+N_{eff} = \frac{N}{\sum_{t = -\infty}^\infty \rho_t} = \frac{N}{1 + 2 \sum_{t = 1}^\infty \rho_t}.
 $$
-**TODO** show that if $\rho_t = 1$ for all $t$ then $N_eff = 1$, and if $\rho_t = 0$ for all $t$ then $N_eff = N$
 
 Computing the effective sample size requires calculating an autocorrelation.
 A multi-chain estimate of the autocorrelation is found by computing the *variogram* with the correlations for all lags,
@@ -86,7 +84,7 @@ The estimate of the autocorrelations $\hat{\rho}_t$ is
 $$
 \hat{\rho}_t = 1 - \frac{V_t}{2 \widehat{\mathrm{var}}^+}
 $$
-The estimates of the autocorrelations can be noisy, so $\hat{\rho}_t$ are summed from 0, to the last $t$ such that $\rho$ is positive ($T$),
+The estimates of the autocorrelations can be noisy, so $\hat{\rho}_t$ are summed from 1 to the last $t$ such that $\rho$ is positive ($T$),
 $$
 \hat{n}_{eff} = \frac{mn}{1 + 2 \sum_{t = 1}^T \hat{\rho}_t}
 $$
@@ -94,13 +92,13 @@ $$
 -   See also @Stan2016a [Sec 28.4], @Geyer2011a, and @BDA3 [Sec 11.5].
 
 -   This isn't the only way to calculate the effective sample size. The
-    **[coda](https://cran.r-project.org/package=coda)** package function [coda](https://www.rdocumentation.org/packages/coda/topics/effectiveSize)
+    **[coda](https://cran.r-project.org/package=coda)** package function [effectiveSize](https://www.rdocumentation.org/packages/coda/topics/effectiveSize)
     uses a different method. The differences are due to how the autocorrelation is calculated.
 
 **Example:** Comparison of the effective sample sizes for data generated with various levels of autocorrelation.
 The package `rstan` does not directly expose the function it uses to calculate ESS, so this `ess` function does so (for a single chain).
 
-```r
+``` r
 ess <- function(x) {
   N <- length(x)
   V <- map_dbl(seq_len(N - 1),
@@ -127,31 +125,34 @@ sims <- map_df(c(0, 0.5, 0.75, 0.99),
 ```
 
 
-```r
+``` r
 ggplot(sims, aes(x = x, y = y)) +
   geom_line() +
   facet_wrap(~ label, scales = "free_y") +
   labs(x = "", y = "")
 ```
 
-<img src="diagnostics_files/figure-html/unnamed-chunk-4-1.png" width="70%" style="display: block; margin: auto;" />
+<div class="figure" style="text-align: center">
+<img src="diagnostics_files/figure-html/unnamed-chunk-3-1.png" alt="Effective sample size for time series of length 1024 and varying autocorrelation" width="70%" />
+<p class="caption">(\#fig:unnamed-chunk-3)Effective sample size for time series of length 1024 and varying autocorrelation</p>
+</div>
 
 ## Thinning
 
 Since the autocorrelation tends to decrease as the lag increases, thinning samples will reduce the final autocorrelation in the sample while also reducing the total number of samples saved.
 Due to the autocorrelation, the reduction in the number of effective samples will often be less than number of samples removed in thinning.
 
-Both of these will produce 1,000 samples from the posterior, but effective sample size of $B$ will be greater than the effective sample size of $A$, since after thinning g the autocorrelation in $B$ will be lower.
+Both of these will produce 1,000 samples from the posterior, but effective sample size of $B$ will be greater than the effective sample size of $A$, since after thinning the autocorrelation in $B$ will be lower.
 
 -   *A* Generating 1,000 samples after convergence and save all of them
+-   *B* Generating 10,000 samples after convergence and save every 10th sample
+
+-   *A* Generating 10,000 samples after convergence and save all of them
 -   *B* Generating 10,000 samples after convergence and save every 10th sample
 
 In this case, A produces 10,000 samples, and B produces 1,000.
 The effective sample size of A will be higher than B.
 However, due to autocorrelation, the proportional reduction in the effective sample size in B will be less than the thinning: $N_{eff}(A) / N_{eff}(B) < 10$.
-
--   *A* Generating 10,000 samples after convergence and save all of them
--   *B* Generating 10,000 samples after convergence and save every 10th sample
 
 Thinning trades off sample size for memory, and due to autocorrelation in samples, loss in effective sample size is less than the loss in sample size.
 
@@ -161,7 +162,7 @@ The following example simulates random values from an autocorrelated series, and
 Thinning is always decreasing the effective sample size.
 However, the number of effective samples per sample (`n_eff / n`) increases until the thinning is large enough that the thinned samples are uncorrelated.
 
-```r
+``` r
 thin_ess <- function(thin, x) {
   if (thin > 1) {
     # keep only thinned rows
@@ -177,7 +178,7 @@ thin_ess <- function(thin, x) {
 
 map_df(c(1, 2, 4, 8, 16, 32), thin_ess,
        x = arima.sim(list(ar = .9), 4096))
-#> # A tibble: 6 x 4
+#> # A tibble: 6 × 4
 #>    thin     n n_eff `n_eff / n`
 #>   <dbl> <int> <dbl>       <dbl>
 #> 1     1  4096 1266.       0.309
@@ -193,14 +194,14 @@ map_df(c(1, 2, 4, 8, 16, 32), thin_ess,
 
 ### Traceplots
 
-Trace plots are a time series of sampler iterations, e.g. as produced by [bayesplot](https://www.rdocumentation.org/packages/bayesplot/topics/mcmc_trace).
+Trace plots are a time series of sampler iterations, e.g. as produced by [mcmc_trace](https://www.rdocumentation.org/packages/bayesplot/topics/mcmc_trace).
 
 These can, but **should not**, be used to assess convergence,
 
 -   such visual inspection is 'notoriously unreliable' [@BDA3, p. 285]
 -   it cannot scale to many parameters
 
-Trace plots may be useful for diagnosing convergence problems *after* $\hat{R}$ or or $n_eff$ indicates problems. Some possible issues to check in these plots are
+Trace plots may be useful for diagnosing convergence problems *after* $\hat{R}$ or $n_{eff}$ indicates problems. Some possible issues to check in these plots are
 
 -   multimodality (the traceplot jumps between different distributions)
 -   wide posterior tails (the traceplot shows regions where the sampler will reach and have difficulty returning to the main distribution)
@@ -208,7 +209,7 @@ Trace plots may be useful for diagnosing convergence problems *after* $\hat{R}$ 
 ### Monte Carlo Standard Error (MCSE)
 
 The Monte Carlo standard error is the uncertainty about a statistic in the sample due to sampling error.
-With a independent sample of size $N$, the MCSE for the sample mean is
+With an independent sample of size $N$, the MCSE for the sample mean is
 $$
 MCSE(\bar{\theta}) = \frac{s}{\sqrt{N}}
 $$
@@ -222,7 +223,7 @@ $$
 
 An MCSE estimator for the mean is
 $$
-\mathrm{MCSE}(\hat{\theta}) = \frac{\sd(\theta)}{\sqrt{n_{neff}}}
+\mathrm{MCSE}(\hat{\theta}) = \frac{\sd(\theta)}{\sqrt{n_{eff}}}
 $$
 An MCSE estimator for any posterior probability, where $\hat{p} = \Pr(f(\theta))$, follows from the standard error of a proportion, but using the effective sample size,
 $$
@@ -233,7 +234,7 @@ See @FlegalHaranJones2008a and the **[mcmcse](https://cran.r-project.org/package
 
 @FlegalHaranJones2008a argues for using ESS as a stopping rule and convergence diagnostic for Bayesian inference.
 
-The estimation of standard errors for quantiles, as would be used in is more complicated. See the package **[mcmcse](https://cran.r-project.org/package=mcmcse)** for Monte Carlo standard errors of quantiles (though calculated in a different method than **rstan**).
+The estimation of standard errors for quantiles is more complicated. See the package **[mcmcse](https://cran.r-project.org/package=mcmcse)** for Monte Carlo standard errors of quantiles (though calculated in a different method than **rstan**).
 
 -   @BDA3 [Sec. 10.5]
 -   @FlegalHaranJones2008a
@@ -242,7 +243,7 @@ The estimation of standard errors for quantiles, as would be used in is more com
 ## HMC-NUT Specific Diagnostics
 
 Hamiltonian Monte Carlo (HMC), and the No-U-Turn Sampler (HMC-NUTS) in particular, produce several diagnostics that indicate that the sampler is breaking and, thus, not sampling from the posterior distribution.
-This is unusual, as most Bayesian sampling methods do not give indication of whether they are working well, and all that can be checked are the properties of the samples themselves with methods such $\hat{R}$.
+This is unusual, as most Bayesian sampling methods do not give indication of whether they are working well, and all that can be checked are the properties of the samples themselves with methods such as $\hat{R}$.
 
 Three specific HMC-NUTS diagnostics are
 
@@ -250,7 +251,7 @@ Three specific HMC-NUTS diagnostics are
 1.  maximum tree-depth
 1.  Bayesian fraction of missing information
 
-The general way to fix these issues is the manually adjust the HMC-NUTS sampler parameters.n
+The general way to fix these issues is to manually adjust the HMC-NUTS sampler parameters.
 
 1.  Stepsize: Length of the steps to take
 1.  Tree-depth: Number of steps to take
@@ -260,15 +261,15 @@ The other alternative is to reparameterize the models.
 
 ### Divergent transitions
 
-The details of the HMC are technical and can be found **TODO**. The gist of the problem is that Stan is using a discrete approximation of a continuous function when integrating.
+The details of HMC are technical; see @Betancourt2017c. The gist of the problem is that Stan is using a discrete approximation of a continuous function when integrating.
 If the step sizes are too large, the discrete approximation does not work.
 Helpfully, when the approximation is poor it does not fail without any indication but will produce "divergent transitions".
 
 If there are too many divergent transitions, then the sampler is not drawing samples from the entire posterior and inferences will be biased.
 
-Reduce the step size. This can be done by increasing the the `adapt_delta` parameter.
+Reduce the step size. This can be done by increasing the `adapt_delta` parameter.
 This is the target average proposal acceptance probability in the adaptation, which is used to determine the step size during warmup.
-A higher desired acceptance probability (closer to 1) reduces the the step size. A smaller step size means that it will require more steps to explore the posterior distribution.
+A higher desired acceptance probability (closer to 1) reduces the step size. A smaller step size means that it will require more steps to explore the posterior distribution.
 
 See @Stan2016a [p. 380]
 
@@ -287,12 +288,12 @@ This is rather technical. See @Betancourt2016a.
 
 ## Debugging Bayesian Computing
 
-See @BDA3 [p. 270], ...
+See @BDA3 [p. 270].
 
 1.  Pick a reasonable value for the "true" parameter vector $\theta^* \sim p(\theta)$. This should be a random draw from the prior, but if $\theta$ is uninformative, then any reasonable value of $\theta$ should work.
 1.  Draw all other parameters that are conditional on $\theta^*$.
 1.  Simulate a large fake dataset $y^{fake}$ from the data distribution $p(y | \theta^*)$
-1.  Calculate the posterior $p(\theta | y^{rep})$.
+1.  Calculate the posterior $p(\theta | y^{fake})$.
 1.  Compare the posterior distribution $p(\theta | y)$ to its true value $\theta^*$. For example there should be a 50% probability that the 50% posterior interval of $p(\theta | y)$ contains $\theta^*$.
 
 Notes

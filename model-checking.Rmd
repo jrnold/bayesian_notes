@@ -66,7 +66,7 @@ The best advice is that $T$ depends on the application.
 -   @BDA3 [p. 147] binomial trial example uses the number of switches (0 to 1, or 1 to 0)
     in order to test independence.
 
--   @BDA3 [p. 148] hierarchical model for adolescent smoking uses.
+-   @BDA3 [p. 148] hierarchical model for adolescent smoking uses:
 
     -   percent of adolescents in the sample who never smoked
     -   percentage in the sample who smoked in all waves
